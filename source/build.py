@@ -18,3 +18,16 @@ open('android/Lettres/app/src/main/assets/LISEZMOI.txt','w').write(
 "- musique1.mp3 a musique8.mp3 : musiques douces jouees au hasard (activees dans Reglages)\n"
 "- mots.txt : grande liste de mots (Francais-Gutenberg via C. Pallier), un mot par ligne, pour verifier les mots joues\n")
 print('copie Android ok')
+
+# --- appli web (GitHub Pages) ---
+import hashlib, glob
+os.makedirs('web', exist_ok=True)
+html=open('dist/index.html').read()
+open('web/index.html','w').write(html)
+version=hashlib.sha1(html.encode()).hexdigest()[:10]
+open('web/sw.js','w').write(open('web_assets/sw.js').read().replace('__VERSION__', version))
+for f in ['manifest.webmanifest','icone-192.png','icone-512.png','icone-masque-192.png','icone-masque-512.png','apple-touch-icon.png']:
+    shutil.copy('web_assets/'+f, 'web/'+f)
+for f in glob.glob('android/Lettres/app/src/main/assets/*'):
+    if f.endswith(('.jpg','.mp3','mots.txt')): shutil.copy(f, 'web/'+os.path.basename(f))
+print('web ok', version)

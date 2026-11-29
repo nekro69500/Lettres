@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#b3262e">
 <title>Lettres</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <style>/*CSS*/</style>
 </head>
 <body data-theme="noel">
@@ -26,6 +30,7 @@
   <h1 id="bonjour">Bonjour !</h1>
   <div class="zen" id="zen"></div>
   <div id="banniere"></div>
+  <button class="gros installer" id="b-installer" style="display:none"><span class="ico">📲</span><span>Installer Lettres sur ce téléphone<small>L'icône apparaîtra avec vos autres applications</small></span></button>
   <div class="tuiles">
     <button class="tuile-menu principal" data-aller="jouer-ia"><span class="ico">🎲</span><span><b id="lib-ia">Jouer contre l'ordinateur</b><small id="sous-ia">Une partie tranquille, à votre rythme</small></span></button>
     <button class="tuile-menu" data-aller="defi"><span class="ico">☀️</span><b>Défi du jour</b><small id="sous-defi">Sept lettres, un mot</small></button>

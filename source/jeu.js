@@ -1388,6 +1388,33 @@ function demarrer() {
   if (EN_LIGNE) setTimeout(rafraichir, 600);
 }
 window.recevoirCode = t => traiterCode(t);
+
+/* ---------- Appli web installable ---------- */
+const WEB = !A && /^https?:/.test(location.protocol);
+if (WEB && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+let invitationInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); invitationInstall = e;
+  $('#b-installer').style.display = '';
+});
+window.addEventListener('appinstalled', () => { $('#b-installer').style.display = 'none'; invitationInstall = null; });
+$('#b-installer').onclick = async () => {
+  if (!invitationInstall) return;
+  invitationInstall.prompt();
+  const r = await invitationInstall.userChoice;
+  if (r.outcome === 'accepted') { $('#b-installer').style.display = 'none'; confettis(40); }
+  invitationInstall = null;
+};
+// bouton « retour » d'Android dans l'appli installée : on navigue dans le jeu au lieu de le quitter
+if (WEB) {
+  try { history.replaceState({ base: 1 }, ''); history.pushState({ jeu: 1 }, ''); } catch (e) {}
+  window.addEventListener('popstate', () => {
+    if (window.retour()) { try { history.pushState({ jeu: 1 }, ''); } catch (e) {} }
+    else history.back();
+  });
+}
 const codesIgnores = new Set();
 window.verifierPressePapiers = function () {
   if (EN_LIGNE) { rafraichir(); return; }

@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#b3262e">
 <title>Lettres</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <style>:root {
   --fond: #f4ead8; --fond2: #fffaf0; --encre: #3b2a1a; --doux: #5f4c3b; --accent: #b5542c; --accent2: #2f7d5b;
   --plateau: #d9c39c; --case: #ecdcbc; --bord: #b89b6c;
@@ -250,6 +254,9 @@ body.avec-fond h1, body.avec-fond h2, body.avec-fond .zen, body.avec-fond .ecran
 body.avec-fond .cr-niveaux .seg { background: color-mix(in srgb, var(--fond2) 85%, transparent); }
 .cr-def .simple { border: none; background: var(--fond); border-radius: 10px; font-size: 1.1rem; padding: 4px 8px; }
 .code-partie { text-align: center; font-family: Georgia, serif; font-size: 2.6rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); background: var(--fond); border: 3px dashed var(--accent); border-radius: 16px; padding: 14px 8px; margin: 10px 0 14px; user-select: text; -webkit-user-select: text; }
+.gros.installer { background: var(--accent2); color: #fff; margin-bottom: 10px; }
+.gros.installer small { color: rgba(255,255,255,.88); }
+body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 94%, transparent); }
 </style>
 </head>
 <body data-theme="noel">
@@ -271,6 +278,7 @@ body.avec-fond .cr-niveaux .seg { background: color-mix(in srgb, var(--fond2) 85
   <h1 id="bonjour">Bonjour !</h1>
   <div class="zen" id="zen"></div>
   <div id="banniere"></div>
+  <button class="gros installer" id="b-installer" style="display:none"><span class="ico">📲</span><span>Installer Lettres sur ce téléphone<small>L'icône apparaîtra avec vos autres applications</small></span></button>
   <div class="tuiles">
     <button class="tuile-menu principal" data-aller="jouer-ia"><span class="ico">🎲</span><span><b id="lib-ia">Jouer contre l'ordinateur</b><small id="sous-ia">Une partie tranquille, à votre rythme</small></span></button>
     <button class="tuile-menu" data-aller="defi"><span class="ico">☀️</span><b>Défi du jour</b><small id="sous-defi">Sept lettres, un mot</small></button>
@@ -2846,6 +2854,33 @@ function demarrer() {
   if (EN_LIGNE) setTimeout(rafraichir, 600);
 }
 window.recevoirCode = t => traiterCode(t);
+
+/* ---------- Appli web installable ---------- */
+const WEB = !A && /^https?:/.test(location.protocol);
+if (WEB && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+let invitationInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); invitationInstall = e;
+  $('#b-installer').style.display = '';
+});
+window.addEventListener('appinstalled', () => { $('#b-installer').style.display = 'none'; invitationInstall = null; });
+$('#b-installer').onclick = async () => {
+  if (!invitationInstall) return;
+  invitationInstall.prompt();
+  const r = await invitationInstall.userChoice;
+  if (r.outcome === 'accepted') { $('#b-installer').style.display = 'none'; confettis(40); }
+  invitationInstall = null;
+};
+// bouton « retour » d'Android dans l'appli installée : on navigue dans le jeu au lieu de le quitter
+if (WEB) {
+  try { history.replaceState({ base: 1 }, ''); history.pushState({ jeu: 1 }, ''); } catch (e) {}
+  window.addEventListener('popstate', () => {
+    if (window.retour()) { try { history.pushState({ jeu: 1 }, ''); } catch (e) {} }
+    else history.back();
+  });
+}
 const codesIgnores = new Set();
 window.verifierPressePapiers = function () {
   if (EN_LIGNE) { rafraichir(); return; }
