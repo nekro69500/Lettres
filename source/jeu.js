@@ -2,7 +2,10 @@
 (function () {
 'use strict';
 const M = MOTEUR, D = DICO;
-const VERSION = '1.0 — Noël 2026';
+const VERSION = '1.1 — Noël 2026';
+// Adresse de la base Firebase (Realtime Database). Vide = parties à distance par code à copier.
+const FIREBASE_URL = (window.LETTRES_CONFIG && window.LETTRES_CONFIG.firebase || '').replace(/\/+$/, '');
+const EN_LIGNE = !!FIREBASE_URL;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const echap = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -65,7 +68,7 @@ function charger() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(CLE)); } catch (e) { s = memoire; }
   s = s || {};
-  s.reglages = Object.assign({ taille: 19, son: 1, musique: 0, volume: 45, zoomAuto: 1, inconnu: 'demander', theme: 'noel' }, s.reglages);
+  s.reglages = Object.assign({ notifs: 1, taille: 19, son: 1, musique: 0, volume: 45, zoomAuto: 1, inconnu: 'demander', theme: 'noel' }, s.reglages);
   s.stats = Object.assign({ parties: 0, victoires: 0, record: 0, meilleurCoup: 0, scrabbles: 0, defis: 0, indices: 0 }, s.stats);
   s.jours = s.jours || [];
   s.beauxMots = s.beauxMots || [];
@@ -348,8 +351,9 @@ function aMoiDeJouer() {
 }
 function nomAdversaire() { return P.joueurs[1 - joueurHumain()].nom; }
 
+const nomAff = n => (n && n !== '?') ? n : 'votre amie';
 function partieDist(g) {
-  try { return M.rejouer({ id: g.id, seed: g.seed, noms: g.noms, coups: decoder(g.coups) }); } catch (e) { return null; }
+  try { return M.rejouer({ id: g.id, seed: g.seed, noms: g.noms.map(nomAff), coups: decoder(g.coups) }); } catch (e) { return null; }
 }
 function decoder(s) { return M.decoderCoups(s); }
 
@@ -372,7 +376,7 @@ function ouvrirPartie(c) {
   if (P.fini) { messageFin(); return; }
   if (ctx.mode === 'ia' && P.tour === 1) tourIA();
   else if (ctx.mode === 'local' && cache) passerTelephone();
-  else if (ctx.mode === 'distance' && P.tour !== ctx.moi) msg(`En attente du coup de <b>${echap(nomAdversaire())}</b>. Vous pouvez renvoyer votre dernier coup avec « Plus ».`);
+  else if (ctx.mode === 'distance' && P.tour !== ctx.moi) msg(EN_LIGNE ? messageAttente() : `En attente du coup de <b>${echap(nomAdversaire())}</b>. Vous pouvez renvoyer votre dernier coup avec « Plus ».`);
   else msg(P.coups.length ? dernierCoupTexte() : 'À vous de commencer ! Le premier mot passe par l\'étoile ★');
 }
 function rackDepuisPartie() {
@@ -646,7 +650,7 @@ function apresCoup() {
   if (P.fini) { setTimeout(finPartie, 900); return; }
   if (ctx.mode === 'ia') setTimeout(tourIA, 900);
   else if (ctx.mode === 'local') setTimeout(passerTelephone, 1100);
-  else if (ctx.mode === 'distance') setTimeout(envoyerCoup, 700);
+  else if (ctx.mode === 'distance') { if (EN_LIGNE) envoyerEnLigne(); else setTimeout(envoyerCoup, 700); }
 }
 function tourIA() {
   attenteIA = true; rendre();
@@ -677,7 +681,8 @@ $('#b-plus').onclick = () => {
   if (moi) b.push({ t: '🔄 Échanger des lettres', f: debutEchange });
   if (moi) b.push({ t: '⏭ Passer mon tour', f: () => fenetre('<h3>Passer votre tour ?</h3>', [{ t: 'Oui, je passe', cls: 'plein', f: passer }, { t: 'Non' }]) });
   if (ctx.mode === 'ia' && S.pile && S.pile.length && !attenteIA) b.push({ t: '⏪ Annuler mon dernier coup', f: annuler });
-  if (ctx.mode === 'distance' && P.coups.length) b.push({ t: '💌 Renvoyer le dernier message', f: envoyerCoup });
+  if (ctx.mode === 'distance' && EN_LIGNE) b.push({ t: '🔑 Code de la partie : ' + P.id, f: () => inviter(P.id) });
+  else if (ctx.mode === 'distance' && P.coups.length) b.push({ t: '💌 Renvoyer le dernier message', f: envoyerCoup });
   b.push({ t: '📜 Les coups joués', f: historique });
   b.push({ t: '🎒 Lettres restantes', f: lettresRestantes });
   b.push({ t: '❓ Mode d\'emploi', f: () => { rappeler(); aller('aide'); } });
@@ -738,7 +743,7 @@ function abandonner() {
     { t: 'Oui, l\'arrêter', cls: 'plein', f: () => {
       if (ctx.mode === 'ia') { S.partieIA = null; S.pile = []; }
       else if (ctx.mode === 'local') S.partieLocale = null;
-      else delete S.distance[P.id];
+      else { if (A && A.oublierPartie) try { A.oublierPartie(P.id); } catch (e) {} delete S.distance[P.id]; }
       sauver(); P = null; aller(ctx.mode === 'distance' ? 'distance' : 'accueil');
     } },
     { t: 'Non, je continue' },
@@ -816,17 +821,23 @@ $('#local-go').onclick = () => {
 
 /* ---------- À distance ---------- */
 function afficherDistance() {
-  if (!S.tutoDist) setTimeout(() => tutoDistance(0), 300);
+  $('#dist-recu').style.display = EN_LIGNE ? 'none' : '';
+  $('#dist-rejoindre').style.display = EN_LIGNE ? '' : 'none';
+  $('#comment-code').style.display = EN_LIGNE ? 'none' : '';
+  $('#comment-ligne').style.display = EN_LIGNE ? '' : 'none';
+  if (!S.tutoDist && !EN_LIGNE) setTimeout(() => tutoDistance(0), 300);
+  if (EN_LIGNE && !afficherDistance.sync) { afficherDistance.sync = 1; synchroniser().then(n => { afficherDistance.sync = 0; if (n && ecranActuel === 'distance') afficherDistance(); }); }
   const liste = Object.values(S.distance).sort((a, b) => (b.maj || 0) - (a.maj || 0));
   $('#liste-dist').innerHTML = liste.map(g => {
     const q = partieDist(g); if (!q) return '';
-    const autre = g.noms[1 - g.moi];
-    const etat = q.fini ? '<span class="pastille attente">terminée</span>' : (q.tour === g.moi ? '<span class="pastille">à vous !</span>' : '<span class="pastille attente">en attente</span>');
+    const autre = nomAff(g.noms[1 - g.moi]);
+    const etat = q.fini ? '<span class="pastille attente">terminée</span>' : (q.tour === g.moi ? '<span class="pastille">à vous !</span>' : (g.noms[1] === '?' ? '<span class="pastille attente">amie attendue</span>' : '<span class="pastille attente">en attente</span>'));
     return `<button class="gros" data-dist="${echap(g.id)}"><span class="ico">💌</span><span style="flex:1"><span class="partie-dist"><span>avec ${echap(autre)}</span>${etat}</span><small>Vous ${q.joueurs[g.moi].score} — ${echap(autre)} ${q.joueurs[1 - g.moi].score}</small></span></button>`;
   }).join('') || '<p class="doux">Aucune partie en cours.</p>';
   $$('[data-dist]').forEach(b => b.onclick = () => ouvrirPartie({ mode: 'distance', id: b.dataset.dist }));
 }
-$('#dist-nouvelle').onclick = () => {
+$('#dist-nouvelle').onclick = () => { if (EN_LIGNE) nouvellePartieEnLigne(); else nouvellePartieCode(); };
+function nouvellePartieCode() {
   const w = fenetre('<h3>Avec qui voulez-vous jouer ?</h3><input type="text" id="nom-amie" maxlength="20" placeholder="Prénom de votre amie">', [
     { t: 'Commencer', cls: 'plein', garder: true, f: () => {
       const amie = $('#nom-amie').value.trim();
@@ -841,7 +852,164 @@ $('#dist-nouvelle').onclick = () => {
     { t: 'Annuler' },
   ]);
   setTimeout(() => w.querySelector('input').focus(), 200);
+}
+
+/* ---------- Parties en ligne (Firebase) ---------- */
+const MOTS_CODE = ['SAPIN', 'NEIGE', 'ETOILE', 'BOUGIE', 'HOUX', 'LUNE', 'SOLEIL', 'PERLE', 'ROSE', 'LILAS', 'MIEL', 'PRUNE', 'CERISE', 'OLIVE', 'PLUME', 'GALET', 'NUAGE', 'MENTHE', 'POMME', 'FLEUR', 'TILLEUL', 'PIVOINE', 'LAVANDE', 'MUGUET'];
+const fbUrl = code => `${FIREBASE_URL}/parties/${encodeURIComponent(code)}.json`;
+async function fbLire(code) {
+  const r = await fetch(fbUrl(code), { cache: 'no-store' });
+  if (!r.ok) throw new Error('lecture ' + r.status);
+  return r.json();
+}
+async function fbEcrire(code, data, methode = 'PUT') {
+  const r = await fetch(fbUrl(code), { method: methode, body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } });
+  if (!r.ok) throw new Error('écriture ' + r.status);
+  return r.json();
+}
+function normCode(t) {
+  const m = /([A-Za-zÀ-ÿ]+)\s*[-–. ]?\s*(\d{2})/.exec(t || '');
+  return m ? D.norm(m[1]) + '-' + m[2] : '';
+}
+function enregistrement(g) {
+  const coups = M.decoderCoups(g.coups);
+  const p = partieDist(g);
+  return { v: 1, seed: g.seed, noms: g.noms, coups: g.coups || '', nb: coups.length, dernier: p && p.coups.length ? p.coups[p.coups.length - 1].j : -1, maj: Date.now() };
+}
+function suivreNotif(g) {
+  if (!A || !A.suivrePartie || !EN_LIGNE) return;
+  try { A.suivrePartie(FIREBASE_URL, g.id, g.moi, nomAff(g.noms[1 - g.moi]), M.decoderCoups(g.coups).length, S.reglages.notifs ? 1 : 0); } catch (e) {}
+}
+function messageAttente() {
+  const g = S.distance[P.id];
+  if (g && g.aEnvoyer) return '📶 Pas de connexion pour l\'instant : votre coup partira tout seul dès qu\'Internet revient.';
+  if (g && g.noms[1] === '?') return `Votre amie n'a pas encore rejoint la partie. Donnez-lui le code <b>${echap(P.id)}</b> (menu « Plus »).`;
+  return `En attente du coup de <b>${echap(nomAdversaire())}</b>. Il s'affichera ici tout seul.`;
+}
+async function nouvellePartieEnLigne() {
+  fenetre('<h3>Création de la partie…</h3><p class="doux">Un instant.</p>', [], { fermable: false });
+  try {
+    let code = '';
+    for (let i = 0; i < 6 && !code; i++) {
+      const c = MOTS_CODE[Math.floor(Math.random() * MOTS_CODE.length)] + '-' + (10 + Math.floor(Math.random() * 90));
+      if ((await fbLire(c)) === null) code = c;
+    }
+    if (!code) throw new Error('code');
+    const seed = Math.floor(Math.random() * 2 ** 31);
+    const g = { id: code, seed, noms: [S.nom, '?'], coups: '', moi: 0, maj: Date.now() };
+    await fbEcrire(code, enregistrement(g));
+    S.distance[code] = g; sauver(); suivreNotif(g);
+    if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
+    fermer();
+    inviter(code, true);
+  } catch (e) {
+    fermer();
+    fenetre('<h3>Pas de connexion</h3><p>Il faut Internet pour créer une partie à distance. Vérifiez le Wi-Fi ou les données mobiles, puis réessayez.</p>', [{ t: 'D\'accord' }]);
+  }
+}
+function inviter(code, nouvelle) {
+  const texte = `🎲 Viens jouer avec moi à Lettres !\n\nDans le jeu, touche « Avec une amie », puis « Rejoindre une partie », et tape ce code :\n\n${code}`;
+  fenetre(`<div class="doux" style="text-align:center">${nouvelle ? 'Votre partie est prête !' : 'Code de la partie'}</div><div class="code-partie">${echap(code)}</div><p style="text-align:center">Donnez ce code à votre amie : elle le tapera une seule fois dans son jeu.</p>`, [
+    { t: '📤 Envoyer le code par WhatsApp ou SMS', cls: 'vert', f: async () => { await partager(texte); if (nouvelle) { rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); msg('C\'est vous qui commencez ! Votre amie verra votre coup en rejoignant la partie.'); } } },
+  ].concat(nouvelle ? [{ t: 'Commencer à jouer', f: () => { rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); msg('C\'est vous qui commencez ! Votre amie verra votre coup en rejoignant la partie.'); } }] : [{ t: 'Fermer' }]));
+}
+$('#dist-rejoindre').onclick = () => {
+  const w = fenetre(`<h3>Rejoindre une partie</h3><p>Tapez le code que votre amie vous a envoyé, par exemple <b>SAPIN-27</b>.</p><input type="text" id="code-rej" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="SAPIN-27" style="text-transform:uppercase;text-align:center;font-size:1.5rem;letter-spacing:.08em">`, [
+    { t: 'Rejoindre', cls: 'vert', garder: true, f: () => rejoindre($('#code-rej').value) },
+    { t: 'Annuler' },
+  ]);
+  setTimeout(() => w.querySelector('input').focus(), 200);
 };
+async function rejoindre(saisie) {
+  const code = normCode(saisie);
+  if (!code) { $('#code-rej').focus(); return; }
+  if (S.distance[code]) { fermer(); rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); return; }
+  let r;
+  try { r = await fbLire(code); } catch (e) { fenetre('<h3>Pas de connexion</h3><p>Il faut Internet pour rejoindre une partie. Vérifiez le Wi-Fi ou les données mobiles.</p>', [{ t: 'D\'accord' }]); return; }
+  if (!r) { fenetre(`<h3>Code introuvable</h3><p>Je ne trouve pas de partie <b>${echap(code)}</b>. Vérifiez le code avec votre amie.</p>`, [{ t: 'Réessayer', cls: 'plein', f: () => $('#dist-rejoindre').onclick() }, { t: 'Annuler' }]); return; }
+  let moi;
+  if (r.noms[1] === '?' ) moi = 1;
+  else if (r.noms[1] === S.nom) moi = 1;
+  else if (r.noms[0] === S.nom) moi = 0;
+  else { fenetre('<h3>Partie complète</h3><p>Cette partie a déjà ses deux joueuses.</p>', [{ t: 'D\'accord' }]); return; }
+  const g = { id: code, seed: r.seed, noms: r.noms.slice(), coups: r.coups || '', moi, maj: Date.now() };
+  if (moi === 1 && r.noms[1] === '?') {
+    g.noms[1] = S.nom;
+    try { await fbEcrire(code, { noms: g.noms }, 'PATCH'); } catch (e) {}
+  }
+  S.distance[code] = g; sauver(); suivreNotif(g);
+  if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
+  fermer(); son('ok'); rackUI = [];
+  ouvrirPartie({ mode: 'distance', id: code });
+  msg(`Bienvenue dans la partie de <b>${echap(nomAff(g.noms[0]))}</b> ! ` + (partieDist(g).tour === moi ? 'C\'est à vous.' : 'Attendez son coup.'));
+}
+// envoie le dernier coup joué ; garde-le en attente si pas de réseau
+async function envoyerEnLigne() {
+  const id = P.id, g = S.distance[id];
+  g.aEnvoyer = true; g.maj = Date.now(); sauver();
+  msg('Envoi de votre coup…');
+  const ok = await pousser(g);
+  if (ctx.mode === 'distance' && P && P.id === id) msg(ok ? `✅ Coup envoyé à <b>${echap(nomAdversaire())}</b>. Son coup s'affichera ici tout seul.` : messageAttente());
+}
+async function pousser(g) {
+  try {
+    const r = await fbLire(g.id);
+    const local = M.decoderCoups(g.coups).length;
+    if (r && (r.nb || 0) > local) { // l'amie a déjà joué entre-temps : on reprend sa version
+      g.coups = r.coups; g.noms = r.noms; g.aEnvoyer = false; sauver(); return true;
+    }
+    const noms = (r && r.noms) ? g.noms.map((n, i) => n === '?' ? r.noms[i] : n) : g.noms;
+    g.noms = noms;
+    await fbEcrire(g.id, enregistrement(g));
+    g.aEnvoyer = false; sauver(); suivreNotif(g);
+    return true;
+  } catch (e) { return false; }
+}
+// récupère les nouveautés de toutes les parties ; renvoie le nombre de parties changées
+let syncEnCours = false;
+async function synchroniser() {
+  if (!EN_LIGNE || syncEnCours) return 0;
+  syncEnCours = true; let n = 0;
+  try {
+    for (const g of Object.values(S.distance)) {
+      if (g.aEnvoyer) { if (await pousser(g)) n++; continue; }
+      let r; try { r = await fbLire(g.id); } catch (e) { break; }
+      if (!r) continue;
+      const local = M.decoderCoups(g.coups).length;
+      const nomsAvant = g.noms.join('|');
+      if (r.noms) g.noms = r.noms.map((x, i) => (x === '?' && g.noms[i] !== '?') ? g.noms[i] : x);
+      if ((r.nb || 0) > local) { g.coups = r.coups; g.maj = Date.now(); n++; }
+      else if (g.noms.join('|') !== nomsAvant) n++;
+      suivreNotif(g);
+    }
+    if (n) sauver();
+  } finally { syncEnCours = false; }
+  return n;
+}
+// rafraîchit l'écran courant après une synchronisation
+async function rafraichir() {
+  const n = await synchroniser();
+  if (!n) return;
+  if (ecranActuel === 'accueil') afficherAccueil();
+  else if (ecranActuel === 'distance') afficherDistance();
+  else if (ecranActuel === 'partie' && ctx.mode === 'distance' && P && !pend.length) {
+    const avant = P.coups.length;
+    const g = S.distance[P.id]; const q = partieDist(g);
+    if (q && (q.coups.length > avant || q.joueurs.some((j, i) => j.nom !== P.joueurs[i].nom))) {
+      P = q; rackDepuisPartie(); rendre();
+      if (q.coups.length > avant) {
+        son('ok');
+        if (P.fini) { finPartie(); return; }
+        msg(dernierCoupTexte() + (P.tour === ctx.moi ? ' <b>À vous !</b>' : ''));
+      } else msg(messageAttente());
+    }
+  }
+}
+if (EN_LIGNE) {
+  setInterval(() => { if (!document.hidden) rafraichir(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) rafraichir(); });
+}
+
 function envoyerCoup() {
   if (ctx.mode !== 'distance') return;
   const autre = nomAdversaire();
@@ -1161,7 +1329,8 @@ function afficherCarnet() {
 function afficherReglages() {
   $('#r-prenom').textContent = S.nom + ' ✎';
   const seg = (id, v) => $$(id + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
-  seg('#r-taille', S.reglages.taille); seg('#r-zoom', S.reglages.zoomAuto); seg('#r-son', S.reglages.son); seg('#r-musique', S.reglages.musique); seg('#r-inconnu', S.reglages.inconnu);
+  seg('#r-taille', S.reglages.taille); seg('#r-zoom', S.reglages.zoomAuto); seg('#r-notifs', S.reglages.notifs);
+  $('#ligne-notifs').style.display = (EN_LIGNE && A && A.suivrePartie) ? '' : 'none'; seg('#r-son', S.reglages.son); seg('#r-musique', S.reglages.musique); seg('#r-inconnu', S.reglages.inconnu);
   $('#mes-mots').innerHTML = S.mesMots.map(m => `<li data-mm="${m}"><b>${m}</b><span>✕</span></li>`).join('') || '<li class="doux">Aucun pour l\'instant.</li>';
   $$('[data-mm]').forEach(li => li.onclick = () => { S.mesMots = S.mesMots.filter(x => x !== li.dataset.mm); sauver(); afficherReglages(); });
   const total = D.complet.size ? new Set([...D.mots, ...D.complet]).size : D.mots.size;
@@ -1170,11 +1339,12 @@ function afficherReglages() {
   $('#ligne-volume').style.display = musique ? '' : 'none';
   $('#r-volume').value = S.reglages.volume;
 }
-[['#r-zoom', 'zoomAuto', Number], ['#r-taille', 'taille', Number], ['#r-son', 'son', Number], ['#r-musique', 'musique', Number], ['#r-inconnu', 'inconnu', String]].forEach(([id, k, conv]) => {
+[['#r-notifs', 'notifs', Number], ['#r-zoom', 'zoomAuto', Number], ['#r-taille', 'taille', Number], ['#r-son', 'son', Number], ['#r-musique', 'musique', Number], ['#r-inconnu', 'inconnu', String]].forEach(([id, k, conv]) => {
   $(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     S.reglages[k] = conv(b.dataset.v); sauver(); appliquerReglages(); afficherReglages();
     if (k === 'musique') majMusique();
+    if (k === 'notifs') { Object.values(S.distance).forEach(suivreNotif); if (S.reglages.notifs && A && A.demanderNotifications) try { A.demanderNotifications(); } catch (e) {} }
     son('toc');
   });
 });
@@ -1214,11 +1384,13 @@ function demarrer() {
   chercherMusiques();
   document.addEventListener('pointerdown', function premier() { majMusique(); document.removeEventListener('pointerdown', premier); });
   // ouverture d'un message reçu directement (lien partagé vers l'appli)
-  if (A && A.codeRecu) { const c = A.codeRecu(); if (c) setTimeout(() => traiterCode(c), 400); else setTimeout(window.verifierPressePapiers, 800); }
+  if (A && A.codeRecu) { const c = A.codeRecu(); if (c) setTimeout(() => traiterCode(c), 400); else if (!EN_LIGNE) setTimeout(window.verifierPressePapiers, 800); }
+  if (EN_LIGNE) setTimeout(rafraichir, 600);
 }
 window.recevoirCode = t => traiterCode(t);
 const codesIgnores = new Set();
 window.verifierPressePapiers = function () {
+  if (EN_LIGNE) { rafraichir(); return; }
   if (!A || !A.lirePressePapiers || !S || !S.nom || ouvert()) return;
   let t = '';
   try { t = A.lirePressePapiers() || ''; } catch (e) { return; }
@@ -1236,6 +1408,6 @@ window.verifierPressePapiers = function () {
     { t: 'Plus tard', f: () => codesIgnores.add(m[0]) },
   ]);
 };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(window.verifierPressePapiers, 300); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !EN_LIGNE) setTimeout(window.verifierPressePapiers, 300); });
 demarrer();
 })();

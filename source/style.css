@@ -242,3 +242,4 @@ body.avec-fond h1, body.avec-fond h2, body.avec-fond .zen, body.avec-fond .ecran
 .cr-niveaux { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 600; }
 body.avec-fond .cr-niveaux .seg { background: color-mix(in srgb, var(--fond2) 85%, transparent); }
 .cr-def .simple { border: none; background: var(--fond); border-radius: 10px; font-size: 1.1rem; padding: 4px 8px; }
+.code-partie { text-align: center; font-family: Georgia, serif; font-size: 2.6rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); background: var(--fond); border: 3px dashed var(--accent); border-radius: 16px; padding: 14px 8px; margin: 10px 0 14px; user-select: text; -webkit-user-select: text; }

@@ -127,6 +127,20 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface
         public void ouvrir(final String url) { runOnUiThread(() -> ouvrirDehors(url)); }
+        /** Suivre une partie à distance pour prévenir quand l'amie a joué. */
+        @JavascriptInterface
+        public void suivrePartie(String url, String code, int moi, String amie, int nb, int actif) {
+            Coups.suivre(MainActivity.this, url, code, moi, amie, nb, actif == 1);
+        }
+        @JavascriptInterface
+        public void oublierPartie(String code) { Coups.oublier(MainActivity.this, code); }
+        @JavascriptInterface
+        public void demanderNotifications() {
+            if (android.os.Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(() -> requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7));
+            }
+        }
         @JavascriptInterface
         public String codeRecu() {
             String c = codeEnAttente;

@@ -70,10 +70,20 @@
   <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
   <h2>Jouer avec une amie à distance</h2>
   <div id="liste-dist"></div>
-  <button class="btn vert large" id="dist-recu">📩 J'ai reçu un coup</button>
-  <button class="btn large" id="dist-tuto">❓ Comment ça marche ? (en images)</button>
   <button class="btn plein large" id="dist-nouvelle">➕ Nouvelle partie avec une amie</button>
-  <div class="carte" style="margin-top:16px">
+  <button class="btn vert large" id="dist-rejoindre">🔑 Rejoindre une partie (j'ai un code)</button>
+  <button class="btn vert large" id="dist-recu">📩 J'ai reçu un coup</button>
+  <button class="btn large" id="dist-tuto" style="display:none">❓ Comment ça marche ? (en images)</button>
+  <div class="carte" style="margin-top:16px" id="comment-ligne">
+    <b>Comment ça marche ?</b>
+    <ol style="padding-left:1.2em;margin:.4em 0 0">
+      <li>Touchez « Nouvelle partie » : le jeu vous donne un code, par exemple <b>SAPIN-27</b>. Envoyez-le à votre amie.</li>
+      <li>Votre amie touche « Rejoindre une partie » et tape ce code, <b>une seule fois</b>.</li>
+      <li>Ensuite, chacune joue à son rythme : les coups arrivent tout seuls, et une notification vous prévient quand c'est à vous.</li>
+    </ol>
+    <p class="doux" style="margin:.5em 0 0">Il faut Internet (Wi-Fi ou données mobiles). Votre amie doit aussi avoir l'application Lettres.</p>
+  </div>
+  <div class="carte" style="margin-top:16px" id="comment-code">
     <b>Comment ça marche ?</b>
     <ol style="padding-left:1.2em;margin:.4em 0 0">
       <li>Vous jouez votre coup, puis vous l'envoyez par WhatsApp ou SMS.</li>
@@ -167,6 +177,7 @@
   <div class="reglage"><span>Sons</span><div class="seg" id="r-son"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
   <div class="reglage" id="ligne-musique" style="display:none"><span>Musique douce</span><div class="seg" id="r-musique"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
   <div class="reglage" id="ligne-volume" style="display:none"><span>Volume de la musique</span><input type="range" id="r-volume" min="5" max="100" step="5" style="width:45%;accent-color:var(--accent)"></div>
+  <div class="reglage" id="ligne-notifs" style="display:none"><span>Me prévenir quand mon amie a joué</span><div class="seg" id="r-notifs"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
   <div class="reglage"><span>Zoom en touchant le plateau</span><div class="seg" id="r-zoom"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
   <div class="reglage"><span>Mot inconnu du jeu</span><div class="seg" id="r-inconnu"><button data-v="demander">Me demander</button><button data-v="refuser">Refuser</button></div></div>
   <div class="reglage"><span>Thème</span><button class="btn" data-aller="carnet">Choisir</button></div>
@@ -195,13 +206,10 @@
   <div class="carte aide"><h4>📚 Que veut dire ce mot ?</h4><p>Touchez un mot déjà posé sur le plateau. S'il y a Internet, le bouton « Voir la définition » ouvre le dictionnaire.</p></div>
   <div class="carte aide"><h4>❓ Le jeu ne connaît pas mon mot</h4><p>Son dictionnaire n'est pas complet. Si vous êtes sûre de vous, touchez « Oui, ce mot existe » : il s'en souviendra.</p></div>
   <div class="carte aide"><h4>💌 Jouer avec une amie à distance</h4>
-    <p><b>Pour commencer :</b> Accueil › « Jouer avec une amie à distance » › « Nouvelle partie », puis écrivez son prénom. Vous jouez en premier.</p>
-    <p><b>Envoyer votre coup :</b> après avoir validé, touchez « Envoyer le message », choisissez <b>WhatsApp</b> (ou Messages), puis votre amie, et envoyez.</p>
-    <p><b>Quand votre amie vous répond :</b></p>
-    <ol><li>Dans WhatsApp, <b>gardez le doigt appuyé</b> sur son message, puis touchez l'icône <b>Copier</b> ⧉ en haut.</li>
-    <li>Ouvrez Lettres : le jeu trouve le coup tout seul. Touchez <b>Voir son coup et jouer</b>. C'est à vous !</li></ol>
-    <p class="doux">Si la fenêtre ne s'affiche pas : « Jouer avec une amie à distance » › « J'ai reçu un coup » › Coller › Ouvrir la partie.</p>
-    <p class="doux">Votre amie doit avoir l'application Lettres sur son téléphone.</p></div>
+    <p><b>Pour commencer :</b> Accueil › « Avec une amie » › « Nouvelle partie avec une amie ». Le jeu vous donne un code, par exemple <b>SAPIN-27</b>. Touchez « Envoyer le code » et choisissez WhatsApp, puis votre amie.</p>
+    <p><b>Votre amie :</b> elle ouvre Lettres › « Avec une amie » › « Rejoindre une partie », et tape le code. C'est tout !</p>
+    <p><b>Ensuite :</b> jouez quand vous voulez. Le coup de votre amie apparaît tout seul, et une notification « Monique a joué ! » vous prévient. Sur l'accueil, une bannière verte indique quand c'est à vous.</p>
+    <p class="doux">Il faut Internet. Si la connexion manque, votre coup part tout seul dès qu'elle revient.</p></div>
   <div class="carte aide"><h4>👭 Jouer à deux sur ce téléphone</h4><p>Chacune joue à son tour. Le jeu cache les lettres et vous dit quand passer le téléphone.</p></div>
   <div class="carte aide"><h4>☀️ Le défi du jour</h4><p>Chaque jour, 7 nouvelles lettres. Touchez-les dans l'ordre pour former un mot, puis Valider. Essayez de trouver celui qui rapporte le plus !</p></div>
   <div class="carte aide"><h4>✏️ Les mots croisés</h4><p>Choisissez la grille du jour ou une nouvelle grille. <b>Touchez une case</b> : la définition du mot s'affiche au-dessus du clavier. Tapez les lettres avec le clavier du jeu. Touchez à nouveau la même case pour passer du mot horizontal au mot vertical.</p><p>Trois difficultés : <b>Facile</b> (définitions simples), <b>Moyen</b> (un mélange) et <b>Difficile</b> (définitions façon journal, à double sens). En moyen et difficile, le bouton 💬 à côté d'une définition donne une version plus simple.</p><p>Bloquée ? <b>Une lettre</b> ou <b>Le mot</b> vous donnent la réponse, <b>Vérifier</b> montre en rouge les lettres fausses. <b>Définitions</b> affiche toute la liste : touchez-en une pour aller à son mot.</p></div>
@@ -211,6 +219,7 @@
 
 <div class="voile" id="voile"><div class="fenetre" id="fenetre"></div></div>
 
+<script>/*CONFIG*/</script>
 <script>/*DICO*/</script>
 <script>/*MOTEUR*/</script>
 <script>/*CROISES*/</script>
