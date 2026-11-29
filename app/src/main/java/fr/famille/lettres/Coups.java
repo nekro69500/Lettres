@@ -83,8 +83,10 @@ public class Coups extends Worker {
                     p.put("nb", nb); change = true;
                     String amie = p.optString("amie", "Votre amie");
                     org.json.JSONArray noms = r.optJSONArray("noms");
-                    if (noms != null && noms.length() > 1 - moi && !"?".equals(noms.optString(1 - moi))) amie = noms.optString(1 - moi);
-                    if (dernier != moi && p.optBoolean("actif", true)) prevenir(c, code, amie);
+                    if (noms != null && dernier >= 0 && dernier < noms.length() && !"?".equals(noms.optString(dernier))) amie = noms.optString(dernier);
+                    // à 3 ou 4, on ne prévient que quand c'est vraiment son tour
+                    boolean aMoi = r.has("tour") ? (r.optInt("tour", -1) == moi || r.optInt("tour", 0) == -1) : dernier != moi;
+                    if (dernier != moi && aMoi && p.optBoolean("actif", true)) prevenir(c, code, amie);
                 }
             } catch (Exception ignored) { }
         }

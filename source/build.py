@@ -6,7 +6,8 @@ banque=open(f'{src}/definitions.txt',encoding='utf-8').read()
 dur=open(f'{src}/definitions_difficiles.txt',encoding='utf-8').read()
 h=h.replace('/*CROISES*/','window.BANQUE_TEXTE='+json.dumps(banque,ensure_ascii=False)+';\nwindow.BANQUE_DUR='+json.dumps(dur,ensure_ascii=False)+';\n'+open(f'{src}/croises.js').read().replace('</script','<\\/script'))
 h=h.replace('/*CONFIG*/','window.LETTRES_CONFIG='+open(f'{src}/config.json').read().strip()+';')
-for tag,f in [('/*CSS*/','style.css'),('/*DICO*/','dico.js'),('/*MOTEUR*/','moteur.js'),('/*JEU*/','jeu.js')]:
+h=h.replace('/*CONTENU*/','/*CONTENU*/\n'+open(f'{src}/meles_themes.js').read())
+for tag,f in [('/*CSS*/','style.css'),('/*CONTENU*/','contenu.js'),('/*DICO*/','dico.js'),('/*MOTEUR*/','moteur.js'),('/*JEU*/','jeu.js')]:
     h=h.replace(tag, open(f'{src}/{f}').read().replace('</script','<\\/script'))
 open('dist/index.html','w').write(h)
 print('ok', len(h)//1024, 'Ko')

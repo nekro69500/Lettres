@@ -1,5 +1,5 @@
 /* Lettres : fonctionnement hors ligne. VERSION est remplacée à chaque publication. */
-const VERSION = 'a52ba9ae33';
+const VERSION = '3516441448';
 const CACHE = 'lettres-' + VERSION;
 const ESSENTIEL = ['./', './index.html', './manifest.webmanifest', './icone-192.png', './icone-512.png',
   './fond-noel.jpg', './fond-bois.jpg', './fond-jardin.jpg', './fond-mer.jpg', './fond-provence.jpg', './fond-nuit.jpg'];

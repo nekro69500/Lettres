@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -23,11 +24,13 @@ public class MainActivity extends Activity {
     private static final String HOTE = "appassets.androidplatform.net";
     private WebView web;
     private String codeEnAttente = null;
+    private TextToSpeech voix;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         lireIntent(getIntent());
+        voix = new TextToSpeech(this, s -> { if (s == TextToSpeech.SUCCESS) voix.setLanguage(java.util.Locale.FRENCH); });
 
         final WebViewAssetLoader chargeur = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -124,6 +127,10 @@ public class MainActivity extends Activity {
                 }
             } catch (Exception ignored) { }
             return "";
+        }
+        @JavascriptInterface
+        public void lire(final String texte) {
+            if (voix != null) { voix.setSpeechRate(0.9f); voix.speak(texte, TextToSpeech.QUEUE_FLUSH, null, "lettres"); }
         }
         @JavascriptInterface
         public void ouvrir(final String url) { runOnUiThread(() -> ouvrirDehors(url)); }

@@ -50,6 +50,13 @@ const ZEN = [
   'Les jokers sont rares, comme les belles surprises de la vie.',
   'Il y a toujours un mot qui attend d\'être trouvé.',
 ];
+const ZEN_TOUT = ZEN.concat(window.CONTENU ? CONTENU.ZEN_PLUS : []);
+// mots du jour : anecdotes et beaux mots rares, en alternance
+const MDJ = (() => {
+  const a = D.motsDuJour.concat(window.CONTENU ? CONTENU.ANECDOTES : []), b = (window.CONTENU ? CONTENU.BEAUX_MOTS : []).map(([m, d]) => [m, d, '']);
+  const r = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) r.push(a[i]); if (b[i]) r.push(b[i]); }
+  return r;
+})();
 const BRAVO = ['Joli !', 'Bien joué !', 'Très bien !', 'Superbe !', 'Bravo !', 'Quel beau mot !', 'Magnifique !'];
 const THEMES = [
   { id: 'noel', nom: 'Noël', seuil: 0, c: ['#b3262e', '#2f5d47', '#fff6e5'] },
@@ -68,13 +75,14 @@ function charger() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(CLE)); } catch (e) { s = memoire; }
   s = s || {};
-  s.reglages = Object.assign({ notifs: 1, taille: 19, son: 1, musique: 0, volume: 45, zoomAuto: 1, inconnu: 'demander', theme: 'noel' }, s.reglages);
+  s.reglages = Object.assign({ meilleurCoup: 1, notifs: 1, taille: 19, son: 1, musique: 0, volume: 45, inconnu: 'demander', theme: 'noel' }, s.reglages);
   s.stats = Object.assign({ parties: 0, victoires: 0, record: 0, meilleurCoup: 0, scrabbles: 0, defis: 0, indices: 0 }, s.stats);
   s.jours = s.jours || [];
   s.beauxMots = s.beauxMots || [];
   s.mesMots = s.mesMots || [];
   s.distance = s.distance || {};
   s.defi = s.defi || {};
+  s.uid = s.uid || ('u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
   return s;
 }
 function sauver() {
@@ -119,6 +127,22 @@ async function partager(texte) {
   if (navigator.share) { try { await navigator.share({ text: texte }); return true; } catch (e) { return false; } }
   return copier(texte);
 }
+
+/* ---------- Lecture à voix haute ---------- */
+const voixDispo = () => !!(A && A.lire) || ('speechSynthesis' in window);
+function lireTexte(t) {
+  t = String(t).replace(/<[^>]+>/g, ' ').replace(/…/g, ', blanc,').replace(/\s+/g, ' ').trim();
+  if (A && A.lire) { try { A.lire(t); } catch (e) {} return; }
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9;
+    const v = speechSynthesis.getVoices().find(x => /^fr/i.test(x.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const boutonVoix = t => voixDispo() ? `<button class="voix" data-lire="${echap(t)}" title="Lire à voix haute">🔊</button>` : '';
+document.addEventListener('click', e => { const b = e.target.closest('[data-lire]'); if (b) { e.stopPropagation(); lireTexte(b.dataset.lire); } });
 
 /* ---------- Sons ---------- */
 let audio = null, musique = null;
@@ -227,6 +251,8 @@ function aller(id) {
   if (id === 'defi') afficherDefi();
   if (id === 'local') afficherLocal();
   if (id === 'croises') afficherCroises();
+  if (id === 'mystere') afficherMystere();
+  if (id === 'meles') afficherMeles();
   if (id === 'aide') { const pr = $('#ecran-aide .retour'), fin = $('#ecran-aide .btn.plein'); const cible = (P && !P.fini && ecranPrecedent === 'partie') ? 'partie-reprise' : 'accueil'; pr.dataset.aller = cible; fin.dataset.aller = cible; }
   majFond();
 }
@@ -289,9 +315,9 @@ function appliquerReglages() {
 /* ---------- Accueil ---------- */
 function afficherAccueil() {
   $('#bonjour').textContent = 'Bonjour ' + S.nom + ' !';
-  const mdj = D.motsDuJour[numJour() % D.motsDuJour.length];
+  const mdj = MDJ[numJour() % MDJ.length];
   $('#mdj-mot').textContent = mdj[0];
-  $('#carte-mdj').onclick = () => fenetre(`<div class="doux">Le mot du jour</div><h3 class="mdj-mot" style="margin:.1em 0 .4em">${echap(mdj[0])}</h3><p style="margin:.3em 0">${echap(mdj[1])}</p><p class="doux" style="margin:.3em 0">${echap(mdj[2])}</p>`, [{ t: 'Fermer' }]);
+  $('#carte-mdj').onclick = () => fenetre(`<div class="doux">Le mot du jour ${boutonVoix(mdj[0] + '. ' + mdj[1] + ' ' + (mdj[2] || ''))}</div><h3 class="mdj-mot" style="margin:.1em 0 .4em">${echap(mdj[0])}</h3><p style="margin:.3em 0">${echap(mdj[1])}</p>${mdj[2] ? `<p class="doux" style="margin:.3em 0">${echap(mdj[2])}</p>` : '<p class="doux" style="margin:.3em 0">Un beau mot rare à glisser dans la conversation !</p>'}`, [{ t: 'Fermer' }]);
   const p = S.partieIA;
   if (p && !p.fini) {
     $('#lib-ia').textContent = 'Reprendre ma partie';
@@ -306,7 +332,7 @@ function afficherAccueil() {
   $('#sous-defi').textContent = d && d.trouves.length ? `Aujourd'hui : ${d.meilleur} points` : 'Sept lettres, un mot';
   const aMoiListe = Object.values(S.distance).filter(g => { const q = partieDist(g); return q && !q.fini && q.tour === g.moi; });
   const aMoi = aMoiListe.length;
-  $('#banniere').innerHTML = aMoiListe.slice(0, 3).map(g => `<button class="gros banniere" data-ban="${echap(g.id)}"><span class="ico">💌</span><span>C'est à vous de jouer contre ${echap(g.noms[1 - g.moi])} !<small>Touchez ici pour jouer votre coup</small></span></button>`).join('');
+  $('#banniere').innerHTML = aMoiListe.slice(0, 3).map(g => `<button class="gros banniere" data-ban="${echap(g.id)}"><span class="ico">💌</span><span>C'est à vous de jouer avec ${echap(autresNoms(g))} !<small>Touchez ici pour jouer votre coup</small></span></button>`).join('');
   $$('[data-ban]').forEach(b => b.onclick = () => ouvrirPartie({ mode: 'distance', id: b.dataset.ban }));
   $('#sous-dist').textContent = aMoi ? `C'est à vous de jouer !` : 'À distance, par message';
 }
@@ -318,6 +344,7 @@ let P = null;            // partie en cours
 let ctx = {};            // {mode:'ia'|'local'|'distance', id}
 let rackUI = [];         // [{l, pris:bool}]
 let pend = [];           // lettres posées non validées [{r,c,l,j,i}]
+let dernierMeilleur = null; // pour « Qu'aurais-je pu jouer ? »
 let sel = null;          // index de la lettre choisie
 let modeEchange = null;  // Set d'index
 let niveauIndice = 0, coupIndice = null;
@@ -349,7 +376,18 @@ function aMoiDeJouer() {
   if (ctx.mode === 'distance') return P.tour === ctx.moi;
   return !cache;
 }
-function nomAdversaire() { return P.joueurs[1 - joueurHumain()].nom; }
+function nomAdversaire() {
+  const h = joueurHumain();
+  if (P.joueurs.length === 2) return P.joueurs[1 - h].nom;
+  return P.tour !== h ? P.joueurs[P.tour].nom : 'vos amies';
+}
+// prénoms des autres joueuses d'une partie à distance (« Martine et Josette »)
+function autresNoms(g) {
+  const l = g.noms.filter((n, i) => i !== g.moi && n !== '?');
+  const manque = g.noms.filter((n, i) => i !== g.moi && n === '?').length;
+  if (!l.length) return manque > 1 ? 'vos amies' : 'votre amie';
+  return l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+}
 
 const nomAff = n => (n && n !== '?') ? n : 'votre amie';
 function partieDist(g) {
@@ -378,6 +416,8 @@ function ouvrirPartie(c) {
   else if (ctx.mode === 'local' && cache) passerTelephone();
   else if (ctx.mode === 'distance' && P.tour !== ctx.moi) msg(EN_LIGNE ? messageAttente() : `En attente du coup de <b>${echap(nomAdversaire())}</b>. Vous pouvez renvoyer votre dernier coup avec « Plus ».`);
   else msg(P.coups.length ? dernierCoupTexte() : 'À vous de commencer ! Le premier mot passe par l\'étoile ★');
+  $('#bulle').classList.remove('vue');
+  if (ctx.mode === 'distance' && EN_LIGNE) setTimeout(montrerMots, 500);
 }
 function rackDepuisPartie() {
   const ch = P.joueurs[joueurHumain()].chevalet.slice();
@@ -399,6 +439,13 @@ function quitterPartie() {
 $('#partie-retour').onclick = quitterPartie;
 
 function msg(h) { $('#message').innerHTML = h; }
+function lienMeilleur() { return dernierMeilleur ? ' <a href="#" class="lien-meilleur">Qu\'aurais-je pu jouer ?</a>' : ''; }
+$('#message').addEventListener('click', e => {
+  const a = e.target.closest('.lien-meilleur'); if (!a || !dernierMeilleur) return;
+  e.preventDefault();
+  const d = dernierMeilleur;
+  fenetre(`<h3>Le meilleur coup possible</h3><p style="font-size:1.15rem">Vous pouviez jouer <b>${d.mot}</b> pour <b>${d.points} points</b> (vous en avez marqué ${d.joue}).</p><p class="doux">Pas de regret : c'est en voyant ces coups qu'on progresse !</p>`, [{ t: 'Merci !' }]);
+});
 function dernierCoupTexte() {
   const k = P.coups[P.coups.length - 1];
   if (!k) return '';
@@ -412,6 +459,7 @@ function dernierCoupTexte() {
 function rendre() {
   if (!P) return;
   const h = joueurHumain();
+  $('#scores').className = 'scores n' + P.joueurs.length;
   $('#scores').innerHTML = P.joueurs.map((j, i) =>
     `<div class="score${P.tour === i && !P.fini ? ' actif' : ''}"><div class="nom">${echap(i === h && ctx.mode !== 'local' ? 'Vous' : j.nom)}</div><div class="pts">${j.score}</div></div>`).join('');
   $('#sac').textContent = P.sac.length;
@@ -494,21 +542,45 @@ function toucherChevalet(i) {
 $('#plateau').addEventListener('click', e => {
   const cell = e.target.closest('.case'); if (!cell) return;
   const r = +cell.dataset.r, c = +cell.dataset.c;
-  if (S.reglages.zoomAuto && !$('#cadre').classList.contains('zoom')) { zoomer(r, c); return; }
+  if (Date.now() - finPincement < 350) return; // pas de pose juste après un pincement
   toucherCase(r, c);
 });
+/* Zoom du plateau : pincer avec deux doigts, comme pour une photo (ou bouton Loupe) */
+let echelle = 1, finPincement = 0;
+function appliquerEchelle(e, cx, cy) {
+  const cadre = $('#cadre'), avant = echelle;
+  echelle = Math.max(1, Math.min(2.6, e));
+  const rect = cadre.getBoundingClientRect();
+  if (cx == null) { cx = rect.left + rect.width / 2; cy = rect.top + rect.height / 2; }
+  const fx = cadre.scrollLeft + (cx - rect.left), fy = cadre.scrollTop + (cy - rect.top);
+  $('#plateau').style.width = (echelle * 100) + '%';
+  const k = echelle / avant;
+  cadre.scrollLeft = fx * k - (cx - rect.left);
+  cadre.scrollTop = fy * k - (cy - rect.top);
+  cadre.classList.toggle('zoom', echelle > 1.05);
+  $('#b-loupe').innerHTML = echelle > 1.05 ? '<span class="i">🔎</span>Tout voir' : '<span class="i">🔍</span>Loupe';
+}
 function zoomer(r, c) {
-  const cadre = $('#cadre');
-  cadre.classList.add('zoom');
-  $('#b-loupe').innerHTML = '<span class="i">🔎</span>Tout voir';
-  const cell = cellules[r * 15 + c];
+  dezoomer(); appliquerEchelle(2.1);
+  const cadre = $('#cadre'), cell = cellules[r * 15 + c];
   cadre.scrollLeft = cell.offsetLeft - cadre.clientWidth / 2 + cell.offsetWidth / 2;
   cadre.scrollTop = cell.offsetTop - cadre.clientHeight / 2 + cell.offsetHeight / 2;
 }
-function dezoomer() {
-  $('#cadre').classList.remove('zoom');
-  $('#b-loupe').innerHTML = '<span class="i">🔍</span>Loupe';
-}
+function dezoomer() { echelle = 1; $('#plateau').style.width = '100%'; $('#cadre').classList.remove('zoom'); $('#b-loupe').innerHTML = '<span class="i">🔍</span>Loupe'; }
+(function pincement() {
+  const cadre = $('#cadre'); let d0 = 0, e0 = 1;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  cadre.addEventListener('touchstart', e => { if (e.touches.length === 2) { d0 = dist(e.touches); e0 = echelle; } }, { passive: true });
+  cadre.addEventListener('touchmove', e => {
+    if (e.touches.length !== 2 || !d0) return;
+    e.preventDefault();
+    const t = e.touches;
+    appliquerEchelle(e0 * dist(t) / d0, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+  }, { passive: false });
+  cadre.addEventListener('touchend', e => {
+    if (d0 && e.touches.length < 2) { d0 = 0; finPincement = Date.now(); if (echelle < 1.15) dezoomer(); }
+  }, { passive: true });
+})();
 function toucherCase(r, c) {
   if (!P) return;
   const k = pend.findIndex(p => p.r === r && p.c === c);
@@ -519,7 +591,7 @@ function toucherCase(r, c) {
   const x = rackUI[sel];
   const poser = (l, j) => {
     if (P.plateau[r][c] || pend.some(p => p.r === r && p.c === c)) return;
-    pend.push({ r, c, l, j, x }); x.pris = true;
+    pend.push({ r, c, l, j, x }); x.pris = true; dernierMeilleur = null;
     sel = null;
     son('toc'); rendre();
     previsualiser();
@@ -556,8 +628,8 @@ function infoMot(r, c) {
   let html = '';
   mots.forEach(m => {
     const lem = D.lemme.get(m);
-    const mdj = D.motsDuJour.find(x => D.norm(x[0]) === m);
-    html += `<div class="carte"><div class="mdj-mot">${m.toLowerCase()}</div>` +
+    const mdj = MDJ.find(x => D.norm(x[0]) === m);
+    html += `<div class="carte"><div class="mdj-mot">${m.toLowerCase()} ${boutonVoix(lem || m.toLowerCase())}</div>` +
       (lem && D.norm(lem) !== m ? `<div class="doux">forme de « ${echap(lem)} »</div>` : '') +
       (mdj ? `<div>${echap(mdj[1])}</div><div class="doux">${echap(mdj[2])}</div>` : '') +
       `<a class="btn large" style="display:block;text-align:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://fr.wiktionary.org/wiki/${encodeURIComponent(lem || m.toLowerCase())}">📚 Voir la définition (Internet)</a></div>`;
@@ -622,6 +694,8 @@ $('#b-valider').onclick = () => {
 };
 function jouerPose() {
   const pose = pend.map(p => ({ r: p.r, c: p.c, l: p.l, j: p.j }));
+  let meilleur = null;
+  if (S.reglages.meilleurCoup) { try { meilleur = M.genererCoups(P.plateau, P.joueurs[P.tour].chevalet, D.mots)[0] || null; } catch (e) {} }
   const avant = JSON.stringify(P);
   const res = M.appliquerCoup(P, { type: 'pose', pose });
   if (!res.ok) { msg(res.err); return; }
@@ -638,8 +712,9 @@ function jouerPose() {
     S.beauxMots = S.beauxMots.slice(0, 25);
   }
   const bravo = BRAVO[Math.floor(Math.random() * BRAVO.length)];
-  if (res.scrabble) { son('scrabble'); confettis(); msg(`🎉 <b>SCRABBLE !</b> ${principal.mot} : ${res.points} points (dont 50 de bonus)`); }
-  else { son('ok'); msg(`${bravo} <b>${principal.mot}</b> : ${res.points} points`); }
+  dernierMeilleur = (meilleur && meilleur.points > res.points) ? { mot: meilleur.mots[0], points: meilleur.points, joue: res.points } : null;
+  if (res.scrabble) { son('scrabble'); confettis(); msg(`🎉 <b>SCRABBLE !</b> ${principal.mot} : ${res.points} points (dont 50 de bonus)` + lienMeilleur()); }
+  else { son('ok'); msg(`${bravo} <b>${principal.mot}</b> : ${res.points} points` + (meilleur && meilleur.points <= res.points ? ' — <b>le meilleur coup possible !</b> 🏆' : lienMeilleur())); }
   rackDepuisPartie();
   sauverPartie();
   dezoomer();
@@ -662,7 +737,7 @@ function tourIA() {
     sauverPartie();
     rackDepuisPartie();
     rendre();
-    msg(dernierCoupTexte().replace(P.joueurs[1].nom, 'L\'ordinateur') + (k.type === 'pose' ? ' À vous !' : ''));
+    msg(dernierCoupTexte().replace(P.joueurs[1].nom, 'L\'ordinateur') + (k.type === 'pose' ? ' À vous !' : '') + lienMeilleur());
     if (P.fini) setTimeout(finPartie, 900);
   }, 700 + Math.random() * 600);
 }
@@ -681,6 +756,8 @@ $('#b-plus').onclick = () => {
   if (moi) b.push({ t: '🔄 Échanger des lettres', f: debutEchange });
   if (moi) b.push({ t: '⏭ Passer mon tour', f: () => fenetre('<h3>Passer votre tour ?</h3>', [{ t: 'Oui, je passe', cls: 'plein', f: passer }, { t: 'Non' }]) });
   if (ctx.mode === 'ia' && S.pile && S.pile.length && !attenteIA) b.push({ t: '⏪ Annuler mon dernier coup', f: annuler });
+  if (ctx.mode === 'distance' && EN_LIGNE) b.push({ t: '💬 Envoyer un petit mot', cls: 'vert', f: choisirMot });
+  if (ctx.mode === 'distance' && EN_LIGNE && Object.keys(S.distance[P.id].msgs || {}).length) b.push({ t: '📨 Les petits mots reçus', f: listeMots });
   if (ctx.mode === 'distance' && EN_LIGNE) b.push({ t: '🔑 Code de la partie : ' + P.id, f: () => inviter(P.id) });
   else if (ctx.mode === 'distance' && P.coups.length) b.push({ t: '💌 Renvoyer le dernier message', f: envoyerCoup });
   b.push({ t: '📜 Les coups joués', f: historique });
@@ -765,8 +842,8 @@ function finPartie() {
     S.stats.record = Math.max(S.stats.record, moi.score);
     if (ctx.mode !== 'local' && moi.score >= Math.max(...P.joueurs.map(j => j.score))) S.stats.victoires++;
     if (ctx.mode === 'ia') S.pile = [];
-    const autre = ctx.mode === 'local' ? P.joueurs[1] : P.joueurs[1 - h];
-    const nomAdv = ctx.mode === 'ia' ? 'l\'ordinateur (' + ({ detendu: 'détendu', normal: 'normal', coriace: 'coriace' }[P.niveau] || '') + ')' : autre.nom;
+    const autres = P.joueurs.filter(j => j !== moi), autre = autres.reduce((a, b) => b.score > a.score ? b : a);
+    const nomAdv = ctx.mode === 'ia' ? 'l\'ordinateur (' + ({ detendu: 'détendu', normal: 'normal', coriace: 'coriace' }[P.niveau] || '') + ')' : autres.map(x => x.nom).join(', ');
     S.historique = [{ d: auj(), mode: ctx.mode, adv: nomAdv, moi: moi.score, lui: autre.score, nomMoi: moi.nom }].concat(S.historique || []).slice(0, 60);
     sauverPartie();
   }
@@ -830,9 +907,11 @@ function afficherDistance() {
   const liste = Object.values(S.distance).sort((a, b) => (b.maj || 0) - (a.maj || 0));
   $('#liste-dist').innerHTML = liste.map(g => {
     const q = partieDist(g); if (!q) return '';
-    const autre = nomAff(g.noms[1 - g.moi]);
-    const etat = q.fini ? '<span class="pastille attente">terminée</span>' : (q.tour === g.moi ? '<span class="pastille">à vous !</span>' : (g.noms[1] === '?' ? '<span class="pastille attente">amie attendue</span>' : '<span class="pastille attente">en attente</span>'));
-    return `<button class="gros" data-dist="${echap(g.id)}"><span class="ico">💌</span><span style="flex:1"><span class="partie-dist"><span>avec ${echap(autre)}</span>${etat}</span><small>Vous ${q.joueurs[g.moi].score} — ${echap(autre)} ${q.joueurs[1 - g.moi].score}</small></span></button>`;
+    const autre = autresNoms(g);
+    const etat = q.fini ? '<span class="pastille attente">terminée</span>' : (q.tour === g.moi ? '<span class="pastille">à vous !</span>' : (g.noms[q.tour] === '?' ? '<span class="pastille attente">amie attendue</span>' : '<span class="pastille attente">en attente</span>'));
+    const pts = q.joueurs.map((j, i) => (i === g.moi ? 'Vous' : echap(nomAff(g.noms[i]))) + ' ' + j.score).join(' — ');
+    const mots = nonLus(g) ? ' <span class="pastille">💬 nouveau mot</span>' : '';
+    return `<button class="gros" data-dist="${echap(g.id)}"><span class="ico">💌</span><span style="flex:1"><span class="partie-dist"><span>avec ${echap(autre)}</span>${etat}</span><small>${pts}${mots}</small></span></button>`;
   }).join('') || '<p class="doux">Aucune partie en cours.</p>';
   $$('[data-dist]').forEach(b => b.onclick = () => ouvrirPartie({ mode: 'distance', id: b.dataset.dist }));
 }
@@ -852,6 +931,45 @@ function nouvellePartieCode() {
     { t: 'Annuler' },
   ]);
   setTimeout(() => w.querySelector('input').focus(), 200);
+}
+
+/* ---------- Petits mots entre amies (parties en ligne) ---------- */
+const PETITS_MOTS = ['Bravo ! 👏', 'Joli mot ! 😍', 'Bien joué ! 🌟', 'Je réfléchis… 🤔', 'À toi de jouer ! 😊', 'Pas de chance pour moi 😅', 'Je reprends plus tard 🌙', 'Merci pour la partie ! 💐', 'Bisous 😘', 'Bonne journée ! ☀️'];
+const listeMsgs = g => Object.values(g.msgs || {}).filter(m => m && m.t).sort((a, b) => (a.h || 0) - (b.h || 0));
+const nonLus = g => listeMsgs(g).slice(g.vus || 0).filter(m => m.de !== g.moi).length;
+function choisirMot() {
+  fenetre('<h3>💬 Envoyer un petit mot</h3><p class="doux">Touchez le mot à envoyer.</p><div class="petits-mots">' +
+    PETITS_MOTS.map((t, i) => `<button class="btn" data-pm="${i}">${t}</button>`).join('') + '</div>', [{ t: 'Annuler' }]);
+  $$('[data-pm]').forEach(b => b.onclick = () => { fermer(); envoyerMot(PETITS_MOTS[+b.dataset.pm]); });
+}
+async function envoyerMot(t) {
+  const g = S.distance[P.id], m = { de: g.moi, t, h: Date.now() };
+  try {
+    const r = await fetch(`${FIREBASE_URL}/parties/${encodeURIComponent(g.id)}/msgs.json`, { method: 'POST', body: JSON.stringify(m) });
+    if (!r.ok) throw 0;
+    const k = (await r.json()).name || ('m' + m.h);
+    g.msgs = Object.assign({}, g.msgs, { [k]: m }); g.vus = listeMsgs(g).length; sauver();
+    bulle(`Vous : ${echap(t)}`, '✅ envoyé');
+  } catch (e) { bulle('Le petit mot n\'est pas parti : pas de connexion.', '📶'); }
+}
+function bulle(h, ico = '💬') {
+  const b = $('#bulle'); b.innerHTML = `<span class="ico">${ico}</span><span>${h}</span>`;
+  b.classList.remove('vue'); void b.offsetWidth; b.classList.add('vue');
+  clearTimeout(bulle.t); bulle.t = setTimeout(() => b.classList.remove('vue'), 6500);
+}
+$('#bulle').onclick = () => $('#bulle').classList.remove('vue');
+function montrerMots() {
+  const g = P && S.distance[P.id]; if (!g) return;
+  const l = listeMsgs(g), nouveaux = l.slice(g.vus || 0).filter(m => m.de !== g.moi);
+  g.vus = l.length; sauver();
+  if (!nouveaux.length) return;
+  son('ok');
+  bulle(nouveaux.slice(-3).map(m => `<b>${echap(nomAff(g.noms[m.de]))}</b> : ${echap(m.t)}`).join('<br>'));
+}
+function listeMots() {
+  const g = S.distance[P.id];
+  const l = listeMsgs(g).slice(-12).reverse().map(m => `<li><span>${m.de === g.moi ? 'Vous' : echap(nomAff(g.noms[m.de]))}</span><span>${echap(m.t)}</span></li>`).join('');
+  fenetre(`<h3>📨 Les petits mots</h3><ul class="liste">${l}</ul>`, [{ t: '💬 Répondre', cls: 'vert', f: choisirMot }, { t: 'Fermer' }]);
 }
 
 /* ---------- Parties en ligne (Firebase) ---------- */
@@ -874,19 +992,28 @@ function normCode(t) {
 function enregistrement(g) {
   const coups = M.decoderCoups(g.coups);
   const p = partieDist(g);
-  return { v: 1, seed: g.seed, noms: g.noms, coups: g.coups || '', nb: coups.length, dernier: p && p.coups.length ? p.coups[p.coups.length - 1].j : -1, maj: Date.now() };
+  return { v: 1, seed: g.seed, noms: g.noms, coups: g.coups || '', nb: coups.length, dernier: p && p.coups.length ? p.coups[p.coups.length - 1].j : -1, tour: p ? (p.fini ? -1 : p.tour) : 0, maj: Date.now() };
 }
 function suivreNotif(g) {
   if (!A || !A.suivrePartie || !EN_LIGNE) return;
-  try { A.suivrePartie(FIREBASE_URL, g.id, g.moi, nomAff(g.noms[1 - g.moi]), M.decoderCoups(g.coups).length, S.reglages.notifs ? 1 : 0); } catch (e) {}
+  try { A.suivrePartie(FIREBASE_URL, g.id, g.moi, autresNoms(g), M.decoderCoups(g.coups).length, S.reglages.notifs ? 1 : 0); } catch (e) {}
 }
 function messageAttente() {
   const g = S.distance[P.id];
   if (g && g.aEnvoyer) return '📶 Pas de connexion pour l\'instant : votre coup partira tout seul dès qu\'Internet revient.';
-  if (g && g.noms[1] === '?') return `Votre amie n'a pas encore rejoint la partie. Donnez-lui le code <b>${echap(P.id)}</b> (menu « Plus »).`;
+  const manque = g ? g.noms.filter(n => n === '?').length : 0;
+  if (g && g.noms[P.tour] === '?') return (manque > 1 ? `${manque} amies n'ont pas encore rejoint la partie. Donnez-leur` : `Votre amie n'a pas encore rejoint la partie. Donnez-lui`) + ` le code <b>${echap(P.id)}</b> (menu « Plus »).`;
   return `En attente du coup de <b>${echap(nomAdversaire())}</b>. Il s'affichera ici tout seul.`;
 }
-async function nouvellePartieEnLigne() {
+function nouvellePartieEnLigne() {
+  fenetre('<h3>Combien serez-vous ?</h3><p class="doux">En vous comptant.</p>', [
+    { t: '👭 À deux : vous et une amie', cls: 'plein', f: () => creerPartieEnLigne(2) },
+    { t: '👩‍👩‍👧 À trois', f: () => creerPartieEnLigne(3) },
+    { t: '👩‍👩‍👧‍👧 À quatre', f: () => creerPartieEnLigne(4) },
+    { t: 'Annuler' },
+  ]);
+}
+async function creerPartieEnLigne(n) {
   fenetre('<h3>Création de la partie…</h3><p class="doux">Un instant.</p>', [], { fermable: false });
   try {
     let code = '';
@@ -896,7 +1023,7 @@ async function nouvellePartieEnLigne() {
     }
     if (!code) throw new Error('code');
     const seed = Math.floor(Math.random() * 2 ** 31);
-    const g = { id: code, seed, noms: [S.nom, '?'], coups: '', moi: 0, maj: Date.now() };
+    const g = { id: code, seed, noms: [S.nom].concat(Array(n - 1).fill('?')), coups: '', moi: 0, maj: Date.now() };
     await fbEcrire(code, enregistrement(g));
     S.distance[code] = g; sauver(); suivreNotif(g);
     if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
@@ -908,8 +1035,9 @@ async function nouvellePartieEnLigne() {
   }
 }
 function inviter(code, nouvelle) {
+  const g = S.distance[code], plusieurs = g && g.noms.length > 2;
   const texte = `🎲 Viens jouer avec moi à Lettres !\n\nDans le jeu, touche « Avec une amie », puis « Rejoindre une partie », et tape ce code :\n\n${code}`;
-  fenetre(`<div class="doux" style="text-align:center">${nouvelle ? 'Votre partie est prête !' : 'Code de la partie'}</div><div class="code-partie">${echap(code)}</div><p style="text-align:center">Donnez ce code à votre amie : elle le tapera une seule fois dans son jeu.</p>`, [
+  fenetre(`<div class="doux" style="text-align:center">${nouvelle ? 'Votre partie est prête !' : 'Code de la partie'}</div><div class="code-partie">${echap(code)}</div><p style="text-align:center">${plusieurs ? `Donnez ce code à vos ${g.noms.length - 1} amies : chacune le tapera une seule fois dans son jeu.` : 'Donnez ce code à votre amie : elle le tapera une seule fois dans son jeu.'}</p>`, [
     { t: '📤 Envoyer le code par WhatsApp ou SMS', cls: 'vert', f: async () => { await partager(texte); if (nouvelle) { rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); msg('C\'est vous qui commencez ! Votre amie verra votre coup en rejoignant la partie.'); } } },
   ].concat(nouvelle ? [{ t: 'Commencer à jouer', f: () => { rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); msg('C\'est vous qui commencez ! Votre amie verra votre coup en rejoignant la partie.'); } }] : [{ t: 'Fermer' }]));
 }
@@ -927,21 +1055,28 @@ async function rejoindre(saisie) {
   let r;
   try { r = await fbLire(code); } catch (e) { fenetre('<h3>Pas de connexion</h3><p>Il faut Internet pour rejoindre une partie. Vérifiez le Wi-Fi ou les données mobiles.</p>', [{ t: 'D\'accord' }]); return; }
   if (!r) { fenetre(`<h3>Code introuvable</h3><p>Je ne trouve pas de partie <b>${echap(code)}</b>. Vérifiez le code avec votre amie.</p>`, [{ t: 'Réessayer', cls: 'plein', f: () => $('#dist-rejoindre').onclick() }, { t: 'Annuler' }]); return; }
-  let moi;
-  if (r.noms[1] === '?' ) moi = 1;
-  else if (r.noms[1] === S.nom) moi = 1;
-  else if (r.noms[0] === S.nom) moi = 0;
-  else { fenetre('<h3>Partie complète</h3><p>Cette partie a déjà ses deux joueuses.</p>', [{ t: 'D\'accord' }]); return; }
-  const g = { id: code, seed: r.seed, noms: r.noms.slice(), coups: r.coups || '', moi, maj: Date.now() };
-  if (moi === 1 && r.noms[1] === '?') {
-    g.noms[1] = S.nom;
-    try { await fbEcrire(code, { noms: g.noms }, 'PATCH'); } catch (e) {}
+  let moi = r.noms.indexOf(S.nom);
+  if (moi < 0) {
+    // prend la première place libre, puis vérifie qu'une autre amie ne l'a pas prise au même moment
+    for (let essai = 0; essai < 3 && moi < 0; essai++) {
+      const k = r.noms.indexOf('?');
+      if (k < 0) break;
+      try {
+        await fetch(`${FIREBASE_URL}/parties/${encodeURIComponent(code)}/noms/${k}.json`, { method: 'PUT', body: JSON.stringify(S.nom) });
+        r = await fbLire(code);
+      } catch (e) { r.noms[k] = S.nom; }
+      if (r.noms[k] === S.nom) moi = k;
+    }
   }
+  if (moi < 0) { fenetre(`<h3>Partie complète</h3><p>Cette partie a déjà ses ${r.noms.length} joueuses.</p>`, [{ t: 'D\'accord' }]); return; }
+  const g = { id: code, seed: r.seed, noms: r.noms.slice(), coups: r.coups || '', moi, maj: Date.now(), msgs: r.msgs || {} };
+  g.vus = Object.keys(g.msgs).length;
   S.distance[code] = g; sauver(); suivreNotif(g);
   if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
   fermer(); son('ok'); rackUI = [];
   ouvrirPartie({ mode: 'distance', id: code });
-  msg(`Bienvenue dans la partie de <b>${echap(nomAff(g.noms[0]))}</b> ! ` + (partieDist(g).tour === moi ? 'C\'est à vous.' : 'Attendez son coup.'));
+  const q = partieDist(g);
+  msg(`Bienvenue dans la partie de <b>${echap(nomAff(g.noms[0]))}</b> ! ` + (q.tour === moi ? 'C\'est à vous.' : `Attendez le coup de ${echap(nomAff(g.noms[q.tour]))}.`));
 }
 // envoie le dernier coup joué ; garde-le en attente si pas de réseau
 async function envoyerEnLigne() {
@@ -949,7 +1084,8 @@ async function envoyerEnLigne() {
   g.aEnvoyer = true; g.maj = Date.now(); sauver();
   msg('Envoi de votre coup…');
   const ok = await pousser(g);
-  if (ctx.mode === 'distance' && P && P.id === id) msg(ok ? `✅ Coup envoyé à <b>${echap(nomAdversaire())}</b>. Son coup s'affichera ici tout seul.` : messageAttente());
+  if (P && P.id === id) g.noms.forEach((n, i) => { if (n !== '?' && P.joueurs[i]) P.joueurs[i].nom = n; }), rendre();
+  if (ctx.mode === 'distance' && P && P.id === id) msg(ok ? (P.joueurs.length > 2 ? (g.noms[P.tour] === '?' ? `✅ Coup envoyé. La suite quand la prochaine amie aura rejoint la partie (code <b>${echap(id)}</b>).` : `✅ Coup envoyé. Au tour de <b>${echap(g.noms[P.tour])}</b>.`) : `✅ Coup envoyé à <b>${echap(nomAdversaire())}</b>. Son coup s'affichera ici tout seul.`) : messageAttente());
 }
 async function pousser(g) {
   try {
@@ -960,7 +1096,7 @@ async function pousser(g) {
     }
     const noms = (r && r.noms) ? g.noms.map((n, i) => n === '?' ? r.noms[i] : n) : g.noms;
     g.noms = noms;
-    await fbEcrire(g.id, enregistrement(g));
+    await fbEcrire(g.id, enregistrement(g), r ? 'PATCH' : 'PUT');
     g.aEnvoyer = false; sauver(); suivreNotif(g);
     return true;
   } catch (e) { return false; }
@@ -978,6 +1114,8 @@ async function synchroniser() {
       const local = M.decoderCoups(g.coups).length;
       const nomsAvant = g.noms.join('|');
       if (r.noms) g.noms = r.noms.map((x, i) => (x === '?' && g.noms[i] !== '?') ? g.noms[i] : x);
+      const nbMsg = Object.keys(g.msgs || {}).length;
+      if (r.msgs && Object.keys(r.msgs).length !== nbMsg) { g.msgs = r.msgs; n++; }
       if ((r.nb || 0) > local) { g.coups = r.coups; g.maj = Date.now(); n++; }
       else if (g.noms.join('|') !== nomsAvant) n++;
       suivreNotif(g);
@@ -992,7 +1130,8 @@ async function rafraichir() {
   if (!n) return;
   if (ecranActuel === 'accueil') afficherAccueil();
   else if (ecranActuel === 'distance') afficherDistance();
-  else if (ecranActuel === 'partie' && ctx.mode === 'distance' && P && !pend.length) {
+  if (ecranActuel === 'partie' && ctx.mode === 'distance' && P) montrerMots();
+  if (ecranActuel === 'partie' && ctx.mode === 'distance' && P && !pend.length) {
     const avant = P.coups.length;
     const g = S.distance[P.id]; const q = partieDist(g);
     if (q && (q.coups.length > avant || q.joueurs.some((j, i) => j.nom !== P.joueurs[i].nom))) {
@@ -1069,7 +1208,7 @@ function traiterCode(texte) {
 }
 
 /* ---------- Défi du jour ---------- */
-let defi = null;
+let defi = null; window.__defi = () => defi;
 function afficherDefi() {
   const jour = auj();
   if (!defi || defi.jour !== jour) {
@@ -1081,6 +1220,7 @@ function afficherDefi() {
   // ne garder que 30 jours
   const cles = Object.keys(S.defi).sort(); while (cles.length > 30) delete S.defi[cles.shift()];
   rendreDefi();
+  classementDefi();
 }
 function rendreDefi() {
   const etat = S.defi[defi.jour];
@@ -1093,6 +1233,35 @@ function rendreDefi() {
     if (defi.choix.includes(i)) defi.choix.splice(defi.choix.indexOf(i), 1); else defi.choix.push(i);
     son('toc'); rendreDefi();
   });
+}
+/* Classement du défi entre amies (en ligne) */
+const urlDefi = (jour, uid) => `${FIREBASE_URL}/defis/${jour}${uid ? '/' + uid : ''}.json`;
+async function envoyerDefi() {
+  if (!EN_LIGNE) return;
+  const jour = defi.jour, etat = S.defi[jour];
+  try {
+    const r = await fetch(urlDefi(jour, S.uid), { method: 'PUT', body: JSON.stringify({ nom: S.nom.slice(0, 24), pts: etat.meilleur, n: etat.trouves.length }) });
+    if (r.ok) { etat.envoye = etat.meilleur; sauver(); }
+  } catch (e) {}
+  classementDefi();
+}
+async function classementDefi() {
+  const z = $('#defi-classement');
+  if (!EN_LIGNE) { z.style.display = 'none'; return; }
+  const jour = defi.jour;
+  let d = null;
+  try { const r = await fetch(urlDefi(jour), { cache: 'no-store' }); if (r.ok) d = await r.json(); } catch (e) {}
+  if (!d || defi.jour !== jour) { z.style.display = S.defi[jour].trouves.length ? '' : 'none'; $('#defi-classe').innerHTML = '<li class="doux">Le classement apparaîtra quand Internet sera disponible.</li>'; return; }
+  const l = Object.entries(d).filter(([k, v]) => v && typeof v.pts === 'number').map(([k, v]) => ({ moi: k === S.uid, nom: String(v.nom || '?'), pts: v.pts, n: v.n || 0 }))
+    .sort((a, b) => b.pts - a.pts || b.n - a.n);
+  const medailles = ['🥇', '🥈', '🥉'];
+  let rang = 0, prec = null;
+  const lignes = l.map((x, i) => { if (!prec || x.pts !== prec.pts || x.n !== prec.n) rang = i; prec = x;
+    return { x, h: `<li class="${x.moi ? 'moi' : ''}"><span>${medailles[rang] || (rang + 1) + '.'} ${x.moi ? '<b>Vous</b>' : echap(x.nom)}</span><span>${x.pts} pts <small class="doux">(${x.n} mot${x.n > 1 ? 's' : ''})</small></span></li>` }; });
+  let vis = lignes.slice(0, 10); const m = lignes.findIndex(y => y.x.moi);
+  if (m >= 10) vis = vis.concat([{ h: '<li class="doux"><span>…</span></li>' }, lignes[m]]);
+  z.style.display = '';
+  $('#defi-classe').innerHTML = vis.map(y => y.h).join('') || '<li class="doux">Personne n\'a encore joué aujourd\'hui. Soyez la première !</li>';
 }
 $('#defi-effacer').onclick = () => { defi.choix.pop(); rendreDefi(); };
 $('#defi-melanger').onclick = () => { defi.ordre.sort(() => Math.random() - .5); son('toc'); rendreDefi(); };
@@ -1119,6 +1288,7 @@ $('#defi-valider').onclick = () => {
   if (pts >= defi.max) { $('#defi-msg').innerHTML = `🏆 <b>Parfait !</b> ${mot} est le meilleur mot du jour (${pts} points).`; confettis(60); son('scrabble'); }
   else { $('#defi-msg').innerHTML = `${BRAVO[Math.floor(Math.random() * BRAVO.length)]} <b>${mot}</b> : ${pts} points.`; son('ok'); }
   sauver(); rendreDefi();
+  envoyerDefi();
 };
 $('#defi-solutions').onclick = () => {
   const top = defi.sol.slice(0, 8).map(s => `<li><b>${s.mot}</b><span>${s.points} pts</span></li>`).join('');
@@ -1205,8 +1375,8 @@ function rendreCR() {
   });
   const dur = CR.g.niveau === 'difficile';
   const aideDef = m.simple && m.simple !== m.def;
-  $('#cr-def').innerHTML = `<button class="fl" id="cr-prec">‹</button><span style="flex:1"><b>${m.num} ${m.h ? '→' : '↓'}</b> ${echap(m.def)}${dur ? '' : ` <span class="doux">(${m.lettres.length} lettres)</span>`}</span>${aideDef ? '<button class="simple" id="cr-simple" title="Définition plus simple">💬</button>' : ''}<button class="fl" id="cr-suiv">›</button>`;
-  if (aideDef) $('#cr-simple').onclick = () => fenetre(`<h3>Plus simplement…</h3><p style="font-size:1.15rem">${echap(m.simple)}</p><p class="doux">${m.lettres.length} lettres</p>`, [{ t: 'Merci !' }]);
+  $('#cr-def').innerHTML = `<button class="fl" id="cr-prec">‹</button><span style="flex:1"><b>${m.num} ${m.h ? '→' : '↓'}</b> ${echap(m.def)}${dur ? '' : ` <span class="doux">(${m.lettres.length} lettres)</span>`}</span>${boutonVoix(m.def)}${aideDef ? '<button class="simple" id="cr-simple" title="Définition plus simple">💬</button>' : ''}<button class="fl" id="cr-suiv">›</button>`;
+  if (aideDef) $('#cr-simple').onclick = () => fenetre(`<h3>Plus simplement… ${boutonVoix(m.simple)}</h3><p style="font-size:1.15rem">${echap(m.simple)}</p><p class="doux">${m.lettres.length} lettres</p>`, [{ t: 'Merci !' }]);
   $('#cr-prec').onclick = () => crAllerMot(-1);
   $('#cr-suiv').onclick = () => crAllerMot(1);
 }
@@ -1329,7 +1499,7 @@ function afficherCarnet() {
 function afficherReglages() {
   $('#r-prenom').textContent = S.nom + ' ✎';
   const seg = (id, v) => $$(id + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
-  seg('#r-taille', S.reglages.taille); seg('#r-zoom', S.reglages.zoomAuto); seg('#r-notifs', S.reglages.notifs);
+  seg('#r-taille', S.reglages.taille); seg('#r-notifs', S.reglages.notifs); seg('#r-meilleur', S.reglages.meilleurCoup);
   $('#ligne-notifs').style.display = (EN_LIGNE && A && A.suivrePartie) ? '' : 'none'; seg('#r-son', S.reglages.son); seg('#r-musique', S.reglages.musique); seg('#r-inconnu', S.reglages.inconnu);
   $('#mes-mots').innerHTML = S.mesMots.map(m => `<li data-mm="${m}"><b>${m}</b><span>✕</span></li>`).join('') || '<li class="doux">Aucun pour l\'instant.</li>';
   $$('[data-mm]').forEach(li => li.onclick = () => { S.mesMots = S.mesMots.filter(x => x !== li.dataset.mm); sauver(); afficherReglages(); });
@@ -1339,7 +1509,7 @@ function afficherReglages() {
   $('#ligne-volume').style.display = musique ? '' : 'none';
   $('#r-volume').value = S.reglages.volume;
 }
-[['#r-notifs', 'notifs', Number], ['#r-zoom', 'zoomAuto', Number], ['#r-taille', 'taille', Number], ['#r-son', 'son', Number], ['#r-musique', 'musique', Number], ['#r-inconnu', 'inconnu', String]].forEach(([id, k, conv]) => {
+[['#r-meilleur', 'meilleurCoup', Number], ['#r-notifs', 'notifs', Number], ['#r-taille', 'taille', Number], ['#r-son', 'son', Number], ['#r-musique', 'musique', Number], ['#r-inconnu', 'inconnu', String]].forEach(([id, k, conv]) => {
   $(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     S.reglages[k] = conv(b.dataset.v); sauver(); appliquerReglages(); afficherReglages();
@@ -1365,7 +1535,7 @@ function demarrer() {
   S = charger();
   appliquerReglages();
   neige();
-  $('#zen').textContent = '« ' + ZEN[Math.floor(Math.random() * ZEN.length)] + ' »';
+  $('#zen').textContent = '« ' + ZEN_TOUT[Math.floor(Math.random() * ZEN_TOUT.length)] + ' »';
   if (!S.nom) {
     aller('prenom');
     const go = () => {
@@ -1436,5 +1606,223 @@ window.verifierPressePapiers = function () {
   ]);
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !EN_LIGNE) setTimeout(window.verifierPressePapiers, 300); });
+const segMM = (id, v) => $$(id + ' button').forEach(x => x.classList.toggle('on', x.dataset.v === String(v)));
+/* ---------- Mot mystère (façon Motus) ---------- */
+const MY = { essaisMax: 6 };
+let mys = null; // { mot, entree, def, essais:[], fini, gagne, jour }
+function poolMystere(min, max) {
+  if (!poolMystere.c) poolMystere.c = {};
+  const k = min + '-' + max;
+  if (!poolMystere.c[k]) poolMystere.c[k] = CROISES.BANQUE.filter(e => e.defs.length && e.lettres.length >= min && e.lettres.length <= max && /^[A-Z]+$/.test(e.lettres) && D.connu(e.lettres))
+    .sort((a, b) => a.lettres < b.lettres ? -1 : 1);
+  return poolMystere.c[k];
+}
+function afficherMystere() {
+  if (!S.mystere) S.mystere = { joues: 0, gagnes: 0, serie: 0, jours: {} };
+  if (!mys || (mys.jour && mys.jour !== auj())) nouveauMystere('jour');
+  rendreMystere();
+}
+function nouveauMystere(type) {
+  const r = type === 'jour' ? M.rng(M.hashTexte('mystere' + auj())) : Math.random;
+  const pool = type === 'jour' ? poolMystere(6, 6) : poolMystere(5, 7);
+  const e = pool[Math.floor(r() * pool.length)];
+  const sauve = type === 'jour' ? S.mystere.jours[auj()] : null;
+  mys = { mot: e.lettres, def: e.defs[0], affiche: e.mot, jour: type === 'jour' ? auj() : null, essais: sauve ? sauve.essais.slice() : [], entree: e.lettres[0], fini: false, gagne: false };
+  if (sauve) { mys.fini = sauve.fini; mys.gagne = sauve.gagne; }
+  $('#mys-msg').innerHTML = type === 'jour' ? 'Le mot du jour, le même pour vous et vos amies. La première lettre est donnée.' : `Un mot de ${mys.mot.length} lettres. La première lettre est donnée.`;
+  if (mys.fini) finMystere(true);
+}
+function couleursMystere(essai, mot) {
+  const res = Array(mot.length).fill('absent'), reste = {};
+  for (let i = 0; i < mot.length; i++) { if (essai[i] === mot[i]) res[i] = 'bien'; else reste[mot[i]] = (reste[mot[i]] || 0) + 1; }
+  for (let i = 0; i < mot.length; i++) if (res[i] !== 'bien' && reste[essai[i]]) { res[i] = 'mal'; reste[essai[i]]--; }
+  return res;
+}
+function rendreMystere() {
+  const n = mys.mot.length, lignes = [];
+  $('#mys-titre').textContent = mys.jour ? 'Le mot mystère du jour' : 'Un mot mystère';
+  for (let l = 0; l < MY.essaisMax; l++) {
+    let cases = '';
+    const e = mys.essais[l];
+    const col = e ? couleursMystere(e, mys.mot) : null;
+    for (let i = 0; i < n; i++) {
+      let lettre = '', cls = '';
+      if (e) { lettre = e[i]; cls = col[i]; }
+      else if (l === mys.essais.length && !mys.fini) { lettre = mys.entree[i] || (i === 0 ? mys.mot[0] : ''); cls = i < mys.entree.length ? 'tape' : (i === 0 ? 'indice' : ''); if (i === mys.entree.length) cls += ' curseur'; }
+      cases += `<div class="mc ${cls}"><span>${lettre}</span></div>`;
+    }
+    lignes.push(`<div class="mys-ligne" style="grid-template-columns:repeat(${n},1fr)">${cases}</div>`);
+  }
+  $('#mys-grille').innerHTML = lignes.join('');
+  // état des touches
+  const etat = {};
+  mys.essais.forEach(e => couleursMystere(e, mys.mot).forEach((c, i) => { const l = e[i], p = etat[l]; if (c === 'bien' || (c === 'mal' && p !== 'bien') || !p) etat[l] = c; }));
+  $$('#mys-clavier [data-k]').forEach(b => { b.className = 'touche ' + (etat[b.dataset.k] || ''); });
+  $('#mys-clavier').style.display = mys.fini ? 'none' : '';
+  $('#mys-fin').style.display = mys.fini ? '' : 'none';
+  $('#mys-stats').textContent = `${S.mystere.gagnes} mot${S.mystere.gagnes > 1 ? 's' : ''} trouvé${S.mystere.gagnes > 1 ? 's' : ''} · série : ${S.mystere.serie}`;
+}
+(function clavierMystere() {
+  const r = ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'];
+  $('#mys-clavier').innerHTML = r.map((l, i) => `<div class="rang">${[...l].map(c => `<button class="touche" data-k="${c}">${c}</button>`).join('')}${i === 2 ? '<button class="touche large" data-k="⌫">⌫</button>' : ''}</div>`).join('') +
+    '<div class="rang"><button class="btn vert large" id="mys-valider">✓ Valider</button></div>';
+  $('#mys-clavier').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b || !mys || mys.fini) return;
+    const k = b.dataset.k; son('toc');
+    if (k === '⌫') { if (mys.entree.length > 1) mys.entree = mys.entree.slice(0, -1); }
+    else if (mys.entree.length < mys.mot.length) mys.entree += k;
+    rendreMystere();
+  });
+  $('#mys-valider').onclick = validerMystere;
+})();
+function validerMystere() {
+  const e = mys.entree, n = mys.mot.length;
+  if (e.length < n) { $('#mys-msg').textContent = `Il faut ${n} lettres. Il en manque ${n - e.length}.`; son('doux'); return; }
+  if (e[0] !== mys.mot[0]) { $('#mys-msg').textContent = `Le mot commence par ${mys.mot[0]}.`; return; }
+  if (!D.connu(e)) { $('#mys-msg').innerHTML = `Je ne connais pas « ${e} ». Essayez un autre mot, cet essai ne compte pas.`; son('doux'); return; }
+  mys.essais.push(e); mys.entree = mys.mot[0];
+  if (e === mys.mot) { mys.fini = mys.gagne = true; }
+  else if (mys.essais.length >= MY.essaisMax) mys.fini = true;
+  else { const c = couleursMystere(e, mys.mot); const b = c.filter(x => x === 'bien').length; $('#mys-msg').innerHTML = `${b} lettre${b > 1 ? 's' : ''} bien placée${b > 1 ? 's' : ''}. Encore ${MY.essaisMax - mys.essais.length} essai${MY.essaisMax - mys.essais.length > 1 ? 's' : ''}.`; son('ok'); }
+  if (mys.fini) {
+    S.mystere.joues++;
+    if (mys.gagne) { S.mystere.gagnes++; S.mystere.serie++; } else S.mystere.serie = 0;
+    noterJour();
+  }
+  if (mys.jour) { S.mystere.jours[mys.jour] = { essais: mys.essais, fini: mys.fini, gagne: mys.gagne }; const c = Object.keys(S.mystere.jours).sort(); while (c.length > 20) delete S.mystere.jours[c.shift()]; }
+  sauver(); rendreMystere();
+  if (mys.fini) finMystere();
+}
+function finMystere(deja) {
+  const t = mys.gagne ? `${deja ? '✅' : '🎉'} <b>Bravo !</b> Trouvé en ${mys.essais.length} essai${mys.essais.length > 1 ? 's' : ''}.` : `Dommage ! Le mot était <b>${mys.mot}</b>.`;
+  $('#mys-msg').innerHTML = t;
+  $('#mys-def').innerHTML = `<b>${echap(mys.affiche.toUpperCase())}</b> ${boutonVoix(mys.affiche + '. ' + mys.def)}<br><span class="doux">${echap(mys.def)}</span>`;
+  if (!deja) { if (mys.gagne) { confettis(60); son('scrabble'); } else son('doux'); }
+  $('#mys-jour').style.display = mys.jour ? 'none' : '';
+  $('#mys-autre').textContent = mys.jour ? '🎲 Jouer avec un autre mot' : '🎲 Encore un autre mot';
+}
+$('#mys-autre').onclick = () => { nouveauMystere('libre'); rendreMystere(); };
+$('#mys-jour').onclick = () => { nouveauMystere('jour'); rendreMystere(); };
+$('#mys-aide').onclick = () => fenetre(`<h3>Comment jouer ?</h3><p>Trouvez le mot caché en ${MY.essaisMax} essais. La première lettre est donnée.</p>
+  <p>Tapez un mot avec le clavier puis touchez <b>Valider</b>. Ensuite les cases changent de couleur :</p>
+  <ul class="liste"><li><span><span class="mc bien mini"><span>A</span></span> carré rouge</span><span>bonne lettre, bonne place</span></li><li><span><span class="mc mal mini"><span>A</span></span> rond jaune</span><span>bonne lettre, mauvaise place</span></li><li><span><span class="mc absent mini"><span>A</span></span> gris</span><span>lettre absente</span></li></ul>`, [{ t: 'Compris !', cls: 'plein' }]);
+
+/* ---------- Mots mêlés ---------- */
+let mm = null; // { n, grille:[], mots:[{m,aff,cases,trouve,coul}], debut:null, theme }
+const COUL_MM = ['#f6c6a8', '#bfe0c6', '#c9d8f2', '#f2d38a', '#e6c3e6', '#f4b6b6', '#b9e2e0', '#dcd0b0', '#cfe6a8', '#f0c4d8'];
+function afficherMeles() {
+  $('#mm-choix').style.display = ''; $('#mm-jeu').style.display = 'none';
+  segMM('#mm-niveau', S.melesNiveau || 'facile');
+  const auj1 = THEMES_MELES[Math.abs(M.hashTexte('meles' + auj())) % THEMES_MELES.length];
+  $('#mm-jour-sous').textContent = `${auj1.i} ${auj1.t}`;
+  $('#mm-themes').innerHTML = THEMES_MELES.map((t, i) => `<button class="tuile-menu" data-mmt="${i}"><span class="ico">${t.i}</span><b>${t.t}</b></button>`).join('');
+  $$('[data-mmt]').forEach(b => b.onclick = () => lancerMeles(+b.dataset.mmt, Math.random));
+  if (S.meles && S.meles.n && !S.meles.fini) {
+    $('#mm-reprendre').innerHTML = `<button class="gros principal" id="mm-rep"><span class="ico">▶</span><span>Reprendre la grille<small>${echap(S.meles.theme)} — ${S.meles.mots.filter(m => m.trouve).length} / ${S.meles.mots.length} mots</small></span></button>`;
+    $('#mm-rep').onclick = () => { mm = S.meles; ouvrirMeles(); };
+  } else $('#mm-reprendre').innerHTML = '';
+}
+$('#mm-niveau').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.melesNiveau = b.dataset.v; sauver(); segMM('#mm-niveau', b.dataset.v); });
+$('#mm-jour').onclick = () => { const i = Math.abs(M.hashTexte('meles' + auj())) % THEMES_MELES.length; lancerMeles(i, M.rng(M.hashTexte('meles-grille' + auj() + (S.melesNiveau || 'facile')))); };
+function genererMeles(theme, niveau, r) {
+  const facile = niveau !== 'difficile', n = facile ? 8 : 10, combien = facile ? 7 : 10;
+  const dirs = facile ? [[0, 1], [1, 0]] : [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
+  const cands = theme.m.split(/\s+/).filter(w => /^[a-zàâäéèêëîïôöûüùçœ]+$/i.test(w)).map(w => ({ aff: w, m: D.norm(w).replace(/[^A-Z]/g, '') })).filter(x => x.m.length >= 3 && x.m.length <= n);
+  for (let essai = 0; essai < 40; essai++) {
+    const g = Array(n * n).fill(''), mots = [];
+    const liste = melangerTab(cands.slice(), r).slice(0, combien + 4).sort((a, b) => b.m.length - a.m.length);
+    for (const w of liste) {
+      if (mots.length >= combien) break;
+      let place = null;
+      for (let t = 0; t < 150 && !place; t++) {
+        const [dy, dx] = dirs[Math.floor(r() * dirs.length)];
+        const y0 = Math.floor(r() * n), x0 = Math.floor(r() * n), cases = [];
+        let ok = true;
+        for (let k = 0; k < w.m.length; k++) {
+          const y = y0 + dy * k, x = x0 + dx * k;
+          if (y < 0 || x < 0 || y >= n || x >= n || (g[y * n + x] && g[y * n + x] !== w.m[k])) { ok = false; break; }
+          cases.push(y * n + x);
+        }
+        if (ok) place = cases;
+      }
+      if (place) { place.forEach((c, k) => g[c] = w.m[k]); mots.push({ m: w.m, aff: w.aff, cases: place, trouve: false }); }
+    }
+    if (mots.length >= Math.min(combien, cands.length) - 1) {
+      const freq = 'EEEEEEAAAAASSSSIIIIINNNNTTTTRRRRUUUULLLOOODDCCPMMVGFBHQ';
+      for (let i = 0; i < g.length; i++) if (!g[i]) g[i] = freq[Math.floor(r() * freq.length)];
+      mots.sort((a, b) => a.aff.localeCompare(b.aff, 'fr'));
+      mots.forEach((m, i) => m.coul = COUL_MM[i % COUL_MM.length]);
+      return { n, grille: g, mots, theme: theme.t, ico: theme.i, debut: null, fini: false, niveau };
+    }
+  }
+  return null;
+}
+function melangerTab(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lancerMeles(i, r) {
+  mm = genererMeles(THEMES_MELES[i], S.melesNiveau || 'facile', r);
+  if (!mm) return;
+  S.meles = mm; sauver(); ouvrirMeles();
+}
+function ouvrirMeles() {
+  $('#mm-choix').style.display = 'none'; $('#mm-jeu').style.display = '';
+  $('#mm-msg').innerHTML = mm.niveau === 'difficile' ? 'Les mots peuvent être dans tous les sens, même à l\'envers ou en diagonale.' : 'Les mots se lisent de gauche à droite ou de haut en bas.';
+  rendreMeles(); window.scrollTo(0, 0);
+}
+function rendreMeles() {
+  $('#mm-titre').textContent = `${mm.ico} ${mm.theme}`;
+  const g = $('#mm-grille'); g.style.gridTemplateColumns = `repeat(${mm.n},1fr)`;
+  const coul = {};
+  mm.mots.forEach(m => { if (m.trouve) m.cases.forEach(c => (coul[c] = coul[c] || []).push(m.coul)); });
+  g.innerHTML = mm.grille.map((l, i) => {
+    const c = coul[i], st = c ? (c.length > 1 ? `background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)` : `background:${c[0]}`) : '';
+    return `<div class="ml${mm.debut === i ? ' debut' : ''}${c ? ' trouvee' : ''}" data-i="${i}" style="${st}">${l}</div>`;
+  }).join('');
+  $('#mm-liste').innerHTML = mm.mots.map(m => `<li class="${m.trouve ? 'barre' : ''}" style="${m.trouve ? 'background:' + m.coul : ''}">${echap(m.aff)}</li>`).join('');
+  const t = mm.mots.filter(m => m.trouve).length;
+  $('#mm-compte').textContent = `${t} / ${mm.mots.length}`;
+}
+(function interactionMeles() {
+  const g = $('#mm-grille'); let appui = null;
+  const caseSous = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest('.ml') ? +el.closest('.ml').dataset.i : null; };
+  g.addEventListener('pointerdown', e => { appui = caseSous(e); if (appui != null) { try { g.releasePointerCapture(e.pointerId); } catch (x) {} } });
+  g.addEventListener('pointerup', e => {
+    const fin = caseSous(e); if (appui == null || fin == null || !mm || mm.fini) { appui = null; return; }
+    if (fin !== appui) { essayerMeles(appui, fin); appui = null; return; }
+    appui = null;
+    if (mm.debut == null) { mm.debut = fin; son('toc'); $('#mm-msg').textContent = 'Touchez maintenant la dernière lettre du mot.'; }
+    else if (mm.debut === fin) { mm.debut = null; $('#mm-msg').textContent = 'Touchez la première lettre d\'un mot.'; }
+    else essayerMeles(mm.debut, fin);
+    rendreMeles();
+  });
+})();
+function essayerMeles(a, b) {
+  const n = mm.n, ya = Math.floor(a / n), xa = a % n, yb = Math.floor(b / n), xb = b % n;
+  const dy = Math.sign(yb - ya), dx = Math.sign(xb - xa), long = Math.max(Math.abs(yb - ya), Math.abs(xb - xa)) + 1;
+  mm.debut = null;
+  if (!(ya === yb || xa === xb || Math.abs(yb - ya) === Math.abs(xb - xa))) { $('#mm-msg').textContent = 'Les deux lettres doivent être sur la même ligne, colonne ou diagonale.'; son('doux'); rendreMeles(); return; }
+  const cases = []; for (let k = 0; k < long; k++) cases.push((ya + dy * k) * n + xa + dx * k);
+  const cle = cases.join(','), inv = cases.slice().reverse().join(',');
+  const m = mm.mots.find(w => !w.trouve && (w.cases.join(',') === cle || w.cases.join(',') === inv));
+  if (m) {
+    m.trouve = true; son('ok');
+    const reste = mm.mots.filter(w => !w.trouve).length;
+    $('#mm-msg').innerHTML = `${BRAVO[Math.floor(Math.random() * BRAVO.length)]} <b>${echap(m.aff)}</b>` + (reste ? ` — encore ${reste} mot${reste > 1 ? 's' : ''}.` : '');
+    if (!reste) {
+      mm.fini = true; S.stats.meles = (S.stats.meles || 0) + 1; noterJour(); confettis(70); son('scrabble');
+      setTimeout(() => fenetre(`<h3>🎉 Bravo !</h3><p>Vous avez trouvé les ${mm.mots.length} mots du thème « ${echap(mm.theme)} ».</p>`, [{ t: 'Une autre grille', cls: 'plein', f: afficherMeles }, { t: 'Regarder la grille' }]), 700);
+    }
+  } else {
+    const mot = cases.map(c => mm.grille[c]).join('');
+    $('#mm-msg').innerHTML = `« ${mot} » n'est pas dans la liste. Essayez encore !`; son('doux');
+  }
+  sauver(); rendreMeles();
+}
+$('#mm-indice').onclick = () => {
+  const m = mm.mots.find(w => !w.trouve); if (!m) return;
+  mm.debut = m.cases[0]; rendreMeles();
+  $('#mm-msg').innerHTML = `💡 Le mot <b>${echap(m.aff)}</b> commence par la lettre entourée. Touchez sa dernière lettre.`;
+};
+$('#mm-retour').onclick = () => afficherMeles();
+
 demarrer();
 })();

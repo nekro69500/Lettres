@@ -67,7 +67,6 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size
 .sac b { display: block; font-size: 1.1rem; color: var(--encre); }
 .cadre-plateau { position: relative; max-width: min(100%, 62vh); margin: 0 auto; overflow: auto; border-radius: 10px; background: var(--plateau); padding: 3px; box-shadow: var(--ombre); max-height: 62vh; -webkit-overflow-scrolling: touch; }
 .plateau { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); gap: 2px; width: 100%; aspect-ratio: 1; }
-.cadre-plateau.zoom .plateau { width: 190%; }
 .case { position: relative; min-width: 0; min-height: 0; background: var(--case); border-radius: 3px; display: grid; place-items: center; font-size: .42rem; font-weight: 700; color: rgba(255,255,255,.95); text-align: center; line-height: 1; overflow: hidden; }
 .zoom .case { font-size: .62rem; }
 .case.T { background: var(--mt); } .case.D { background: var(--md); color: #7a2b27; } .case.t { background: var(--lt); } .case.d { background: var(--ld); color: #22506f; }
@@ -257,6 +256,55 @@ body.avec-fond .cr-niveaux .seg { background: color-mix(in srgb, var(--fond2) 85
 .gros.installer { background: var(--accent2); color: #fff; margin-bottom: 10px; }
 .gros.installer small { color: rgba(255,255,255,.88); }
 body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 94%, transparent); }
+.voix { border: none; background: var(--fond); border-radius: 10px; font-size: 1.15rem; padding: 2px 8px; margin-left: 4px; vertical-align: middle; }
+.lien-meilleur { color: var(--accent2); font-weight: 600; white-space: nowrap; }
+.cadre-plateau { touch-action: pan-x pan-y; }
+
+/* petits mots entre amies */
+.bulle { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 86px); z-index: 40; display: flex; gap: 10px; align-items: center;
+  background: var(--fond2); border: 3px solid var(--accent2); border-radius: 18px; padding: 12px 16px; box-shadow: 0 8px 28px rgba(0,0,0,.25);
+  font-size: 1.15rem; line-height: 1.4; transform: translateY(-160%); opacity: 0; transition: transform .35s ease, opacity .35s; pointer-events: none; }
+.bulle.vue { transform: none; opacity: 1; pointer-events: auto; }
+.bulle .ico { font-size: 1.6rem; }
+.petits-mots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.petits-mots .btn { font-size: 1.05rem; padding: 12px 6px; }
+.scores.n3 .score .nom, .scores.n4 .score .nom { font-size: .75rem; }
+.scores.n3 .score .pts, .scores.n4 .score .pts { font-size: 1.15rem; }
+.scores.n4 { gap: 4px; } .scores.n4 .score { padding: 3px 5px; }
+.classement li.moi { background: rgba(47,125,91,.12); border-radius: 10px; }
+
+/* Mot mystère */
+.mys-grille { display: flex; flex-direction: column; gap: 6px; margin: 8px auto 12px; max-width: 440px; }
+.mys-ligne { display: grid; gap: 6px; }
+.mc { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: #1f5d8c; border-radius: 6px; color: #fff; font-weight: 800; font-size: clamp(1.5rem, 8vw, 2.3rem); position: relative; }
+.mc span { position: relative; z-index: 1; }
+.mc.tape, .mc.indice { background: #2d73a8; }
+.mc.indice span { opacity: .55; }
+.mc.curseur { box-shadow: inset 0 -5px 0 #ffd76e; }
+.mc.bien { background: #c8323a; }
+.mc.mal { background: #1f5d8c; }
+.mc.mal::before { content: ''; position: absolute; inset: 7%; border-radius: 50%; background: #f2c12e; }
+.mc.mal span { color: #3a2a00; }
+.mc.absent { background: #8a94a0; }
+.mc.mini { display: inline-flex; width: 1.8em; font-size: 1rem; vertical-align: middle; margin-right: 6px; }
+.mys-clavier .rang { display: flex; gap: 4px; justify-content: center; margin-bottom: 6px; }
+.mys-clavier .touche { flex: 1; min-width: 0; height: 54px; border: none; border-radius: 8px; background: var(--fond2); box-shadow: var(--ombre); font-size: 1.35rem; font-weight: 700; padding: 0; }
+.mys-clavier .touche.large { flex: 1.6; }
+.mys-clavier .touche.bien { background: #c8323a; color: #fff; }
+.mys-clavier .touche.mal { background: #f2c12e; }
+.mys-clavier .touche.absent { background: #b9bfc6; color: #666; }
+.mys-clavier .btn.large { flex: 1; font-size: 1.2rem; }
+/* Mots mêlés */
+.mm-themes .tuile-menu { min-height: 0; flex-direction: row; align-items: center; gap: 8px; padding: 12px; }
+.mm-themes .tuile-menu .ico { font-size: 1.5rem; }
+.mm-grille { display: grid; gap: 2px; background: var(--fond2); border-radius: 14px; padding: 6px; box-shadow: var(--ombre); touch-action: none; user-select: none; -webkit-user-select: none; margin: 6px 0; }
+.ml { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: min(7.2cqw, 2rem); border-radius: 8px; container-type: normal; }
+.mm-grille { container-type: inline-size; }
+.ml.debut { outline: 4px solid var(--accent); outline-offset: -3px; background: #fff3c4; }
+.mm-liste { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mm-liste li { background: var(--fond2); border-radius: 20px; padding: 6px 12px; font-size: 1.1rem; box-shadow: var(--ombre); }
+.mm-liste li.barre { text-decoration: line-through; opacity: .75; }
+body.avec-fond .mys-clavier .touche:not(.bien):not(.mal):not(.absent), body.avec-fond .mm-liste li:not(.barre) { background: rgba(255,253,248,.92); }
 </style>
 </head>
 <body data-theme="noel">
@@ -285,6 +333,8 @@ body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 9
     <button class="tuile-menu" data-aller="croises"><span class="ico">✏️</span><b>Mots croisés</b><small id="sous-croises">Une grille à chaque fois</small></button>
     <button class="tuile-menu" data-aller="distance"><span class="ico">💌</span><b>Avec une amie</b><small id="sous-dist">À distance, par message</small></button>
     <button class="tuile-menu" data-aller="local"><span class="ico">👭</span><b>À deux ici</b><small id="sous-local">On se passe le téléphone</small></button>
+    <button class="tuile-menu" data-aller="mystere"><span class="ico">🔤</span><b>Mot mystère</b><small>Trouvez le mot en 6 essais</small></button>
+    <button class="tuile-menu" data-aller="meles"><span class="ico">🔍</span><b>Mots mêlés</b><small>Retrouvez les mots cachés</small></button>
   </div>
   <button class="mdj-ligne" id="carte-mdj"><span class="doux">Le mot du jour :</span> <b id="mdj-mot"></b> <span class="fl">›</span></button>
   <div class="petits">
@@ -355,7 +405,8 @@ body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 9
     <div class="sac">sac<b id="sac">0</b></div>
   </div>
   <div class="cadre-plateau" id="cadre"><div class="plateau" id="plateau"></div></div>
-  <div class="message" id="message"></div>
+  <div class="bulle" id="bulle" role="status"></div>
+      <div class="message" id="message"></div>
   <div class="chevalet" id="chevalet"></div>
   <div class="actions" id="actions">
     <button class="valider" id="b-valider"><span class="i">✓</span>Valider</button>
@@ -381,7 +432,41 @@ body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 9
   </div>
   <div class="message" id="defi-msg"></div>
   <div class="carte"><b>Mes mots du jour</b> <span class="doux" id="defi-score"></span><ul class="liste" id="defi-trouves"></ul></div>
+  <div class="carte" id="defi-classement" style="display:none"><b>🏅 Le classement du jour</b> <span class="doux">entre amies, avec le meilleur mot de chacune</span><ul class="liste classement" id="defi-classe"></ul></div>
   <button class="btn large" id="defi-solutions">🐱 Je donne ma langue au chat</button>
+</section>
+
+<!-- Mot mystère -->
+<section class="ecran" id="ecran-mystere">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button><h2 style="margin:0;flex:1" id="mys-titre">Mot mystère</h2><button class="btn" id="mys-aide" style="padding:8px 14px">?</button></div>
+  <div class="message" id="mys-msg"></div>
+  <div class="mys-grille" id="mys-grille"></div>
+  <div class="mys-clavier" id="mys-clavier"></div>
+  <div id="mys-fin" style="display:none">
+    <div class="carte" id="mys-def"></div>
+    <button class="btn plein large" id="mys-autre">🎲 Jouer avec un autre mot</button>
+    <button class="btn large" id="mys-jour" style="margin-top:8px">☀️ Revenir au mot du jour</button>
+  </div>
+  <p class="doux" id="mys-stats" style="text-align:center"></p>
+</section>
+
+<!-- Mots mêlés -->
+<section class="ecran" id="ecran-meles">
+  <div id="mm-choix">
+    <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button><h2 style="margin:0;flex:1">Mots mêlés</h2></div>
+    <div id="mm-reprendre"></div>
+    <div class="cr-niveaux"><span>Difficulté :</span><div class="seg" id="mm-niveau"><button data-v="facile">Facile</button><button data-v="difficile">Plus dur</button></div></div>
+    <button class="gros principal" id="mm-jour"><span class="ico">☀️</span><span>Le thème du jour<small id="mm-jour-sous"></small></span></button>
+    <p class="doux" style="margin:14px 2px 8px">Ou choisissez un thème :</p>
+    <div class="tuiles mm-themes" id="mm-themes"></div>
+  </div>
+  <div id="mm-jeu" style="display:none">
+    <div class="titre-ligne"><button class="retour" id="mm-retour">‹ Thèmes</button><h2 style="margin:0;flex:1" id="mm-titre"></h2><b id="mm-compte"></b></div>
+    <div class="mm-grille" id="mm-grille"></div>
+    <div class="message" id="mm-msg"></div>
+    <ul class="mm-liste" id="mm-liste"></ul>
+    <button class="btn large" id="mm-indice">💡 Un petit indice</button>
+  </div>
 </section>
 
 <!-- Mots croisés -->
@@ -431,7 +516,7 @@ body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 9
   <div class="reglage" id="ligne-musique" style="display:none"><span>Musique douce</span><div class="seg" id="r-musique"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
   <div class="reglage" id="ligne-volume" style="display:none"><span>Volume de la musique</span><input type="range" id="r-volume" min="5" max="100" step="5" style="width:45%;accent-color:var(--accent)"></div>
   <div class="reglage" id="ligne-notifs" style="display:none"><span>Me prévenir quand mon amie a joué</span><div class="seg" id="r-notifs"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
-  <div class="reglage"><span>Zoom en touchant le plateau</span><div class="seg" id="r-zoom"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+  <div class="reglage"><span>Après mon coup, proposer « Qu'aurais-je pu jouer ? »</span><div class="seg" id="r-meilleur"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
   <div class="reglage"><span>Mot inconnu du jeu</span><div class="seg" id="r-inconnu"><button data-v="demander">Me demander</button><button data-v="refuser">Refuser</button></div></div>
   <div class="reglage"><span>Thème</span><button class="btn" data-aller="carnet">Choisir</button></div>
   <div class="carte" style="margin-top:14px"><b>Mots que j'ai ajoutés</b><p class="doux" style="margin:.2em 0">Des mots que le jeu ne connaissait pas et que vous avez acceptés. Touchez-en un pour le retirer.</p><ul class="liste" id="mes-mots"></ul></div>
@@ -452,19 +537,23 @@ body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 9
   <div class="carte aide"><h4>✋ Poser une lettre</h4><p>Vos 7 lettres sont en bas de l'écran. <b>Touchez une lettre</b> : elle se soulève. Puis <b>touchez la case</b> du plateau où vous voulez la mettre.</p><p class="doux">Vous pouvez aussi faire glisser la lettre avec le doigt.</p></div>
   <div class="carte aide"><h4>↩ Je me suis trompée</h4><p>Touchez la lettre que vous venez de poser : elle revient en bas. Le bouton <b>Reprendre</b> récupère toutes vos lettres d'un coup.</p></div>
   <div class="carte aide"><h4>✓ Valider son mot</h4><p>Pendant que vous posez, le jeu affiche le mot et ses points. Quand c'est bon, touchez le gros bouton vert <b>Valider</b>.</p><p class="doux">Le premier mot de la partie doit passer par l'étoile ★ au centre.</p></div>
-  <div class="carte aide"><h4>🔍 C'est trop petit</h4><p>Touchez le plateau : il <b>s'agrandit</b> autour de l'endroit touché. Vous pouvez alors poser vos lettres facilement. Faites glisser le doigt pour vous déplacer, et touchez <b>Tout voir</b> pour revoir le plateau entier.</p><p class="doux">Pour agrandir tous les textes : Accueil › Réglages › Taille du texte.</p></div>
-  <div class="carte aide"><h4>💡 Je suis bloquée</h4><p>Touchez <b>Indice</b> : des cases clignotent pour vous montrer où chercher. Touchez encore pour voir le mot, et une troisième fois pour que le jeu le pose à votre place.</p></div>
+  <div class="carte aide"><h4>🔍 C'est trop petit</h4><p>Posez <b>deux doigts</b> sur le plateau et <b>écartez-les</b> pour l'agrandir, comme pour une photo. Rapprochez-les pour revenir. Faites glisser un doigt pour vous déplacer.</p><p>Vous pouvez aussi toucher le bouton <b>Loupe</b>, puis <b>Tout voir</b> pour revoir le plateau entier.</p><p class="doux">Pour agrandir tous les textes : Accueil › Réglages › Taille du texte.</p></div>
+  <div class="carte aide"><h4>💡 Je suis bloquée</h4><p>Touchez <b>Indice</b> : des cases clignotent pour vous montrer où chercher. Touchez encore pour voir le mot, et une troisième fois pour que le jeu le pose à votre place.</p><p>Après votre coup contre l'ordinateur, touchez <b>« Qu'aurais-je pu jouer ? »</b> pour découvrir le meilleur mot possible avec vos lettres.</p></div>
   <div class="carte aide"><h4>⬜ La lettre blanche (joker)</h4><p>Elle remplace la lettre de votre choix. Quand vous la posez, une liste s'ouvre : touchez la lettre voulue. Elle ne rapporte aucun point.</p></div>
   <div class="carte aide"><h4>⋯ Le bouton Plus</h4><p>Pour <b>échanger</b> des lettres qui ne vous plaisent pas, <b>passer</b> votre tour, <b>annuler</b> votre dernier coup (contre l'ordinateur), revoir les coups joués ou arrêter la partie.</p></div>
-  <div class="carte aide"><h4>📚 Que veut dire ce mot ?</h4><p>Touchez un mot déjà posé sur le plateau. S'il y a Internet, le bouton « Voir la définition » ouvre le dictionnaire.</p></div>
+  <div class="carte aide"><h4>📚 Que veut dire ce mot ?</h4><p>Le bouton 🔊 lit à voix haute le mot du jour ou une définition. Touchez un mot déjà posé sur le plateau. S'il y a Internet, le bouton « Voir la définition » ouvre le dictionnaire.</p></div>
   <div class="carte aide"><h4>❓ Le jeu ne connaît pas mon mot</h4><p>Son dictionnaire n'est pas complet. Si vous êtes sûre de vous, touchez « Oui, ce mot existe » : il s'en souviendra.</p></div>
   <div class="carte aide"><h4>💌 Jouer avec une amie à distance</h4>
     <p><b>Pour commencer :</b> Accueil › « Avec une amie » › « Nouvelle partie avec une amie ». Le jeu vous donne un code, par exemple <b>SAPIN-27</b>. Touchez « Envoyer le code » et choisissez WhatsApp, puis votre amie.</p>
     <p><b>Votre amie :</b> elle ouvre Lettres › « Avec une amie » › « Rejoindre une partie », et tape le code. C'est tout !</p>
     <p><b>Ensuite :</b> jouez quand vous voulez. Le coup de votre amie apparaît tout seul, et une notification « Monique a joué ! » vous prévient. Sur l'accueil, une bannière verte indique quand c'est à vous.</p>
+    <p><b>À trois ou quatre :</b> à la création, choisissez « À trois » ou « À quatre », puis envoyez le même code à chaque amie. Chacune joue à son tour, dans l'ordre d'arrivée.</p>
+    <p><b>Petits mots :</b> pendant la partie, touchez « Plus » › « Envoyer un petit mot » (« Bravo ! », « Joli mot ! »…). Les mots reçus s'affichent en haut de l'écran.</p>
     <p class="doux">Il faut Internet. Si la connexion manque, votre coup part tout seul dès qu'elle revient.</p></div>
   <div class="carte aide"><h4>👭 Jouer à deux sur ce téléphone</h4><p>Chacune joue à son tour. Le jeu cache les lettres et vous dit quand passer le téléphone.</p></div>
-  <div class="carte aide"><h4>☀️ Le défi du jour</h4><p>Chaque jour, 7 nouvelles lettres. Touchez-les dans l'ordre pour former un mot, puis Valider. Essayez de trouver celui qui rapporte le plus !</p></div>
+  <div class="carte aide"><h4>☀️ Le défi du jour</h4><p>Chaque jour, 7 nouvelles lettres. Touchez-les dans l'ordre pour former un mot, puis Valider. Essayez de trouver celui qui rapporte le plus !</p><p>Avec Internet, le <b>classement du jour</b> montre le meilleur mot de chacune de vos amies.</p></div>
+  <div class="carte aide"><h4>🔤 Le mot mystère</h4><p>Trouvez un mot caché en 6 essais. La première lettre est donnée. Tapez un mot avec le clavier, puis Valider.</p><p><b>Carré rouge</b> : bonne lettre bien placée. <b>Rond jaune</b> : la lettre est dans le mot, mais ailleurs. <b>Gris</b> : elle n'y est pas.</p><p>Le mot du jour est le même pour toutes vos amies. Ensuite, vous pouvez en jouer d'autres.</p></div>
+  <div class="carte aide"><h4>🔍 Les mots mêlés</h4><p>Choisissez un thème. Pour entourer un mot : <b>touchez sa première lettre, puis sa dernière</b> (ou faites glisser le doigt). Le mot se colorie et se barre dans la liste.</p><p>En « Facile », les mots se lisent de gauche à droite ou de haut en bas. En « Plus dur », dans tous les sens.</p></div>
   <div class="carte aide"><h4>✏️ Les mots croisés</h4><p>Choisissez la grille du jour ou une nouvelle grille. <b>Touchez une case</b> : la définition du mot s'affiche au-dessus du clavier. Tapez les lettres avec le clavier du jeu. Touchez à nouveau la même case pour passer du mot horizontal au mot vertical.</p><p>Trois difficultés : <b>Facile</b> (définitions simples), <b>Moyen</b> (un mélange) et <b>Difficile</b> (définitions façon journal, à double sens). En moyen et difficile, le bouton 💬 à côté d'une définition donne une version plus simple.</p><p>Bloquée ? <b>Une lettre</b> ou <b>Le mot</b> vous donnent la réponse, <b>Vérifier</b> montre en rouge les lettres fausses. <b>Définitions</b> affiche toute la liste : touchez-en une pour aller à son mot.</p></div>
   <div class="carte aide"><h4>📖 Mon carnet</h4><p>Vos scores, vos dernières parties, vos plus beaux mots, et le choix des thèmes de couleurs.</p></div>
   <button class="btn plein large" data-aller="accueil">J'ai compris</button>
@@ -927,6 +1016,253 @@ G.DICO = {
   connu(m) { return D.set.has(m) || G.DICO.complet.has(m); },
 };
 })(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Contenu supplémentaire : mots du jour (anecdotes et beaux mots rares) et phrases zen. */
+(function (G) {
+'use strict';
+// [mot, définition, petite histoire]
+const ANECDOTES = [
+ ['salaire','Somme payée pour un travail.','Du latin salarium : selon la tradition, une somme liée au sel versée aux soldats romains.'],
+ ['toilette','Ensemble des soins pour se laver et s\'habiller.','À l\'origine, une « petite toile » sur laquelle on posait peignes et flacons.'],
+ ['candidat','Personne qui se présente à une élection ou un examen.','Du latin candidatus, « vêtu de blanc » : les candidats romains portaient une toge blanchie.'],
+ ['vasistas','Petit panneau vitré qui s\'ouvre en haut d\'une porte ou d\'une fenêtre.','De l\'allemand « Was ist das ? », « Qu\'est-ce que c\'est ? », lancé par la petite ouverture.'],
+ ['ordinateur','Machine qui traite l\'information.','Mot proposé en 1955 par le latiniste Jacques Perret, à la demande d\'IBM France.'],
+ ['courriel','Message électronique.','Mot créé au Québec dans les années 1990, contraction de « courrier électronique ».'],
+ ['baragouiner','Parler une langue de façon maladroite.','On le rattache souvent au breton bara (pain) et gwin (vin), mots que l\'on entendait demander.'],
+ ['charlatan','Personne qui exploite la crédulité d\'autrui.','De l\'italien ciarlatano, de ciarlare, « bavarder ».'],
+ ['chauvin','Qui admire son pays de façon excessive.','D\'après Nicolas Chauvin, soldat de l\'Empire, personnage devenu légendaire pour son patriotisme.'],
+ ['frangipane','Crème aux amandes, reine de la galette des rois.','Du marquis Frangipani, à qui l\'on attribuait un parfum à l\'amande.'],
+ ['béchamel','Sauce blanche au beurre, à la farine et au lait.','D\'après Louis de Béchameil, maître d\'hôtel de Louis XIV.'],
+ ['praline','Amande enrobée de sucre cuit.','Du maréchal du Plessis-Praslin, dont le cuisinier aurait inventé la recette.'],
+ ['macadam','Revêtement de route en pierres concassées.','Du nom de l\'ingénieur écossais John McAdam.'],
+ ['montgolfière','Ballon gonflé à l\'air chaud.','Des frères Montgolfier, qui firent voler le premier en 1783.'],
+ ['nicotine','Substance du tabac.','De Jean Nicot, ambassadeur qui fit connaître le tabac à la cour de France.'],
+ ['bégonia','Plante aux fleurs colorées.','Dédiée à Michel Bégon, intendant passionné de botanique.'],
+ ['magnolia','Arbre aux grandes fleurs parfumées.','Dédié au botaniste montpelliérain Pierre Magnol.'],
+ ['camélia','Arbuste aux fleurs élégantes.','Dédié au jésuite botaniste Georg Joseph Kamel.'],
+ ['dahlia','Fleur venue du Mexique.','Dédiée au botaniste suédois Anders Dahl.'],
+ ['fuchsia','Arbuste aux fleurs en clochettes, et couleur rose vif.','Dédié au botaniste allemand Leonhart Fuchs.'],
+ ['gardénia','Arbuste aux fleurs blanches très parfumées.','Dédié au naturaliste écossais Alexander Garden.'],
+ ['lavallière','Large cravate nouée en gros nœud.','Du nom de Louise de La Vallière, favorite de Louis XIV.'],
+ ['bottin','Annuaire.','De Sébastien Bottin, qui publia des annuaires au XIXe siècle.'],
+ ['sosie','Personne qui ressemble trait pour trait à une autre.','De Sosie, serviteur dont le dieu Mercure prend l\'apparence dans la comédie Amphitryon.'],
+ ['tartufe','Hypocrite.','Du personnage de Molière, faux dévot qui trompe toute une famille.'],
+ ['harpagon','Avare.','Du personnage de L\'Avare de Molière, qui veille sur sa cassette.'],
+ ['gavroche','Gamin de Paris, malicieux et courageux.','Du personnage des Misérables de Victor Hugo.'],
+ ['rocambolesque','Plein de péripéties invraisemblables.','De Rocambole, héros des romans-feuilletons de Ponson du Terrail.'],
+ ['pygmalion','Personne qui forme et fait réussir quelqu\'un.','Du sculpteur de la légende grecque, amoureux de sa statue.'],
+ ['mentor','Guide, conseiller expérimenté.','De Mentor, ami d\'Ulysse qui guida son fils Télémaque.'],
+ ['narcissique','Trop occupé de sa propre personne.','De Narcisse, qui tomba amoureux de son reflet dans l\'eau.'],
+ ['écho','Son qui revient vers celui qui l\'a émis.','De la nymphe Écho, condamnée à ne répéter que les derniers mots des autres.'],
+ ['panique','Peur soudaine et collective.','Du dieu Pan, dont les cris semaient la terreur.'],
+ ['volcan','Montagne qui crache de la lave.','De Vulcain, dieu romain du feu et des forges.'],
+ ['céréale','Plante dont on récolte les grains : blé, orge, maïs…','De Cérès, déesse romaine des moissons.'],
+ ['hermétique','Parfaitement fermé, ou difficile à comprendre.','D\'Hermès Trismégiste, auteur légendaire de textes secrets d\'alchimie.'],
+ ['odyssée','Long voyage plein d\'aventures.','Du poème d\'Homère qui raconte le retour d\'Ulysse.'],
+ ['marathon','Course à pied de 42,195 km.','En souvenir du soldat qui, selon la légende, courut de Marathon à Athènes annoncer la victoire.'],
+ ['dédale','Ensemble compliqué de chemins.','De Dédale, l\'architecte du labyrinthe du Minotaure.'],
+ ['mardi','Deuxième jour de la semaine.','Le jour de Mars, dieu romain de la guerre.'],
+ ['mercredi','Troisième jour de la semaine.','Le jour de Mercure, messager des dieux.'],
+ ['jeudi','Quatrième jour de la semaine.','Le jour de Jupiter, roi des dieux romains.'],
+ ['vendredi','Cinquième jour de la semaine.','Le jour de Vénus, déesse de l\'amour.'],
+ ['samedi','Sixième jour de la semaine.','Du latin sambati dies, le « jour du sabbat ».'],
+ ['janvier','Premier mois de l\'année.','De Janus, dieu romain aux deux visages, l\'un vers le passé, l\'autre vers l\'avenir.'],
+ ['juillet','Septième mois de l\'année.','En l\'honneur de Jules César.'],
+ ['août','Huitième mois de l\'année.','En l\'honneur de l\'empereur Auguste.'],
+ ['septembre','Neuvième mois de l\'année.','Du latin septem, « sept » : l\'année romaine commençait autrefois en mars.'],
+ ['décembre','Douzième mois de l\'année.','Du latin decem, « dix » : il était le dixième mois de l\'ancien calendrier romain.'],
+ ['alcool','Liquide obtenu par distillation.','De l\'arabe al-kuhl, la fine poudre noire du khôl, avant de désigner un liquide très « raffiné ».'],
+ ['chiffre','Signe qui sert à écrire les nombres.','De l\'arabe sifr, « vide », qui désignait le zéro.'],
+ ['zéro','Le nombre qui ne compte rien.','De la même racine arabe sifr, passée par l\'italien zefiro.'],
+ ['matelas','Grand coussin sur lequel on dort.','De l\'arabe matrah, « chose jetée à terre », un coussin posé au sol.'],
+ ['jupe','Vêtement qui part de la taille.','De l\'arabe jubba, sorte de longue veste.'],
+ ['sirop','Liquide épais et sucré.','De l\'arabe sharab, « boisson ».'],
+ ['magasin','Boutique.','De l\'arabe makhazin, « entrepôts ».'],
+ ['douane','Administration qui contrôle les marchandises aux frontières.','Du persan diwan, « registre », passé par l\'arabe et l\'italien.'],
+ ['échecs','Jeu de stratégie à 64 cases.','« Échec et mat » vient du persan shah mat, « le roi est pris ».'],
+ ['pyjama','Tenue pour dormir.','Du persan et de l\'hindi pay jama, « vêtement de jambes ».'],
+ ['shampooing','Produit pour laver les cheveux.','De l\'hindi champo, « masse ! », le massage du cuir chevelu.'],
+ ['jungle','Forêt tropicale très dense.','De l\'hindi jangal, « terre inculte ».'],
+ ['bungalow','Petite maison de plain-pied.','Du mot indien qui désignait une maison « à la bengalie ».'],
+ ['chocolat','Douceur à base de cacao.','Du nahuatl, la langue des Aztèques.'],
+ ['tomate','Fruit rouge du potager.','Du nahuatl tomatl, passé par l\'espagnol.'],
+ ['avocat','Fruit vert à gros noyau.','Du nahuatl ahuacatl, devenu aguacate en espagnol.'],
+ ['ouragan','Tempête très violente.','Du taïno hurakan, la langue des habitants des Antilles.'],
+ ['hamac','Lit suspendu.','Du taïno hamaca, découvert par les marins de Christophe Colomb.'],
+ ['barbecue','Grill de plein air.','Du taïno barbacoa, une grille de bois pour fumer la viande.'],
+ ['kayak','Embarcation légère à pagaie.','De l\'inuit qajaq.'],
+ ['igloo','Abri de neige.','De l\'inuit iglu, « maison ».'],
+ ['anorak','Veste imperméable à capuche.','De l\'inuit anoraq.'],
+ ['toboggan','Glissière pour enfants, ou traîneau.','D\'une langue amérindienne du Canada, où il désignait un traîneau.'],
+ ['caribou','Renne d\'Amérique du Nord.','D\'une langue amérindienne du Canada.'],
+ ['robot','Machine qui agit automatiquement.','Du tchèque robota, « travail forcé », popularisé par Karel Čapek en 1920.'],
+ ['tulle','Tissu léger et transparent.','De la ville de Tulle, en Corrèze.'],
+ ['baïonnette','Lame fixée au bout d\'un fusil.','De la ville de Bayonne, réputée pour ses couteaux.'],
+ ['bougainvillier','Plante grimpante aux fleurs vives.','En l\'honneur du navigateur Louis-Antoine de Bougainville.'],
+ ['boycott','Refus collectif d\'acheter ou de participer.','Du capitaine Charles Boycott, que ses fermiers irlandais mirent à l\'écart en 1880.'],
+ ['quarantaine','Isolement en cas de maladie.','De la « quarantaine » de jours que devaient attendre les navires suspects, à Venise.'],
+ ['cimetière','Lieu où l\'on enterre les morts.','Du grec koimêtêrion, « dortoir », le lieu du dernier sommeil.'],
+ ['école','Établissement où l\'on apprend.','Du grec scholê, qui voulait d\'abord dire « loisir ».'],
+ ['bonbon','Friandise sucrée.','Simple redoublement enfantin de l\'adjectif « bon ».'],
+ ['madeleine','Petit gâteau en forme de coquille.','Selon la tradition, du prénom d\'une jeune cuisinière de Commercy, en Lorraine.'],
+ ['crêpe','Fine galette de pâte.','Du latin crispus, « ondulé », à cause de ses bords qui frisent.'],
+ ['moutarde','Condiment piquant.','De « moût », le jus de raisin avec lequel on préparait la pâte.'],
+ ['vinaigre','Condiment acide.','Tout simplement du « vin aigre ».'],
+ ['aubergine','Légume violet.','Du catalan alberginia, venu de l\'arabe al-badinjan.'],
+ ['épinard','Légume aux feuilles vertes.','De l\'arabe isbanakh, passé par le latin médiéval.'],
+ ['artichaut','Légume dont on mange le cœur.','De l\'arabe al-kharshuf, passé par l\'italien.'],
+ ['turquoise','Pierre bleu-vert.','La « pierre turque », car on la faisait venir par la Turquie.'],
+ ['faïence','Poterie émaillée.','De la ville italienne de Faenza.'],
+ ['porcelaine','Céramique fine et blanche.','Du nom d\'un coquillage brillant, la porcelaine, auquel elle ressemble.'],
+ ['mousseline','Tissu fin et léger.','De la ville de Mossoul, en Irak.'],
+ ['damas','Tissu orné de motifs brillants.','De la ville de Damas, en Syrie.'],
+ ['cachemire','Laine très fine.','De la région du Cachemire, où vivent les chèvres qui la donnent.'],
+ ['bikini','Maillot de bain deux pièces.','Du nom de l\'atoll de Bikini, dans le Pacifique, en 1946.'],
+ ['dollar','Monnaie américaine.','Du thaler, monnaie frappée à Joachimsthal, en Bohême.'],
+ ['salade','Plat de feuilles assaisonnées.','De l\'italien insalata, « salée ».'],
+ ['vandale','Qui détruit par ignorance.','Des Vandales, peuple germanique qui pilla Rome en 455.'],
+ ['lunatique','D\'humeur changeante.','On croyait autrefois l\'humeur influencée par la Lune.'],
+ ['désastre','Grand malheur.','Littéralement « mauvaise étoile » : un astre défavorable.'],
+ ['étrennes','Cadeaux du jour de l\'An.','Du latin strena, présent offert en signe de bon présage.'],
+ ['calendrier','Tableau des jours de l\'année.','Des « calendes », le premier jour de chaque mois chez les Romains.'],
+ ['choucroute','Chou fermenté, spécialité alsacienne.','De l\'alsacien sûrkrût, « herbe aigre », rapproché de « chou ».'],
+ ['quiche','Tarte salée lorraine.','Du mot lorrain kiche, apparenté à l\'allemand Kuchen, « gâteau ».'],
+ ['moka','Café réputé.','Du port de Moka, au Yémen, d\'où il partait.'],
+ ['ananas','Fruit tropical.','Du tupi, une langue du Brésil.'],
+ ['cacahuète','Graine de l\'arachide.','Du nahuatl tlalcacahuatl, « cacao de terre ».'],
+ ['sauna','Bain de chaleur sèche.','Mot finnois.'],
+ ['ski','Planche pour glisser sur la neige.','Mot norvégien, qui désignait une bûche fendue.'],
+];
+
+// [mot, définition] : beaux mots rares à découvrir
+const BEAUX_MOTS = [
+ ['nitescence','Lueur, clarté douce.'],['sérendipité','Découverte heureuse faite par hasard.'],['ataraxie','Tranquillité parfaite de l\'âme.'],['potron-minet','Dès potron-minet : de très bonne heure, à l\'aube.'],
+ ['friselis','Léger frémissement des feuilles ou de l\'eau.'],['coruscant','Qui brille d\'un vif éclat.'],['zinzolin','D\'un violet tirant sur le rouge.'],['céladon','Vert très pâle.'],
+ ['mordoré','Brun chaud à reflets dorés.'],['vespéral','Du soir.'],['matutinal','Du matin.'],['hiémal','De l\'hiver.'],['vernal','Du printemps.'],
+ ['nyctalope','Qui voit dans l\'obscurité.'],['noctambule','Qui aime sortir la nuit.'],['zéphyr','Vent doux et léger.'],['frimas','Brouillard froid qui se givre.'],
+ ['béjaune','Jeune homme naïf et sans expérience.'],['grigou','Avare.'],['maroufle','Fripon, coquin (vieilli).'],['godelureau','Jeune homme qui fait le galant.'],
+ ['mirliflore','Jeune élégant un peu prétentieux.'],['pimbêche','Femme prétentieuse et désagréable.'],['chafouin','À l\'air sournois et rusé.'],['atrabilaire','D\'humeur sombre et irritable.'],
+ ['coquecigrue','Chose imaginaire et absurde.'],['brimborion','Petit objet sans valeur.'],['billevesée','Idée creuse, sornette.'],['calembredaine','Propos extravagant, bêtise.'],
+ ['carabistouille','Bêtise, sornette (en Belgique).'],['faribole','Propos léger et sans importance.'],['fadaise','Niaiserie.'],['baliverne','Propos futile.'],
+ ['anicroche','Petite difficulté qui gêne.'],['avanie','Affront, humiliation publique.'],['vétille','Chose insignifiante.'],['sinécure','Emploi payé qui ne demande guère de travail.'],
+ ['capharnaüm','Lieu en grand désordre.'],['brouillamini','Désordre, confusion.'],['pataquès','Faute de liaison, puis situation confuse.'],['tintamarre','Grand bruit discordant.'],
+ ['charivari','Vacarme, tapage.'],['esbroufe','Étalage d\'importance pour impressionner.'],['rodomontade','Vantardise.'],['jactance','Attitude vantarde et arrogante.'],
+ ['faconde','Facilité à parler abondamment.'],['hâbleur','Qui aime se vanter.'],['loquace','Qui parle beaucoup.'],['volubile','Qui parle vite et beaucoup.'],
+ ['prolixe','Trop long dans ses discours.'],['sibyllin','Mystérieux, difficile à comprendre.'],['saugrenu','Bizarre et un peu ridicule.'],['ubuesque','D\'une absurdité grotesque, comme le roi Ubu.'],
+ ['pantagruélique','Énorme, en parlant d\'un repas.'],['ripaille','Festin joyeux.'],['bombance','Repas abondant.'],['boustifaille','Nourriture abondante (familier).'],
+ ['mignardise','Petit four sucré, ou grâce un peu affectée.'],['galéjade','Histoire inventée pour plaisanter (en Provence).'],['badinage','Propos légers et enjoués.'],['persifler','Se moquer avec ironie.'],
+ ['goguenard','Moqueur.'],['quolibet','Plaisanterie moqueuse.'],['turlupiner','Tracasser, préoccuper.'],['tarabuster','Importuner, harceler.'],
+ ['barguigner','Hésiter. « Sans barguigner » : sans discuter.'],['tergiverser','Hésiter, chercher des détours.'],['atermoyer','Remettre à plus tard.'],['procrastiner','Remettre au lendemain.'],
+ ['lambiner','Agir avec lenteur.'],['musarder','Perdre son temps à des riens.'],['baguenauder','Flâner en s\'amusant.'],['vadrouiller','Se promener sans but.'],
+ ['crapahuter','Marcher en terrain difficile.'],['déambuler','Se promener çà et là.'],['pérégrination','Voyage long et compliqué.'],['dodeliner','Balancer doucement la tête.'],
+ ['tintinnabuler','Sonner comme une clochette.'],['babil','Bavardage d\'enfant.'],['cancaner','Faire des commérages.'],['clabauder','Médire bruyamment.'],
+ ['conciliabule','Réunion discrète, conversation à voix basse.'],['cénacle','Petit cercle de personnes partageant les mêmes goûts.'],['aréopage','Assemblée de personnes savantes.'],['parangon','Modèle parfait.'],
+ ['épigone','Imitateur sans originalité.'],['thuriféraire','Flatteur, admirateur excessif.'],['panégyrique','Discours d\'éloge.'],['dithyrambique','Extrêmement élogieux.'],
+ ['obséquieux','Poli à l\'excès.'],['flagorneur','Qui flatte grossièrement.'],['patelin','Doucereux, faussement aimable.'],['chattemite','Qui affecte une douceur hypocrite.'],
+ ['pusillanime','Qui manque de courage.'],['velléitaire','Qui veut sans jamais passer à l\'acte.'],['pantois','Stupéfait, sans voix.'],['ébaubi','Très étonné.'],
+ ['éberlué','Ébahi, stupéfait.'],['coi','Silencieux par surprise. « Rester coi ».'],['rasséréner','Rendre le calme, la sérénité.'],['lénifiant','Apaisant.'],
+ ['alacrité','Vivacité joyeuse.'],['aménité','Amabilité, douceur.'],['accorte','Gracieuse et avenante.'],['affable','Accueillant et aimable.'],
+ ['primesautier','Spontané, vif.'],['pétulant','Plein d\'entrain.'],['sémillant','Vif et gai.'],['guilleret','Joyeux, léger.'],
+ ['pimpant','Élégant et frais.'],['fringant','Vif et élégant.'],['dégingandé','Grand et un peu désarticulé.'],['efflanqué','Très maigre.'],
+ ['replet','Grassouillet.'],['plantureux','Abondant, généreux.'],['chamarré','Orné de couleurs vives.'],['tarabiscoté','Trop orné, compliqué.'],
+ ['suranné','Démodé, d\'un autre temps.'],['désuet','Passé de mode, avec un certain charme.'],['vétuste','Usé par le temps.'],['diaphane','Qui laisse passer la lumière.'],
+ ['éthéré','Léger, aérien.'],['évanescent','Qui s\'efface peu à peu.'],['opalescent','Aux reflets laiteux comme l\'opale.'],['irisé','Aux couleurs de l\'arc-en-ciel.'],
+ ['chatoyant','Aux reflets changeants.'],['nimbé','Entouré d\'un halo de lumière.'],['crépusculaire','Du crépuscule, de la fin du jour.'],['estival','De l\'été.'],
+ ['escarcelle','Bourse que l\'on portait à la ceinture.'],['estaminet','Petit café populaire (dans le Nord).'],['bastringue','Bal populaire bruyant.'],['girandole','Chandelier à plusieurs branches.'],
+ ['boudoir','Petit salon intime.'],['chiffonnier','Petit meuble haut à tiroirs.'],['bonheur-du-jour','Petit bureau de dame surmonté de casiers.'],['méridienne','Canapé pour la sieste.'],
+ ['bergère','Fauteuil large et confortable.'],['psyché','Grand miroir mobile sur pied.'],['quiétude','Tranquillité paisible.'],['béatitude','Bonheur parfait.'],
+ ['félicité','Grand bonheur.'],['mansuétude','Indulgence bienveillante.'],['longanimité','Patience face aux offenses.'],['magnanime','Généreux et indulgent.'],
+ ['ineffable','Qu\'on ne peut exprimer par des mots.'],['dilettante','Qui fait les choses pour le plaisir.'],['épicurien','Qui aime les plaisirs de la vie.'],['sybarite','Qui aime le luxe raffiné.'],
+ ['philtre','Breuvage magique pour faire aimer.'],['ambroisie','Nourriture des dieux de l\'Olympe.'],['hydromel','Boisson de miel fermenté.'],['hypocras','Vin sucré aux épices d\'autrefois.'],
+ ['vermeil','Rouge vif et léger ; ou argent doré.'],['incarnat','Rouge clair et vif.'],['céruléen','Bleu ciel.'],['glauque','Vert tirant sur le bleu ; aussi : triste et inquiétant.'],
+ ['nacarat','Rouge clair tirant sur l\'orange.'],['aubade','Concert donné à l\'aube sous une fenêtre.'],['barcarolle','Chanson des gondoliers de Venise.'],['ritournelle','Air que l\'on répète.'],
+ ['rengaine','Refrain trop répété.'],['mirliton','Petite flûte à membrane.'],['vielle','Instrument à cordes et à manivelle.'],['sérénissime','Titre d\'honneur de Venise.'],
+ ['gazouillis','Petit chant des oiseaux.'],['virevolter','Tourner vivement sur soi-même.'],['papillonner','Passer d\'une chose à l\'autre.'],['lutiner','Taquiner avec espièglerie.'],
+ ['marmonner','Parler entre ses dents.'],['mitonner','Cuire doucement, longuement.'],['pinailler','Discuter sur des détails.'],['roupiller','Dormir (familier).'],
+ ['trublion','Personne qui sème le trouble.'],['vadrouille','Promenade sans but précis.'],['lascar','Malin, débrouillard.'],['bisbille','Petite querelle.'],
+ ['sabir','Langue mélangée et approximative.'],['bagatelle','Chose de peu d\'importance.'],['arlequinade','Pitrerie, bouffonnerie.'],['cocagne','Pays de cocagne : pays de rêve où tout abonde.'],
+ ['cocasse','Drôle et inattendu.'],['dandy','Homme d\'une élégance raffinée.'],['méandre','Courbe d\'une rivière ; détour.'],['mirifique','Merveilleux (avec humour).'],
+ ['nébuleux','Vague, peu clair.'],['pérenne','Qui dure longtemps.'],['somptueux','D\'une grande magnificence.'],['taciturne','Qui parle peu.'],
+ ['tonitruant','Qui fait un bruit de tonnerre.'],['tribulations','Suite d\'aventures et de mésaventures.'],['indolent','Nonchalant, sans énergie.'],['lilliputien','Tout petit, comme les habitants de Lilliput.'],
+ ['alanguir','Rendre languissant, mollement rêveur.'],['ardoise','Avoir une ardoise : avoir une dette chez un commerçant.'],['bouquiner','Lire avec plaisir.'],['cafouiller','S\'embrouiller, mal fonctionner.'],
+ ['chiner','Chercher de vieux objets chez les brocanteurs.'],['clopin-clopant','En boitillant.'],['dare-dare','Très vite.'],['débonnaire','Doux et bienveillant.'],
+ ['farfelu','Un peu fou, original.'],['flandrin','Grand garçon mou et nonchalant.'],['gaillard','Plein de vigueur et de gaieté.'],['hurluberlu','Personne étourdie et extravagante.'],
+ ['jouvence','Fontaine de jouvence : source de jeunesse.'],['marmaille','Groupe de jeunes enfants.'],['mitaine','Gant qui laisse les doigts libres.'],['nigaud','Sot, niais.'],
+ ['patatras','Interjection qui imite le bruit d\'une chute.'],['rabibocher','Réconcilier.'],['ribambelle','Longue suite de personnes ou de choses.'],['saperlipopette','Juron plaisant d\'autrefois.'],
+ ['trotte-menu','Qui trotte à petits pas, comme la souris de La Fontaine.'],['zigzaguer','Avancer en faisant des zigzags.'],['bourlinguer','Voyager beaucoup.'],['flâner','Se promener sans se presser.'],
+];
+
+const ZEN_PLUS = [
+ 'Le temps que vous prenez pour vous n\'est jamais perdu.','Une pause, une respiration, et tout redevient plus léger.','Chaque matin offre une nouvelle partie à jouer.',
+ 'Les mots ont tout leur temps, et vous aussi.','Un esprit curieux ne s\'ennuie jamais.','La douceur est une force tranquille.',
+ 'Même un petit mot peut faire une grande différence.','Prenez le temps de savourer votre café.','Aujourd\'hui, soyez doux avec vous-même.',
+ 'Le plus beau voyage commence au coin de sa fenêtre.','La gentillesse se joue en mot compte triple.','Un sourire offert revient toujours.',
+ 'Laissez les soucis au vestiaire le temps d\'une partie.','On apprend à tout âge, et c\'est un vrai bonheur.','Les petites joies font les grandes journées.',
+ 'Respirez lentement, comme on tourne une page.','Le calme d\'aujourd\'hui prépare la belle journée de demain.','Chaque lettre posée est un petit pas.',
+ 'Le jardin de l\'esprit fleurit en toute saison.','Un bon mot vaut mieux qu\'un long discours.','La lenteur a du bon : elle laisse voir les détails.',
+ 'Il n\'y a pas de coup perdu, seulement des leçons.','Le plaisir de chercher vaut bien celui de trouver.','Accordez-vous un moment rien qu\'à vous.',
+ 'Les mots sont des cadeaux qu\'on se fait à soi-même.','Une tasse de thé et l\'esprit s\'éclaircit.','Laissez votre esprit flâner un instant.',
+ 'Le bonheur aime les choses simples.','Chaque jour mérite son petit plaisir.','Soyez fière de chaque mot trouvé.',
+ 'Le silence d\'un matin calme est un trésor.','Même les nuages finissent par laisser passer le soleil.','Apprendre un mot, c\'est ouvrir une petite fenêtre.',
+ 'La patience transforme les lettres en mots, et les jours en souvenirs.','Rien ne presse, tout arrive à son heure.','Un mot doux réchauffe toute une journée.',
+ 'Jouer, c\'est garder son cœur jeune.','Les plus belles parties sont celles qu\'on partage.','Une amie, un jeu, un fou rire : la recette du bonheur.',
+ 'L\'esprit, comme un jardin, aime qu\'on s\'en occupe un peu chaque jour.','Prenez la vie comme une partie : avec le sourire.','Le vent tourne, les lettres aussi.',
+ 'Faites une pause, le monde vous attendra.','La sagesse, c\'est savoir savourer.','Écoutez le silence, il a beaucoup à dire.',
+ 'Les souvenirs heureux sont des lettres que l\'on garde précieusement.','Un brin de curiosité, et la journée s\'illumine.','Il fait bon prendre son temps.',
+ 'Chaque partie est une petite aventure.','Votre sourire est votre meilleur joker.','La joie se cache dans les petits moments.',
+ 'Laissez la musique des mots vous bercer.','Le meilleur moment, c\'est maintenant.','On n\'a jamais fini de découvrir de beaux mots.',
+ 'Un peu de jeu chaque jour, et l\'esprit reste vif.','Les lettres dansent pour celui qui sait attendre.','Accueillez la journée comme une page blanche.',
+ 'Le cœur léger, l\'esprit tranquille, à vous de jouer.','Chaque défi relevé est une petite victoire.','La tranquillité est un luxe à s\'offrir.',
+ 'La vie est faite de petits riens qui comptent beaucoup.','Laissez venir les mots, ils connaissent le chemin.','Un instant de douceur vaut mille agitations.',
+ 'Rire de bon cœur, c\'est déjà gagner.','Aujourd\'hui, offrez-vous un peu de légèreté.','La meilleure stratégie : le plaisir.',
+ 'Ce qui compte, c\'est le chemin, pas seulement le score.','On a toujours le droit de recommencer.','Une respiration profonde, et tout semble plus simple.',
+ 'Gardez toujours un mot gentil en réserve.','Le temps passé à jouer avec une amie n\'est jamais perdu.','La lumière du matin aime les esprits curieux.',
+ 'Laissez l\'hiver dehors et le bonheur dedans.','Un mot nouveau est un petit trésor.','La sérénité commence par un souffle.',
+ 'Chaque saison a ses beautés, chaque jour ses mots.','Prenez soin de vos pensées comme de vos fleurs.','Le bonheur est une affaire de petits pas.',
+ 'Votre esprit est plus vif que vous ne le croyez.','Soyez patiente avec les lettres, elles vous le rendront.','Il y a toujours une belle surprise au fond du sac.',
+ 'Une partie de plus, un souci de moins.','Le calme est contagieux, partagez-le.','Les meilleurs mots sont souvent tout près.',
+ 'La journée est longue, profitez-en à votre rythme.','Douceur, curiosité, sourire : votre trio gagnant.','Rien de tel qu\'un mot bien trouvé pour illuminer l\'après-midi.',
+ 'Chaque lettre a sa place, chaque jour son bonheur.','Prenez le temps de regarder par la fenêtre.','Un esprit apaisé trouve plus facilement.',
+ 'Aujourd\'hui est un bon jour pour apprendre un mot.','L\'important, c\'est de prendre plaisir à jouer.','Votre amie pense peut-être à vous en ce moment.',
+ 'Les belles choses prennent leur temps.','Fermez les yeux, souriez, puis jouez.','La simplicité a beaucoup de charme.',
+ 'Profitez de chaque instant, il ne reviendra pas.','Un mot, puis un autre : c\'est ainsi qu\'on écrit une belle histoire.','Laissez-vous surprendre par vos propres idées.',
+ 'Le bonheur se partage comme une bonne tarte.','Une partie tranquille vaut une promenade au jardin.','La curiosité est la plus jeune des qualités.',
+ 'Même la plus longue partie commence par une seule lettre.','Accordez-vous le droit de rêvasser.','La paix intérieure n\'a pas de prix.',
+ 'Il n\'y a pas d\'âge pour s\'émerveiller.','Laissez votre intuition vous guider.','Chaque jour apporte son lot de jolis mots.',
+ 'Un thé, une couverture, et le monde peut attendre.','La sagesse des mots est celle du temps.','Le plus doux des bruits : celui d\'une tasse qu\'on repose.',
+ 'Le soleil brille aussi derrière les nuages.','Vos mots ont de la valeur, comme vous.','Jouer, c\'est déjà gagner un bon moment.',
+];
+
+G.CONTENU = { ANECDOTES, BEAUX_MOTS, ZEN_PLUS };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Thèmes des mots mêlés : chaque thème = un titre, une icône, une liste de mots (3 à 10 lettres) */
+window.THEMES_MELES = [
+  { t: 'À la ferme', i: '🐄', m: 'vache poule cochon mouton chèvre canard lapin cheval âne dinde oie coq tracteur grange foin étable veau agneau' },
+  { t: 'Au jardin', i: '🌷', m: 'rosier bêche râteau arrosoir graine semis tuteur haie pelouse potager tulipe outil serre brouette sécateur terreau allée bassin' },
+  { t: 'Les fruits', i: '🍐', m: 'pomme poire prune cerise pêche abricot fraise melon raisin citron orange banane figue kiwi mangue framboise myrtille ananas' },
+  { t: 'Les légumes', i: '🥕', m: 'carotte poireau navet radis chou tomate courgette salade oignon épinard haricot céleri potiron fenouil artichaut endive asperge betterave' },
+  { t: 'En cuisine', i: '🍲', m: 'casserole poêle louche fouet tablier four recette farine beurre sucre sel poivre cuillère couteau saladier passoire marmite rouleau' },
+  { t: 'Noël', i: '🎄', m: 'sapin étoile cadeau guirlande bougie crèche renne traîneau neige houx bûche dinde chocolat lutin boule hotte réveillon marron' },
+  { t: 'À la mer', i: '🌊', m: 'plage sable vague phare bateau voile mouette crabe coquillage marée falaise port pêcheur serviette parasol dune algue écume' },
+  { t: 'Les fleurs', i: '🌸', m: 'rose tulipe lilas muguet pivoine jonquille violette iris lavande dahlia orchidée mimosa glycine coquelicot bleuet marguerite pensée jasmin' },
+  { t: 'Les oiseaux', i: '🐦', m: 'merle moineau pigeon corbeau pie hibou chouette aigle cygne héron rouge-gorge mésange hirondelle perdrix faisan geai pinson grive' },
+  { t: 'La maison', i: '🏡', m: 'cuisine salon chambre grenier cave escalier fenêtre porte volet toit cheminée couloir balcon terrasse garage jardin véranda perron' },
+  { t: 'Les vêtements', i: '🧣', m: 'robe jupe pull gilet manteau écharpe bonnet gants chemise pantalon veste chaussette foulard tablier blouse châle ceinture béret' },
+  { t: 'La météo', i: '⛅', m: 'soleil pluie neige orage nuage vent brume givre grêle éclair tonnerre averse brouillard gel arc-en-ciel rosée bise canicule' },
+  { t: 'En voyage', i: '🧳', m: 'valise train avion billet hôtel carte plage musée gare escale passeport bagage croisière guide photo souvenir route voyage' },
+  { t: 'Lyon et sa région', i: '🦁', m: 'rhône saône fourvière traboule bouchon quenelle gone guignol funiculaire bellecour soierie canut praline beaujolais vercors dombes lumignon cervelle' },
+  { t: 'Les fromages', i: '🧀', m: 'comté brie roquefort cantal reblochon camembert munster beaufort tomme chèvre emmental morbier gruyère maroilles vacherin mimolette' },
+  { t: 'Les arbres', i: '🌳', m: 'chêne hêtre bouleau saule sapin érable tilleul platane peuplier frêne pin cèdre olivier noyer marronnier cerisier mélèze if' },
+  { t: 'Pâtisserie', i: '🍰', m: 'tarte gâteau éclair crêpe gaufre brioche biscuit meringue chou flan macaron praline crème sucre farine moule fouet beignet' },
+  { t: 'La musique', i: '🎵', m: 'piano violon guitare flûte harpe tambour chant chorale orgue note accord valse opéra trompette clarinette mélodie concert refrain' },
+  { t: 'Les couleurs', i: '🎨', m: 'rouge bleu vert jaune orange violet rose blanc noir gris marron beige turquoise lilas corail ocre indigo pourpre' },
+  { t: 'Les métiers', i: '👩‍🍳', m: 'boulanger médecin facteur fermier pompier infirmier boucher libraire coiffeur couturier jardinier peintre maçon notaire pharmacien fleuriste pâtissier' },
+  { t: 'La couture', i: '🧵', m: 'aiguille fil bobine dé ciseaux bouton tissu ourlet patron ruban dentelle laine tricot crochet pelote maille broderie épingle' },
+  { t: 'Les épices', i: '🌿', m: 'thym laurier basilic persil menthe cannelle muscade safran cumin paprika poivre vanille romarin sauge ciboulette estragon curry gingembre' },
+  { t: 'Les animaux sauvages', i: '🦊', m: 'renard loup ours cerf biche sanglier blaireau écureuil hérisson lièvre lynx chamois marmotte castor loutre belette fouine taupe' },
+  { t: 'Le corps', i: '🫶', m: 'tête bras jambe main pied genou coude épaule cou dos ventre doigt oreille nez bouche œil cheveux cœur' },
+];
 </script>
 <script>/* Moteur de jeu : plateau, sac, validation, score, ordinateur adversaire, défi du jour.
    Aucune dépendance à l'affichage (testable seul). */
@@ -1516,6 +1852,13 @@ const ZEN = [
   'Les jokers sont rares, comme les belles surprises de la vie.',
   'Il y a toujours un mot qui attend d\'être trouvé.',
 ];
+const ZEN_TOUT = ZEN.concat(window.CONTENU ? CONTENU.ZEN_PLUS : []);
+// mots du jour : anecdotes et beaux mots rares, en alternance
+const MDJ = (() => {
+  const a = D.motsDuJour.concat(window.CONTENU ? CONTENU.ANECDOTES : []), b = (window.CONTENU ? CONTENU.BEAUX_MOTS : []).map(([m, d]) => [m, d, '']);
+  const r = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) r.push(a[i]); if (b[i]) r.push(b[i]); }
+  return r;
+})();
 const BRAVO = ['Joli !', 'Bien joué !', 'Très bien !', 'Superbe !', 'Bravo !', 'Quel beau mot !', 'Magnifique !'];
 const THEMES = [
   { id: 'noel', nom: 'Noël', seuil: 0, c: ['#b3262e', '#2f5d47', '#fff6e5'] },
@@ -1534,13 +1877,14 @@ function charger() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(CLE)); } catch (e) { s = memoire; }
   s = s || {};
-  s.reglages = Object.assign({ notifs: 1, taille: 19, son: 1, musique: 0, volume: 45, zoomAuto: 1, inconnu: 'demander', theme: 'noel' }, s.reglages);
+  s.reglages = Object.assign({ meilleurCoup: 1, notifs: 1, taille: 19, son: 1, musique: 0, volume: 45, inconnu: 'demander', theme: 'noel' }, s.reglages);
   s.stats = Object.assign({ parties: 0, victoires: 0, record: 0, meilleurCoup: 0, scrabbles: 0, defis: 0, indices: 0 }, s.stats);
   s.jours = s.jours || [];
   s.beauxMots = s.beauxMots || [];
   s.mesMots = s.mesMots || [];
   s.distance = s.distance || {};
   s.defi = s.defi || {};
+  s.uid = s.uid || ('u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
   return s;
 }
 function sauver() {
@@ -1585,6 +1929,22 @@ async function partager(texte) {
   if (navigator.share) { try { await navigator.share({ text: texte }); return true; } catch (e) { return false; } }
   return copier(texte);
 }
+
+/* ---------- Lecture à voix haute ---------- */
+const voixDispo = () => !!(A && A.lire) || ('speechSynthesis' in window);
+function lireTexte(t) {
+  t = String(t).replace(/<[^>]+>/g, ' ').replace(/…/g, ', blanc,').replace(/\s+/g, ' ').trim();
+  if (A && A.lire) { try { A.lire(t); } catch (e) {} return; }
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9;
+    const v = speechSynthesis.getVoices().find(x => /^fr/i.test(x.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const boutonVoix = t => voixDispo() ? `<button class="voix" data-lire="${echap(t)}" title="Lire à voix haute">🔊</button>` : '';
+document.addEventListener('click', e => { const b = e.target.closest('[data-lire]'); if (b) { e.stopPropagation(); lireTexte(b.dataset.lire); } });
 
 /* ---------- Sons ---------- */
 let audio = null, musique = null;
@@ -1693,6 +2053,8 @@ function aller(id) {
   if (id === 'defi') afficherDefi();
   if (id === 'local') afficherLocal();
   if (id === 'croises') afficherCroises();
+  if (id === 'mystere') afficherMystere();
+  if (id === 'meles') afficherMeles();
   if (id === 'aide') { const pr = $('#ecran-aide .retour'), fin = $('#ecran-aide .btn.plein'); const cible = (P && !P.fini && ecranPrecedent === 'partie') ? 'partie-reprise' : 'accueil'; pr.dataset.aller = cible; fin.dataset.aller = cible; }
   majFond();
 }
@@ -1755,9 +2117,9 @@ function appliquerReglages() {
 /* ---------- Accueil ---------- */
 function afficherAccueil() {
   $('#bonjour').textContent = 'Bonjour ' + S.nom + ' !';
-  const mdj = D.motsDuJour[numJour() % D.motsDuJour.length];
+  const mdj = MDJ[numJour() % MDJ.length];
   $('#mdj-mot').textContent = mdj[0];
-  $('#carte-mdj').onclick = () => fenetre(`<div class="doux">Le mot du jour</div><h3 class="mdj-mot" style="margin:.1em 0 .4em">${echap(mdj[0])}</h3><p style="margin:.3em 0">${echap(mdj[1])}</p><p class="doux" style="margin:.3em 0">${echap(mdj[2])}</p>`, [{ t: 'Fermer' }]);
+  $('#carte-mdj').onclick = () => fenetre(`<div class="doux">Le mot du jour ${boutonVoix(mdj[0] + '. ' + mdj[1] + ' ' + (mdj[2] || ''))}</div><h3 class="mdj-mot" style="margin:.1em 0 .4em">${echap(mdj[0])}</h3><p style="margin:.3em 0">${echap(mdj[1])}</p>${mdj[2] ? `<p class="doux" style="margin:.3em 0">${echap(mdj[2])}</p>` : '<p class="doux" style="margin:.3em 0">Un beau mot rare à glisser dans la conversation !</p>'}`, [{ t: 'Fermer' }]);
   const p = S.partieIA;
   if (p && !p.fini) {
     $('#lib-ia').textContent = 'Reprendre ma partie';
@@ -1772,7 +2134,7 @@ function afficherAccueil() {
   $('#sous-defi').textContent = d && d.trouves.length ? `Aujourd'hui : ${d.meilleur} points` : 'Sept lettres, un mot';
   const aMoiListe = Object.values(S.distance).filter(g => { const q = partieDist(g); return q && !q.fini && q.tour === g.moi; });
   const aMoi = aMoiListe.length;
-  $('#banniere').innerHTML = aMoiListe.slice(0, 3).map(g => `<button class="gros banniere" data-ban="${echap(g.id)}"><span class="ico">💌</span><span>C'est à vous de jouer contre ${echap(g.noms[1 - g.moi])} !<small>Touchez ici pour jouer votre coup</small></span></button>`).join('');
+  $('#banniere').innerHTML = aMoiListe.slice(0, 3).map(g => `<button class="gros banniere" data-ban="${echap(g.id)}"><span class="ico">💌</span><span>C'est à vous de jouer avec ${echap(autresNoms(g))} !<small>Touchez ici pour jouer votre coup</small></span></button>`).join('');
   $$('[data-ban]').forEach(b => b.onclick = () => ouvrirPartie({ mode: 'distance', id: b.dataset.ban }));
   $('#sous-dist').textContent = aMoi ? `C'est à vous de jouer !` : 'À distance, par message';
 }
@@ -1784,6 +2146,7 @@ let P = null;            // partie en cours
 let ctx = {};            // {mode:'ia'|'local'|'distance', id}
 let rackUI = [];         // [{l, pris:bool}]
 let pend = [];           // lettres posées non validées [{r,c,l,j,i}]
+let dernierMeilleur = null; // pour « Qu'aurais-je pu jouer ? »
 let sel = null;          // index de la lettre choisie
 let modeEchange = null;  // Set d'index
 let niveauIndice = 0, coupIndice = null;
@@ -1815,7 +2178,18 @@ function aMoiDeJouer() {
   if (ctx.mode === 'distance') return P.tour === ctx.moi;
   return !cache;
 }
-function nomAdversaire() { return P.joueurs[1 - joueurHumain()].nom; }
+function nomAdversaire() {
+  const h = joueurHumain();
+  if (P.joueurs.length === 2) return P.joueurs[1 - h].nom;
+  return P.tour !== h ? P.joueurs[P.tour].nom : 'vos amies';
+}
+// prénoms des autres joueuses d'une partie à distance (« Martine et Josette »)
+function autresNoms(g) {
+  const l = g.noms.filter((n, i) => i !== g.moi && n !== '?');
+  const manque = g.noms.filter((n, i) => i !== g.moi && n === '?').length;
+  if (!l.length) return manque > 1 ? 'vos amies' : 'votre amie';
+  return l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+}
 
 const nomAff = n => (n && n !== '?') ? n : 'votre amie';
 function partieDist(g) {
@@ -1844,6 +2218,8 @@ function ouvrirPartie(c) {
   else if (ctx.mode === 'local' && cache) passerTelephone();
   else if (ctx.mode === 'distance' && P.tour !== ctx.moi) msg(EN_LIGNE ? messageAttente() : `En attente du coup de <b>${echap(nomAdversaire())}</b>. Vous pouvez renvoyer votre dernier coup avec « Plus ».`);
   else msg(P.coups.length ? dernierCoupTexte() : 'À vous de commencer ! Le premier mot passe par l\'étoile ★');
+  $('#bulle').classList.remove('vue');
+  if (ctx.mode === 'distance' && EN_LIGNE) setTimeout(montrerMots, 500);
 }
 function rackDepuisPartie() {
   const ch = P.joueurs[joueurHumain()].chevalet.slice();
@@ -1865,6 +2241,13 @@ function quitterPartie() {
 $('#partie-retour').onclick = quitterPartie;
 
 function msg(h) { $('#message').innerHTML = h; }
+function lienMeilleur() { return dernierMeilleur ? ' <a href="#" class="lien-meilleur">Qu\'aurais-je pu jouer ?</a>' : ''; }
+$('#message').addEventListener('click', e => {
+  const a = e.target.closest('.lien-meilleur'); if (!a || !dernierMeilleur) return;
+  e.preventDefault();
+  const d = dernierMeilleur;
+  fenetre(`<h3>Le meilleur coup possible</h3><p style="font-size:1.15rem">Vous pouviez jouer <b>${d.mot}</b> pour <b>${d.points} points</b> (vous en avez marqué ${d.joue}).</p><p class="doux">Pas de regret : c'est en voyant ces coups qu'on progresse !</p>`, [{ t: 'Merci !' }]);
+});
 function dernierCoupTexte() {
   const k = P.coups[P.coups.length - 1];
   if (!k) return '';
@@ -1878,6 +2261,7 @@ function dernierCoupTexte() {
 function rendre() {
   if (!P) return;
   const h = joueurHumain();
+  $('#scores').className = 'scores n' + P.joueurs.length;
   $('#scores').innerHTML = P.joueurs.map((j, i) =>
     `<div class="score${P.tour === i && !P.fini ? ' actif' : ''}"><div class="nom">${echap(i === h && ctx.mode !== 'local' ? 'Vous' : j.nom)}</div><div class="pts">${j.score}</div></div>`).join('');
   $('#sac').textContent = P.sac.length;
@@ -1960,21 +2344,45 @@ function toucherChevalet(i) {
 $('#plateau').addEventListener('click', e => {
   const cell = e.target.closest('.case'); if (!cell) return;
   const r = +cell.dataset.r, c = +cell.dataset.c;
-  if (S.reglages.zoomAuto && !$('#cadre').classList.contains('zoom')) { zoomer(r, c); return; }
+  if (Date.now() - finPincement < 350) return; // pas de pose juste après un pincement
   toucherCase(r, c);
 });
+/* Zoom du plateau : pincer avec deux doigts, comme pour une photo (ou bouton Loupe) */
+let echelle = 1, finPincement = 0;
+function appliquerEchelle(e, cx, cy) {
+  const cadre = $('#cadre'), avant = echelle;
+  echelle = Math.max(1, Math.min(2.6, e));
+  const rect = cadre.getBoundingClientRect();
+  if (cx == null) { cx = rect.left + rect.width / 2; cy = rect.top + rect.height / 2; }
+  const fx = cadre.scrollLeft + (cx - rect.left), fy = cadre.scrollTop + (cy - rect.top);
+  $('#plateau').style.width = (echelle * 100) + '%';
+  const k = echelle / avant;
+  cadre.scrollLeft = fx * k - (cx - rect.left);
+  cadre.scrollTop = fy * k - (cy - rect.top);
+  cadre.classList.toggle('zoom', echelle > 1.05);
+  $('#b-loupe').innerHTML = echelle > 1.05 ? '<span class="i">🔎</span>Tout voir' : '<span class="i">🔍</span>Loupe';
+}
 function zoomer(r, c) {
-  const cadre = $('#cadre');
-  cadre.classList.add('zoom');
-  $('#b-loupe').innerHTML = '<span class="i">🔎</span>Tout voir';
-  const cell = cellules[r * 15 + c];
+  dezoomer(); appliquerEchelle(2.1);
+  const cadre = $('#cadre'), cell = cellules[r * 15 + c];
   cadre.scrollLeft = cell.offsetLeft - cadre.clientWidth / 2 + cell.offsetWidth / 2;
   cadre.scrollTop = cell.offsetTop - cadre.clientHeight / 2 + cell.offsetHeight / 2;
 }
-function dezoomer() {
-  $('#cadre').classList.remove('zoom');
-  $('#b-loupe').innerHTML = '<span class="i">🔍</span>Loupe';
-}
+function dezoomer() { echelle = 1; $('#plateau').style.width = '100%'; $('#cadre').classList.remove('zoom'); $('#b-loupe').innerHTML = '<span class="i">🔍</span>Loupe'; }
+(function pincement() {
+  const cadre = $('#cadre'); let d0 = 0, e0 = 1;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  cadre.addEventListener('touchstart', e => { if (e.touches.length === 2) { d0 = dist(e.touches); e0 = echelle; } }, { passive: true });
+  cadre.addEventListener('touchmove', e => {
+    if (e.touches.length !== 2 || !d0) return;
+    e.preventDefault();
+    const t = e.touches;
+    appliquerEchelle(e0 * dist(t) / d0, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+  }, { passive: false });
+  cadre.addEventListener('touchend', e => {
+    if (d0 && e.touches.length < 2) { d0 = 0; finPincement = Date.now(); if (echelle < 1.15) dezoomer(); }
+  }, { passive: true });
+})();
 function toucherCase(r, c) {
   if (!P) return;
   const k = pend.findIndex(p => p.r === r && p.c === c);
@@ -1985,7 +2393,7 @@ function toucherCase(r, c) {
   const x = rackUI[sel];
   const poser = (l, j) => {
     if (P.plateau[r][c] || pend.some(p => p.r === r && p.c === c)) return;
-    pend.push({ r, c, l, j, x }); x.pris = true;
+    pend.push({ r, c, l, j, x }); x.pris = true; dernierMeilleur = null;
     sel = null;
     son('toc'); rendre();
     previsualiser();
@@ -2022,8 +2430,8 @@ function infoMot(r, c) {
   let html = '';
   mots.forEach(m => {
     const lem = D.lemme.get(m);
-    const mdj = D.motsDuJour.find(x => D.norm(x[0]) === m);
-    html += `<div class="carte"><div class="mdj-mot">${m.toLowerCase()}</div>` +
+    const mdj = MDJ.find(x => D.norm(x[0]) === m);
+    html += `<div class="carte"><div class="mdj-mot">${m.toLowerCase()} ${boutonVoix(lem || m.toLowerCase())}</div>` +
       (lem && D.norm(lem) !== m ? `<div class="doux">forme de « ${echap(lem)} »</div>` : '') +
       (mdj ? `<div>${echap(mdj[1])}</div><div class="doux">${echap(mdj[2])}</div>` : '') +
       `<a class="btn large" style="display:block;text-align:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://fr.wiktionary.org/wiki/${encodeURIComponent(lem || m.toLowerCase())}">📚 Voir la définition (Internet)</a></div>`;
@@ -2088,6 +2496,8 @@ $('#b-valider').onclick = () => {
 };
 function jouerPose() {
   const pose = pend.map(p => ({ r: p.r, c: p.c, l: p.l, j: p.j }));
+  let meilleur = null;
+  if (S.reglages.meilleurCoup) { try { meilleur = M.genererCoups(P.plateau, P.joueurs[P.tour].chevalet, D.mots)[0] || null; } catch (e) {} }
   const avant = JSON.stringify(P);
   const res = M.appliquerCoup(P, { type: 'pose', pose });
   if (!res.ok) { msg(res.err); return; }
@@ -2104,8 +2514,9 @@ function jouerPose() {
     S.beauxMots = S.beauxMots.slice(0, 25);
   }
   const bravo = BRAVO[Math.floor(Math.random() * BRAVO.length)];
-  if (res.scrabble) { son('scrabble'); confettis(); msg(`🎉 <b>SCRABBLE !</b> ${principal.mot} : ${res.points} points (dont 50 de bonus)`); }
-  else { son('ok'); msg(`${bravo} <b>${principal.mot}</b> : ${res.points} points`); }
+  dernierMeilleur = (meilleur && meilleur.points > res.points) ? { mot: meilleur.mots[0], points: meilleur.points, joue: res.points } : null;
+  if (res.scrabble) { son('scrabble'); confettis(); msg(`🎉 <b>SCRABBLE !</b> ${principal.mot} : ${res.points} points (dont 50 de bonus)` + lienMeilleur()); }
+  else { son('ok'); msg(`${bravo} <b>${principal.mot}</b> : ${res.points} points` + (meilleur && meilleur.points <= res.points ? ' — <b>le meilleur coup possible !</b> 🏆' : lienMeilleur())); }
   rackDepuisPartie();
   sauverPartie();
   dezoomer();
@@ -2128,7 +2539,7 @@ function tourIA() {
     sauverPartie();
     rackDepuisPartie();
     rendre();
-    msg(dernierCoupTexte().replace(P.joueurs[1].nom, 'L\'ordinateur') + (k.type === 'pose' ? ' À vous !' : ''));
+    msg(dernierCoupTexte().replace(P.joueurs[1].nom, 'L\'ordinateur') + (k.type === 'pose' ? ' À vous !' : '') + lienMeilleur());
     if (P.fini) setTimeout(finPartie, 900);
   }, 700 + Math.random() * 600);
 }
@@ -2147,6 +2558,8 @@ $('#b-plus').onclick = () => {
   if (moi) b.push({ t: '🔄 Échanger des lettres', f: debutEchange });
   if (moi) b.push({ t: '⏭ Passer mon tour', f: () => fenetre('<h3>Passer votre tour ?</h3>', [{ t: 'Oui, je passe', cls: 'plein', f: passer }, { t: 'Non' }]) });
   if (ctx.mode === 'ia' && S.pile && S.pile.length && !attenteIA) b.push({ t: '⏪ Annuler mon dernier coup', f: annuler });
+  if (ctx.mode === 'distance' && EN_LIGNE) b.push({ t: '💬 Envoyer un petit mot', cls: 'vert', f: choisirMot });
+  if (ctx.mode === 'distance' && EN_LIGNE && Object.keys(S.distance[P.id].msgs || {}).length) b.push({ t: '📨 Les petits mots reçus', f: listeMots });
   if (ctx.mode === 'distance' && EN_LIGNE) b.push({ t: '🔑 Code de la partie : ' + P.id, f: () => inviter(P.id) });
   else if (ctx.mode === 'distance' && P.coups.length) b.push({ t: '💌 Renvoyer le dernier message', f: envoyerCoup });
   b.push({ t: '📜 Les coups joués', f: historique });
@@ -2231,8 +2644,8 @@ function finPartie() {
     S.stats.record = Math.max(S.stats.record, moi.score);
     if (ctx.mode !== 'local' && moi.score >= Math.max(...P.joueurs.map(j => j.score))) S.stats.victoires++;
     if (ctx.mode === 'ia') S.pile = [];
-    const autre = ctx.mode === 'local' ? P.joueurs[1] : P.joueurs[1 - h];
-    const nomAdv = ctx.mode === 'ia' ? 'l\'ordinateur (' + ({ detendu: 'détendu', normal: 'normal', coriace: 'coriace' }[P.niveau] || '') + ')' : autre.nom;
+    const autres = P.joueurs.filter(j => j !== moi), autre = autres.reduce((a, b) => b.score > a.score ? b : a);
+    const nomAdv = ctx.mode === 'ia' ? 'l\'ordinateur (' + ({ detendu: 'détendu', normal: 'normal', coriace: 'coriace' }[P.niveau] || '') + ')' : autres.map(x => x.nom).join(', ');
     S.historique = [{ d: auj(), mode: ctx.mode, adv: nomAdv, moi: moi.score, lui: autre.score, nomMoi: moi.nom }].concat(S.historique || []).slice(0, 60);
     sauverPartie();
   }
@@ -2296,9 +2709,11 @@ function afficherDistance() {
   const liste = Object.values(S.distance).sort((a, b) => (b.maj || 0) - (a.maj || 0));
   $('#liste-dist').innerHTML = liste.map(g => {
     const q = partieDist(g); if (!q) return '';
-    const autre = nomAff(g.noms[1 - g.moi]);
-    const etat = q.fini ? '<span class="pastille attente">terminée</span>' : (q.tour === g.moi ? '<span class="pastille">à vous !</span>' : (g.noms[1] === '?' ? '<span class="pastille attente">amie attendue</span>' : '<span class="pastille attente">en attente</span>'));
-    return `<button class="gros" data-dist="${echap(g.id)}"><span class="ico">💌</span><span style="flex:1"><span class="partie-dist"><span>avec ${echap(autre)}</span>${etat}</span><small>Vous ${q.joueurs[g.moi].score} — ${echap(autre)} ${q.joueurs[1 - g.moi].score}</small></span></button>`;
+    const autre = autresNoms(g);
+    const etat = q.fini ? '<span class="pastille attente">terminée</span>' : (q.tour === g.moi ? '<span class="pastille">à vous !</span>' : (g.noms[q.tour] === '?' ? '<span class="pastille attente">amie attendue</span>' : '<span class="pastille attente">en attente</span>'));
+    const pts = q.joueurs.map((j, i) => (i === g.moi ? 'Vous' : echap(nomAff(g.noms[i]))) + ' ' + j.score).join(' — ');
+    const mots = nonLus(g) ? ' <span class="pastille">💬 nouveau mot</span>' : '';
+    return `<button class="gros" data-dist="${echap(g.id)}"><span class="ico">💌</span><span style="flex:1"><span class="partie-dist"><span>avec ${echap(autre)}</span>${etat}</span><small>${pts}${mots}</small></span></button>`;
   }).join('') || '<p class="doux">Aucune partie en cours.</p>';
   $$('[data-dist]').forEach(b => b.onclick = () => ouvrirPartie({ mode: 'distance', id: b.dataset.dist }));
 }
@@ -2318,6 +2733,45 @@ function nouvellePartieCode() {
     { t: 'Annuler' },
   ]);
   setTimeout(() => w.querySelector('input').focus(), 200);
+}
+
+/* ---------- Petits mots entre amies (parties en ligne) ---------- */
+const PETITS_MOTS = ['Bravo ! 👏', 'Joli mot ! 😍', 'Bien joué ! 🌟', 'Je réfléchis… 🤔', 'À toi de jouer ! 😊', 'Pas de chance pour moi 😅', 'Je reprends plus tard 🌙', 'Merci pour la partie ! 💐', 'Bisous 😘', 'Bonne journée ! ☀️'];
+const listeMsgs = g => Object.values(g.msgs || {}).filter(m => m && m.t).sort((a, b) => (a.h || 0) - (b.h || 0));
+const nonLus = g => listeMsgs(g).slice(g.vus || 0).filter(m => m.de !== g.moi).length;
+function choisirMot() {
+  fenetre('<h3>💬 Envoyer un petit mot</h3><p class="doux">Touchez le mot à envoyer.</p><div class="petits-mots">' +
+    PETITS_MOTS.map((t, i) => `<button class="btn" data-pm="${i}">${t}</button>`).join('') + '</div>', [{ t: 'Annuler' }]);
+  $$('[data-pm]').forEach(b => b.onclick = () => { fermer(); envoyerMot(PETITS_MOTS[+b.dataset.pm]); });
+}
+async function envoyerMot(t) {
+  const g = S.distance[P.id], m = { de: g.moi, t, h: Date.now() };
+  try {
+    const r = await fetch(`${FIREBASE_URL}/parties/${encodeURIComponent(g.id)}/msgs.json`, { method: 'POST', body: JSON.stringify(m) });
+    if (!r.ok) throw 0;
+    const k = (await r.json()).name || ('m' + m.h);
+    g.msgs = Object.assign({}, g.msgs, { [k]: m }); g.vus = listeMsgs(g).length; sauver();
+    bulle(`Vous : ${echap(t)}`, '✅ envoyé');
+  } catch (e) { bulle('Le petit mot n\'est pas parti : pas de connexion.', '📶'); }
+}
+function bulle(h, ico = '💬') {
+  const b = $('#bulle'); b.innerHTML = `<span class="ico">${ico}</span><span>${h}</span>`;
+  b.classList.remove('vue'); void b.offsetWidth; b.classList.add('vue');
+  clearTimeout(bulle.t); bulle.t = setTimeout(() => b.classList.remove('vue'), 6500);
+}
+$('#bulle').onclick = () => $('#bulle').classList.remove('vue');
+function montrerMots() {
+  const g = P && S.distance[P.id]; if (!g) return;
+  const l = listeMsgs(g), nouveaux = l.slice(g.vus || 0).filter(m => m.de !== g.moi);
+  g.vus = l.length; sauver();
+  if (!nouveaux.length) return;
+  son('ok');
+  bulle(nouveaux.slice(-3).map(m => `<b>${echap(nomAff(g.noms[m.de]))}</b> : ${echap(m.t)}`).join('<br>'));
+}
+function listeMots() {
+  const g = S.distance[P.id];
+  const l = listeMsgs(g).slice(-12).reverse().map(m => `<li><span>${m.de === g.moi ? 'Vous' : echap(nomAff(g.noms[m.de]))}</span><span>${echap(m.t)}</span></li>`).join('');
+  fenetre(`<h3>📨 Les petits mots</h3><ul class="liste">${l}</ul>`, [{ t: '💬 Répondre', cls: 'vert', f: choisirMot }, { t: 'Fermer' }]);
 }
 
 /* ---------- Parties en ligne (Firebase) ---------- */
@@ -2340,19 +2794,28 @@ function normCode(t) {
 function enregistrement(g) {
   const coups = M.decoderCoups(g.coups);
   const p = partieDist(g);
-  return { v: 1, seed: g.seed, noms: g.noms, coups: g.coups || '', nb: coups.length, dernier: p && p.coups.length ? p.coups[p.coups.length - 1].j : -1, maj: Date.now() };
+  return { v: 1, seed: g.seed, noms: g.noms, coups: g.coups || '', nb: coups.length, dernier: p && p.coups.length ? p.coups[p.coups.length - 1].j : -1, tour: p ? (p.fini ? -1 : p.tour) : 0, maj: Date.now() };
 }
 function suivreNotif(g) {
   if (!A || !A.suivrePartie || !EN_LIGNE) return;
-  try { A.suivrePartie(FIREBASE_URL, g.id, g.moi, nomAff(g.noms[1 - g.moi]), M.decoderCoups(g.coups).length, S.reglages.notifs ? 1 : 0); } catch (e) {}
+  try { A.suivrePartie(FIREBASE_URL, g.id, g.moi, autresNoms(g), M.decoderCoups(g.coups).length, S.reglages.notifs ? 1 : 0); } catch (e) {}
 }
 function messageAttente() {
   const g = S.distance[P.id];
   if (g && g.aEnvoyer) return '📶 Pas de connexion pour l\'instant : votre coup partira tout seul dès qu\'Internet revient.';
-  if (g && g.noms[1] === '?') return `Votre amie n'a pas encore rejoint la partie. Donnez-lui le code <b>${echap(P.id)}</b> (menu « Plus »).`;
+  const manque = g ? g.noms.filter(n => n === '?').length : 0;
+  if (g && g.noms[P.tour] === '?') return (manque > 1 ? `${manque} amies n'ont pas encore rejoint la partie. Donnez-leur` : `Votre amie n'a pas encore rejoint la partie. Donnez-lui`) + ` le code <b>${echap(P.id)}</b> (menu « Plus »).`;
   return `En attente du coup de <b>${echap(nomAdversaire())}</b>. Il s'affichera ici tout seul.`;
 }
-async function nouvellePartieEnLigne() {
+function nouvellePartieEnLigne() {
+  fenetre('<h3>Combien serez-vous ?</h3><p class="doux">En vous comptant.</p>', [
+    { t: '👭 À deux : vous et une amie', cls: 'plein', f: () => creerPartieEnLigne(2) },
+    { t: '👩‍👩‍👧 À trois', f: () => creerPartieEnLigne(3) },
+    { t: '👩‍👩‍👧‍👧 À quatre', f: () => creerPartieEnLigne(4) },
+    { t: 'Annuler' },
+  ]);
+}
+async function creerPartieEnLigne(n) {
   fenetre('<h3>Création de la partie…</h3><p class="doux">Un instant.</p>', [], { fermable: false });
   try {
     let code = '';
@@ -2362,7 +2825,7 @@ async function nouvellePartieEnLigne() {
     }
     if (!code) throw new Error('code');
     const seed = Math.floor(Math.random() * 2 ** 31);
-    const g = { id: code, seed, noms: [S.nom, '?'], coups: '', moi: 0, maj: Date.now() };
+    const g = { id: code, seed, noms: [S.nom].concat(Array(n - 1).fill('?')), coups: '', moi: 0, maj: Date.now() };
     await fbEcrire(code, enregistrement(g));
     S.distance[code] = g; sauver(); suivreNotif(g);
     if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
@@ -2374,8 +2837,9 @@ async function nouvellePartieEnLigne() {
   }
 }
 function inviter(code, nouvelle) {
+  const g = S.distance[code], plusieurs = g && g.noms.length > 2;
   const texte = `🎲 Viens jouer avec moi à Lettres !\n\nDans le jeu, touche « Avec une amie », puis « Rejoindre une partie », et tape ce code :\n\n${code}`;
-  fenetre(`<div class="doux" style="text-align:center">${nouvelle ? 'Votre partie est prête !' : 'Code de la partie'}</div><div class="code-partie">${echap(code)}</div><p style="text-align:center">Donnez ce code à votre amie : elle le tapera une seule fois dans son jeu.</p>`, [
+  fenetre(`<div class="doux" style="text-align:center">${nouvelle ? 'Votre partie est prête !' : 'Code de la partie'}</div><div class="code-partie">${echap(code)}</div><p style="text-align:center">${plusieurs ? `Donnez ce code à vos ${g.noms.length - 1} amies : chacune le tapera une seule fois dans son jeu.` : 'Donnez ce code à votre amie : elle le tapera une seule fois dans son jeu.'}</p>`, [
     { t: '📤 Envoyer le code par WhatsApp ou SMS', cls: 'vert', f: async () => { await partager(texte); if (nouvelle) { rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); msg('C\'est vous qui commencez ! Votre amie verra votre coup en rejoignant la partie.'); } } },
   ].concat(nouvelle ? [{ t: 'Commencer à jouer', f: () => { rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); msg('C\'est vous qui commencez ! Votre amie verra votre coup en rejoignant la partie.'); } }] : [{ t: 'Fermer' }]));
 }
@@ -2393,21 +2857,28 @@ async function rejoindre(saisie) {
   let r;
   try { r = await fbLire(code); } catch (e) { fenetre('<h3>Pas de connexion</h3><p>Il faut Internet pour rejoindre une partie. Vérifiez le Wi-Fi ou les données mobiles.</p>', [{ t: 'D\'accord' }]); return; }
   if (!r) { fenetre(`<h3>Code introuvable</h3><p>Je ne trouve pas de partie <b>${echap(code)}</b>. Vérifiez le code avec votre amie.</p>`, [{ t: 'Réessayer', cls: 'plein', f: () => $('#dist-rejoindre').onclick() }, { t: 'Annuler' }]); return; }
-  let moi;
-  if (r.noms[1] === '?' ) moi = 1;
-  else if (r.noms[1] === S.nom) moi = 1;
-  else if (r.noms[0] === S.nom) moi = 0;
-  else { fenetre('<h3>Partie complète</h3><p>Cette partie a déjà ses deux joueuses.</p>', [{ t: 'D\'accord' }]); return; }
-  const g = { id: code, seed: r.seed, noms: r.noms.slice(), coups: r.coups || '', moi, maj: Date.now() };
-  if (moi === 1 && r.noms[1] === '?') {
-    g.noms[1] = S.nom;
-    try { await fbEcrire(code, { noms: g.noms }, 'PATCH'); } catch (e) {}
+  let moi = r.noms.indexOf(S.nom);
+  if (moi < 0) {
+    // prend la première place libre, puis vérifie qu'une autre amie ne l'a pas prise au même moment
+    for (let essai = 0; essai < 3 && moi < 0; essai++) {
+      const k = r.noms.indexOf('?');
+      if (k < 0) break;
+      try {
+        await fetch(`${FIREBASE_URL}/parties/${encodeURIComponent(code)}/noms/${k}.json`, { method: 'PUT', body: JSON.stringify(S.nom) });
+        r = await fbLire(code);
+      } catch (e) { r.noms[k] = S.nom; }
+      if (r.noms[k] === S.nom) moi = k;
+    }
   }
+  if (moi < 0) { fenetre(`<h3>Partie complète</h3><p>Cette partie a déjà ses ${r.noms.length} joueuses.</p>`, [{ t: 'D\'accord' }]); return; }
+  const g = { id: code, seed: r.seed, noms: r.noms.slice(), coups: r.coups || '', moi, maj: Date.now(), msgs: r.msgs || {} };
+  g.vus = Object.keys(g.msgs).length;
   S.distance[code] = g; sauver(); suivreNotif(g);
   if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
   fermer(); son('ok'); rackUI = [];
   ouvrirPartie({ mode: 'distance', id: code });
-  msg(`Bienvenue dans la partie de <b>${echap(nomAff(g.noms[0]))}</b> ! ` + (partieDist(g).tour === moi ? 'C\'est à vous.' : 'Attendez son coup.'));
+  const q = partieDist(g);
+  msg(`Bienvenue dans la partie de <b>${echap(nomAff(g.noms[0]))}</b> ! ` + (q.tour === moi ? 'C\'est à vous.' : `Attendez le coup de ${echap(nomAff(g.noms[q.tour]))}.`));
 }
 // envoie le dernier coup joué ; garde-le en attente si pas de réseau
 async function envoyerEnLigne() {
@@ -2415,7 +2886,8 @@ async function envoyerEnLigne() {
   g.aEnvoyer = true; g.maj = Date.now(); sauver();
   msg('Envoi de votre coup…');
   const ok = await pousser(g);
-  if (ctx.mode === 'distance' && P && P.id === id) msg(ok ? `✅ Coup envoyé à <b>${echap(nomAdversaire())}</b>. Son coup s'affichera ici tout seul.` : messageAttente());
+  if (P && P.id === id) g.noms.forEach((n, i) => { if (n !== '?' && P.joueurs[i]) P.joueurs[i].nom = n; }), rendre();
+  if (ctx.mode === 'distance' && P && P.id === id) msg(ok ? (P.joueurs.length > 2 ? (g.noms[P.tour] === '?' ? `✅ Coup envoyé. La suite quand la prochaine amie aura rejoint la partie (code <b>${echap(id)}</b>).` : `✅ Coup envoyé. Au tour de <b>${echap(g.noms[P.tour])}</b>.`) : `✅ Coup envoyé à <b>${echap(nomAdversaire())}</b>. Son coup s'affichera ici tout seul.`) : messageAttente());
 }
 async function pousser(g) {
   try {
@@ -2426,7 +2898,7 @@ async function pousser(g) {
     }
     const noms = (r && r.noms) ? g.noms.map((n, i) => n === '?' ? r.noms[i] : n) : g.noms;
     g.noms = noms;
-    await fbEcrire(g.id, enregistrement(g));
+    await fbEcrire(g.id, enregistrement(g), r ? 'PATCH' : 'PUT');
     g.aEnvoyer = false; sauver(); suivreNotif(g);
     return true;
   } catch (e) { return false; }
@@ -2444,6 +2916,8 @@ async function synchroniser() {
       const local = M.decoderCoups(g.coups).length;
       const nomsAvant = g.noms.join('|');
       if (r.noms) g.noms = r.noms.map((x, i) => (x === '?' && g.noms[i] !== '?') ? g.noms[i] : x);
+      const nbMsg = Object.keys(g.msgs || {}).length;
+      if (r.msgs && Object.keys(r.msgs).length !== nbMsg) { g.msgs = r.msgs; n++; }
       if ((r.nb || 0) > local) { g.coups = r.coups; g.maj = Date.now(); n++; }
       else if (g.noms.join('|') !== nomsAvant) n++;
       suivreNotif(g);
@@ -2458,7 +2932,8 @@ async function rafraichir() {
   if (!n) return;
   if (ecranActuel === 'accueil') afficherAccueil();
   else if (ecranActuel === 'distance') afficherDistance();
-  else if (ecranActuel === 'partie' && ctx.mode === 'distance' && P && !pend.length) {
+  if (ecranActuel === 'partie' && ctx.mode === 'distance' && P) montrerMots();
+  if (ecranActuel === 'partie' && ctx.mode === 'distance' && P && !pend.length) {
     const avant = P.coups.length;
     const g = S.distance[P.id]; const q = partieDist(g);
     if (q && (q.coups.length > avant || q.joueurs.some((j, i) => j.nom !== P.joueurs[i].nom))) {
@@ -2535,7 +3010,7 @@ function traiterCode(texte) {
 }
 
 /* ---------- Défi du jour ---------- */
-let defi = null;
+let defi = null; window.__defi = () => defi;
 function afficherDefi() {
   const jour = auj();
   if (!defi || defi.jour !== jour) {
@@ -2547,6 +3022,7 @@ function afficherDefi() {
   // ne garder que 30 jours
   const cles = Object.keys(S.defi).sort(); while (cles.length > 30) delete S.defi[cles.shift()];
   rendreDefi();
+  classementDefi();
 }
 function rendreDefi() {
   const etat = S.defi[defi.jour];
@@ -2559,6 +3035,35 @@ function rendreDefi() {
     if (defi.choix.includes(i)) defi.choix.splice(defi.choix.indexOf(i), 1); else defi.choix.push(i);
     son('toc'); rendreDefi();
   });
+}
+/* Classement du défi entre amies (en ligne) */
+const urlDefi = (jour, uid) => `${FIREBASE_URL}/defis/${jour}${uid ? '/' + uid : ''}.json`;
+async function envoyerDefi() {
+  if (!EN_LIGNE) return;
+  const jour = defi.jour, etat = S.defi[jour];
+  try {
+    const r = await fetch(urlDefi(jour, S.uid), { method: 'PUT', body: JSON.stringify({ nom: S.nom.slice(0, 24), pts: etat.meilleur, n: etat.trouves.length }) });
+    if (r.ok) { etat.envoye = etat.meilleur; sauver(); }
+  } catch (e) {}
+  classementDefi();
+}
+async function classementDefi() {
+  const z = $('#defi-classement');
+  if (!EN_LIGNE) { z.style.display = 'none'; return; }
+  const jour = defi.jour;
+  let d = null;
+  try { const r = await fetch(urlDefi(jour), { cache: 'no-store' }); if (r.ok) d = await r.json(); } catch (e) {}
+  if (!d || defi.jour !== jour) { z.style.display = S.defi[jour].trouves.length ? '' : 'none'; $('#defi-classe').innerHTML = '<li class="doux">Le classement apparaîtra quand Internet sera disponible.</li>'; return; }
+  const l = Object.entries(d).filter(([k, v]) => v && typeof v.pts === 'number').map(([k, v]) => ({ moi: k === S.uid, nom: String(v.nom || '?'), pts: v.pts, n: v.n || 0 }))
+    .sort((a, b) => b.pts - a.pts || b.n - a.n);
+  const medailles = ['🥇', '🥈', '🥉'];
+  let rang = 0, prec = null;
+  const lignes = l.map((x, i) => { if (!prec || x.pts !== prec.pts || x.n !== prec.n) rang = i; prec = x;
+    return { x, h: `<li class="${x.moi ? 'moi' : ''}"><span>${medailles[rang] || (rang + 1) + '.'} ${x.moi ? '<b>Vous</b>' : echap(x.nom)}</span><span>${x.pts} pts <small class="doux">(${x.n} mot${x.n > 1 ? 's' : ''})</small></span></li>` }; });
+  let vis = lignes.slice(0, 10); const m = lignes.findIndex(y => y.x.moi);
+  if (m >= 10) vis = vis.concat([{ h: '<li class="doux"><span>…</span></li>' }, lignes[m]]);
+  z.style.display = '';
+  $('#defi-classe').innerHTML = vis.map(y => y.h).join('') || '<li class="doux">Personne n\'a encore joué aujourd\'hui. Soyez la première !</li>';
 }
 $('#defi-effacer').onclick = () => { defi.choix.pop(); rendreDefi(); };
 $('#defi-melanger').onclick = () => { defi.ordre.sort(() => Math.random() - .5); son('toc'); rendreDefi(); };
@@ -2585,6 +3090,7 @@ $('#defi-valider').onclick = () => {
   if (pts >= defi.max) { $('#defi-msg').innerHTML = `🏆 <b>Parfait !</b> ${mot} est le meilleur mot du jour (${pts} points).`; confettis(60); son('scrabble'); }
   else { $('#defi-msg').innerHTML = `${BRAVO[Math.floor(Math.random() * BRAVO.length)]} <b>${mot}</b> : ${pts} points.`; son('ok'); }
   sauver(); rendreDefi();
+  envoyerDefi();
 };
 $('#defi-solutions').onclick = () => {
   const top = defi.sol.slice(0, 8).map(s => `<li><b>${s.mot}</b><span>${s.points} pts</span></li>`).join('');
@@ -2671,8 +3177,8 @@ function rendreCR() {
   });
   const dur = CR.g.niveau === 'difficile';
   const aideDef = m.simple && m.simple !== m.def;
-  $('#cr-def').innerHTML = `<button class="fl" id="cr-prec">‹</button><span style="flex:1"><b>${m.num} ${m.h ? '→' : '↓'}</b> ${echap(m.def)}${dur ? '' : ` <span class="doux">(${m.lettres.length} lettres)</span>`}</span>${aideDef ? '<button class="simple" id="cr-simple" title="Définition plus simple">💬</button>' : ''}<button class="fl" id="cr-suiv">›</button>`;
-  if (aideDef) $('#cr-simple').onclick = () => fenetre(`<h3>Plus simplement…</h3><p style="font-size:1.15rem">${echap(m.simple)}</p><p class="doux">${m.lettres.length} lettres</p>`, [{ t: 'Merci !' }]);
+  $('#cr-def').innerHTML = `<button class="fl" id="cr-prec">‹</button><span style="flex:1"><b>${m.num} ${m.h ? '→' : '↓'}</b> ${echap(m.def)}${dur ? '' : ` <span class="doux">(${m.lettres.length} lettres)</span>`}</span>${boutonVoix(m.def)}${aideDef ? '<button class="simple" id="cr-simple" title="Définition plus simple">💬</button>' : ''}<button class="fl" id="cr-suiv">›</button>`;
+  if (aideDef) $('#cr-simple').onclick = () => fenetre(`<h3>Plus simplement… ${boutonVoix(m.simple)}</h3><p style="font-size:1.15rem">${echap(m.simple)}</p><p class="doux">${m.lettres.length} lettres</p>`, [{ t: 'Merci !' }]);
   $('#cr-prec').onclick = () => crAllerMot(-1);
   $('#cr-suiv').onclick = () => crAllerMot(1);
 }
@@ -2795,7 +3301,7 @@ function afficherCarnet() {
 function afficherReglages() {
   $('#r-prenom').textContent = S.nom + ' ✎';
   const seg = (id, v) => $$(id + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
-  seg('#r-taille', S.reglages.taille); seg('#r-zoom', S.reglages.zoomAuto); seg('#r-notifs', S.reglages.notifs);
+  seg('#r-taille', S.reglages.taille); seg('#r-notifs', S.reglages.notifs); seg('#r-meilleur', S.reglages.meilleurCoup);
   $('#ligne-notifs').style.display = (EN_LIGNE && A && A.suivrePartie) ? '' : 'none'; seg('#r-son', S.reglages.son); seg('#r-musique', S.reglages.musique); seg('#r-inconnu', S.reglages.inconnu);
   $('#mes-mots').innerHTML = S.mesMots.map(m => `<li data-mm="${m}"><b>${m}</b><span>✕</span></li>`).join('') || '<li class="doux">Aucun pour l\'instant.</li>';
   $$('[data-mm]').forEach(li => li.onclick = () => { S.mesMots = S.mesMots.filter(x => x !== li.dataset.mm); sauver(); afficherReglages(); });
@@ -2805,7 +3311,7 @@ function afficherReglages() {
   $('#ligne-volume').style.display = musique ? '' : 'none';
   $('#r-volume').value = S.reglages.volume;
 }
-[['#r-notifs', 'notifs', Number], ['#r-zoom', 'zoomAuto', Number], ['#r-taille', 'taille', Number], ['#r-son', 'son', Number], ['#r-musique', 'musique', Number], ['#r-inconnu', 'inconnu', String]].forEach(([id, k, conv]) => {
+[['#r-meilleur', 'meilleurCoup', Number], ['#r-notifs', 'notifs', Number], ['#r-taille', 'taille', Number], ['#r-son', 'son', Number], ['#r-musique', 'musique', Number], ['#r-inconnu', 'inconnu', String]].forEach(([id, k, conv]) => {
   $(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     S.reglages[k] = conv(b.dataset.v); sauver(); appliquerReglages(); afficherReglages();
@@ -2831,7 +3337,7 @@ function demarrer() {
   S = charger();
   appliquerReglages();
   neige();
-  $('#zen').textContent = '« ' + ZEN[Math.floor(Math.random() * ZEN.length)] + ' »';
+  $('#zen').textContent = '« ' + ZEN_TOUT[Math.floor(Math.random() * ZEN_TOUT.length)] + ' »';
   if (!S.nom) {
     aller('prenom');
     const go = () => {
@@ -2902,6 +3408,224 @@ window.verifierPressePapiers = function () {
   ]);
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !EN_LIGNE) setTimeout(window.verifierPressePapiers, 300); });
+const segMM = (id, v) => $$(id + ' button').forEach(x => x.classList.toggle('on', x.dataset.v === String(v)));
+/* ---------- Mot mystère (façon Motus) ---------- */
+const MY = { essaisMax: 6 };
+let mys = null; // { mot, entree, def, essais:[], fini, gagne, jour }
+function poolMystere(min, max) {
+  if (!poolMystere.c) poolMystere.c = {};
+  const k = min + '-' + max;
+  if (!poolMystere.c[k]) poolMystere.c[k] = CROISES.BANQUE.filter(e => e.defs.length && e.lettres.length >= min && e.lettres.length <= max && /^[A-Z]+$/.test(e.lettres) && D.connu(e.lettres))
+    .sort((a, b) => a.lettres < b.lettres ? -1 : 1);
+  return poolMystere.c[k];
+}
+function afficherMystere() {
+  if (!S.mystere) S.mystere = { joues: 0, gagnes: 0, serie: 0, jours: {} };
+  if (!mys || (mys.jour && mys.jour !== auj())) nouveauMystere('jour');
+  rendreMystere();
+}
+function nouveauMystere(type) {
+  const r = type === 'jour' ? M.rng(M.hashTexte('mystere' + auj())) : Math.random;
+  const pool = type === 'jour' ? poolMystere(6, 6) : poolMystere(5, 7);
+  const e = pool[Math.floor(r() * pool.length)];
+  const sauve = type === 'jour' ? S.mystere.jours[auj()] : null;
+  mys = { mot: e.lettres, def: e.defs[0], affiche: e.mot, jour: type === 'jour' ? auj() : null, essais: sauve ? sauve.essais.slice() : [], entree: e.lettres[0], fini: false, gagne: false };
+  if (sauve) { mys.fini = sauve.fini; mys.gagne = sauve.gagne; }
+  $('#mys-msg').innerHTML = type === 'jour' ? 'Le mot du jour, le même pour vous et vos amies. La première lettre est donnée.' : `Un mot de ${mys.mot.length} lettres. La première lettre est donnée.`;
+  if (mys.fini) finMystere(true);
+}
+function couleursMystere(essai, mot) {
+  const res = Array(mot.length).fill('absent'), reste = {};
+  for (let i = 0; i < mot.length; i++) { if (essai[i] === mot[i]) res[i] = 'bien'; else reste[mot[i]] = (reste[mot[i]] || 0) + 1; }
+  for (let i = 0; i < mot.length; i++) if (res[i] !== 'bien' && reste[essai[i]]) { res[i] = 'mal'; reste[essai[i]]--; }
+  return res;
+}
+function rendreMystere() {
+  const n = mys.mot.length, lignes = [];
+  $('#mys-titre').textContent = mys.jour ? 'Le mot mystère du jour' : 'Un mot mystère';
+  for (let l = 0; l < MY.essaisMax; l++) {
+    let cases = '';
+    const e = mys.essais[l];
+    const col = e ? couleursMystere(e, mys.mot) : null;
+    for (let i = 0; i < n; i++) {
+      let lettre = '', cls = '';
+      if (e) { lettre = e[i]; cls = col[i]; }
+      else if (l === mys.essais.length && !mys.fini) { lettre = mys.entree[i] || (i === 0 ? mys.mot[0] : ''); cls = i < mys.entree.length ? 'tape' : (i === 0 ? 'indice' : ''); if (i === mys.entree.length) cls += ' curseur'; }
+      cases += `<div class="mc ${cls}"><span>${lettre}</span></div>`;
+    }
+    lignes.push(`<div class="mys-ligne" style="grid-template-columns:repeat(${n},1fr)">${cases}</div>`);
+  }
+  $('#mys-grille').innerHTML = lignes.join('');
+  // état des touches
+  const etat = {};
+  mys.essais.forEach(e => couleursMystere(e, mys.mot).forEach((c, i) => { const l = e[i], p = etat[l]; if (c === 'bien' || (c === 'mal' && p !== 'bien') || !p) etat[l] = c; }));
+  $$('#mys-clavier [data-k]').forEach(b => { b.className = 'touche ' + (etat[b.dataset.k] || ''); });
+  $('#mys-clavier').style.display = mys.fini ? 'none' : '';
+  $('#mys-fin').style.display = mys.fini ? '' : 'none';
+  $('#mys-stats').textContent = `${S.mystere.gagnes} mot${S.mystere.gagnes > 1 ? 's' : ''} trouvé${S.mystere.gagnes > 1 ? 's' : ''} · série : ${S.mystere.serie}`;
+}
+(function clavierMystere() {
+  const r = ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'];
+  $('#mys-clavier').innerHTML = r.map((l, i) => `<div class="rang">${[...l].map(c => `<button class="touche" data-k="${c}">${c}</button>`).join('')}${i === 2 ? '<button class="touche large" data-k="⌫">⌫</button>' : ''}</div>`).join('') +
+    '<div class="rang"><button class="btn vert large" id="mys-valider">✓ Valider</button></div>';
+  $('#mys-clavier').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b || !mys || mys.fini) return;
+    const k = b.dataset.k; son('toc');
+    if (k === '⌫') { if (mys.entree.length > 1) mys.entree = mys.entree.slice(0, -1); }
+    else if (mys.entree.length < mys.mot.length) mys.entree += k;
+    rendreMystere();
+  });
+  $('#mys-valider').onclick = validerMystere;
+})();
+function validerMystere() {
+  const e = mys.entree, n = mys.mot.length;
+  if (e.length < n) { $('#mys-msg').textContent = `Il faut ${n} lettres. Il en manque ${n - e.length}.`; son('doux'); return; }
+  if (e[0] !== mys.mot[0]) { $('#mys-msg').textContent = `Le mot commence par ${mys.mot[0]}.`; return; }
+  if (!D.connu(e)) { $('#mys-msg').innerHTML = `Je ne connais pas « ${e} ». Essayez un autre mot, cet essai ne compte pas.`; son('doux'); return; }
+  mys.essais.push(e); mys.entree = mys.mot[0];
+  if (e === mys.mot) { mys.fini = mys.gagne = true; }
+  else if (mys.essais.length >= MY.essaisMax) mys.fini = true;
+  else { const c = couleursMystere(e, mys.mot); const b = c.filter(x => x === 'bien').length; $('#mys-msg').innerHTML = `${b} lettre${b > 1 ? 's' : ''} bien placée${b > 1 ? 's' : ''}. Encore ${MY.essaisMax - mys.essais.length} essai${MY.essaisMax - mys.essais.length > 1 ? 's' : ''}.`; son('ok'); }
+  if (mys.fini) {
+    S.mystere.joues++;
+    if (mys.gagne) { S.mystere.gagnes++; S.mystere.serie++; } else S.mystere.serie = 0;
+    noterJour();
+  }
+  if (mys.jour) { S.mystere.jours[mys.jour] = { essais: mys.essais, fini: mys.fini, gagne: mys.gagne }; const c = Object.keys(S.mystere.jours).sort(); while (c.length > 20) delete S.mystere.jours[c.shift()]; }
+  sauver(); rendreMystere();
+  if (mys.fini) finMystere();
+}
+function finMystere(deja) {
+  const t = mys.gagne ? `${deja ? '✅' : '🎉'} <b>Bravo !</b> Trouvé en ${mys.essais.length} essai${mys.essais.length > 1 ? 's' : ''}.` : `Dommage ! Le mot était <b>${mys.mot}</b>.`;
+  $('#mys-msg').innerHTML = t;
+  $('#mys-def').innerHTML = `<b>${echap(mys.affiche.toUpperCase())}</b> ${boutonVoix(mys.affiche + '. ' + mys.def)}<br><span class="doux">${echap(mys.def)}</span>`;
+  if (!deja) { if (mys.gagne) { confettis(60); son('scrabble'); } else son('doux'); }
+  $('#mys-jour').style.display = mys.jour ? 'none' : '';
+  $('#mys-autre').textContent = mys.jour ? '🎲 Jouer avec un autre mot' : '🎲 Encore un autre mot';
+}
+$('#mys-autre').onclick = () => { nouveauMystere('libre'); rendreMystere(); };
+$('#mys-jour').onclick = () => { nouveauMystere('jour'); rendreMystere(); };
+$('#mys-aide').onclick = () => fenetre(`<h3>Comment jouer ?</h3><p>Trouvez le mot caché en ${MY.essaisMax} essais. La première lettre est donnée.</p>
+  <p>Tapez un mot avec le clavier puis touchez <b>Valider</b>. Ensuite les cases changent de couleur :</p>
+  <ul class="liste"><li><span><span class="mc bien mini"><span>A</span></span> carré rouge</span><span>bonne lettre, bonne place</span></li><li><span><span class="mc mal mini"><span>A</span></span> rond jaune</span><span>bonne lettre, mauvaise place</span></li><li><span><span class="mc absent mini"><span>A</span></span> gris</span><span>lettre absente</span></li></ul>`, [{ t: 'Compris !', cls: 'plein' }]);
+
+/* ---------- Mots mêlés ---------- */
+let mm = null; // { n, grille:[], mots:[{m,aff,cases,trouve,coul}], debut:null, theme }
+const COUL_MM = ['#f6c6a8', '#bfe0c6', '#c9d8f2', '#f2d38a', '#e6c3e6', '#f4b6b6', '#b9e2e0', '#dcd0b0', '#cfe6a8', '#f0c4d8'];
+function afficherMeles() {
+  $('#mm-choix').style.display = ''; $('#mm-jeu').style.display = 'none';
+  segMM('#mm-niveau', S.melesNiveau || 'facile');
+  const auj1 = THEMES_MELES[Math.abs(M.hashTexte('meles' + auj())) % THEMES_MELES.length];
+  $('#mm-jour-sous').textContent = `${auj1.i} ${auj1.t}`;
+  $('#mm-themes').innerHTML = THEMES_MELES.map((t, i) => `<button class="tuile-menu" data-mmt="${i}"><span class="ico">${t.i}</span><b>${t.t}</b></button>`).join('');
+  $$('[data-mmt]').forEach(b => b.onclick = () => lancerMeles(+b.dataset.mmt, Math.random));
+  if (S.meles && S.meles.n && !S.meles.fini) {
+    $('#mm-reprendre').innerHTML = `<button class="gros principal" id="mm-rep"><span class="ico">▶</span><span>Reprendre la grille<small>${echap(S.meles.theme)} — ${S.meles.mots.filter(m => m.trouve).length} / ${S.meles.mots.length} mots</small></span></button>`;
+    $('#mm-rep').onclick = () => { mm = S.meles; ouvrirMeles(); };
+  } else $('#mm-reprendre').innerHTML = '';
+}
+$('#mm-niveau').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.melesNiveau = b.dataset.v; sauver(); segMM('#mm-niveau', b.dataset.v); });
+$('#mm-jour').onclick = () => { const i = Math.abs(M.hashTexte('meles' + auj())) % THEMES_MELES.length; lancerMeles(i, M.rng(M.hashTexte('meles-grille' + auj() + (S.melesNiveau || 'facile')))); };
+function genererMeles(theme, niveau, r) {
+  const facile = niveau !== 'difficile', n = facile ? 8 : 10, combien = facile ? 7 : 10;
+  const dirs = facile ? [[0, 1], [1, 0]] : [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
+  const cands = theme.m.split(/\s+/).filter(w => /^[a-zàâäéèêëîïôöûüùçœ]+$/i.test(w)).map(w => ({ aff: w, m: D.norm(w).replace(/[^A-Z]/g, '') })).filter(x => x.m.length >= 3 && x.m.length <= n);
+  for (let essai = 0; essai < 40; essai++) {
+    const g = Array(n * n).fill(''), mots = [];
+    const liste = melangerTab(cands.slice(), r).slice(0, combien + 4).sort((a, b) => b.m.length - a.m.length);
+    for (const w of liste) {
+      if (mots.length >= combien) break;
+      let place = null;
+      for (let t = 0; t < 150 && !place; t++) {
+        const [dy, dx] = dirs[Math.floor(r() * dirs.length)];
+        const y0 = Math.floor(r() * n), x0 = Math.floor(r() * n), cases = [];
+        let ok = true;
+        for (let k = 0; k < w.m.length; k++) {
+          const y = y0 + dy * k, x = x0 + dx * k;
+          if (y < 0 || x < 0 || y >= n || x >= n || (g[y * n + x] && g[y * n + x] !== w.m[k])) { ok = false; break; }
+          cases.push(y * n + x);
+        }
+        if (ok) place = cases;
+      }
+      if (place) { place.forEach((c, k) => g[c] = w.m[k]); mots.push({ m: w.m, aff: w.aff, cases: place, trouve: false }); }
+    }
+    if (mots.length >= Math.min(combien, cands.length) - 1) {
+      const freq = 'EEEEEEAAAAASSSSIIIIINNNNTTTTRRRRUUUULLLOOODDCCPMMVGFBHQ';
+      for (let i = 0; i < g.length; i++) if (!g[i]) g[i] = freq[Math.floor(r() * freq.length)];
+      mots.sort((a, b) => a.aff.localeCompare(b.aff, 'fr'));
+      mots.forEach((m, i) => m.coul = COUL_MM[i % COUL_MM.length]);
+      return { n, grille: g, mots, theme: theme.t, ico: theme.i, debut: null, fini: false, niveau };
+    }
+  }
+  return null;
+}
+function melangerTab(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lancerMeles(i, r) {
+  mm = genererMeles(THEMES_MELES[i], S.melesNiveau || 'facile', r);
+  if (!mm) return;
+  S.meles = mm; sauver(); ouvrirMeles();
+}
+function ouvrirMeles() {
+  $('#mm-choix').style.display = 'none'; $('#mm-jeu').style.display = '';
+  $('#mm-msg').innerHTML = mm.niveau === 'difficile' ? 'Les mots peuvent être dans tous les sens, même à l\'envers ou en diagonale.' : 'Les mots se lisent de gauche à droite ou de haut en bas.';
+  rendreMeles(); window.scrollTo(0, 0);
+}
+function rendreMeles() {
+  $('#mm-titre').textContent = `${mm.ico} ${mm.theme}`;
+  const g = $('#mm-grille'); g.style.gridTemplateColumns = `repeat(${mm.n},1fr)`;
+  const coul = {};
+  mm.mots.forEach(m => { if (m.trouve) m.cases.forEach(c => (coul[c] = coul[c] || []).push(m.coul)); });
+  g.innerHTML = mm.grille.map((l, i) => {
+    const c = coul[i], st = c ? (c.length > 1 ? `background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)` : `background:${c[0]}`) : '';
+    return `<div class="ml${mm.debut === i ? ' debut' : ''}${c ? ' trouvee' : ''}" data-i="${i}" style="${st}">${l}</div>`;
+  }).join('');
+  $('#mm-liste').innerHTML = mm.mots.map(m => `<li class="${m.trouve ? 'barre' : ''}" style="${m.trouve ? 'background:' + m.coul : ''}">${echap(m.aff)}</li>`).join('');
+  const t = mm.mots.filter(m => m.trouve).length;
+  $('#mm-compte').textContent = `${t} / ${mm.mots.length}`;
+}
+(function interactionMeles() {
+  const g = $('#mm-grille'); let appui = null;
+  const caseSous = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest('.ml') ? +el.closest('.ml').dataset.i : null; };
+  g.addEventListener('pointerdown', e => { appui = caseSous(e); if (appui != null) { try { g.releasePointerCapture(e.pointerId); } catch (x) {} } });
+  g.addEventListener('pointerup', e => {
+    const fin = caseSous(e); if (appui == null || fin == null || !mm || mm.fini) { appui = null; return; }
+    if (fin !== appui) { essayerMeles(appui, fin); appui = null; return; }
+    appui = null;
+    if (mm.debut == null) { mm.debut = fin; son('toc'); $('#mm-msg').textContent = 'Touchez maintenant la dernière lettre du mot.'; }
+    else if (mm.debut === fin) { mm.debut = null; $('#mm-msg').textContent = 'Touchez la première lettre d\'un mot.'; }
+    else essayerMeles(mm.debut, fin);
+    rendreMeles();
+  });
+})();
+function essayerMeles(a, b) {
+  const n = mm.n, ya = Math.floor(a / n), xa = a % n, yb = Math.floor(b / n), xb = b % n;
+  const dy = Math.sign(yb - ya), dx = Math.sign(xb - xa), long = Math.max(Math.abs(yb - ya), Math.abs(xb - xa)) + 1;
+  mm.debut = null;
+  if (!(ya === yb || xa === xb || Math.abs(yb - ya) === Math.abs(xb - xa))) { $('#mm-msg').textContent = 'Les deux lettres doivent être sur la même ligne, colonne ou diagonale.'; son('doux'); rendreMeles(); return; }
+  const cases = []; for (let k = 0; k < long; k++) cases.push((ya + dy * k) * n + xa + dx * k);
+  const cle = cases.join(','), inv = cases.slice().reverse().join(',');
+  const m = mm.mots.find(w => !w.trouve && (w.cases.join(',') === cle || w.cases.join(',') === inv));
+  if (m) {
+    m.trouve = true; son('ok');
+    const reste = mm.mots.filter(w => !w.trouve).length;
+    $('#mm-msg').innerHTML = `${BRAVO[Math.floor(Math.random() * BRAVO.length)]} <b>${echap(m.aff)}</b>` + (reste ? ` — encore ${reste} mot${reste > 1 ? 's' : ''}.` : '');
+    if (!reste) {
+      mm.fini = true; S.stats.meles = (S.stats.meles || 0) + 1; noterJour(); confettis(70); son('scrabble');
+      setTimeout(() => fenetre(`<h3>🎉 Bravo !</h3><p>Vous avez trouvé les ${mm.mots.length} mots du thème « ${echap(mm.theme)} ».</p>`, [{ t: 'Une autre grille', cls: 'plein', f: afficherMeles }, { t: 'Regarder la grille' }]), 700);
+    }
+  } else {
+    const mot = cases.map(c => mm.grille[c]).join('');
+    $('#mm-msg').innerHTML = `« ${mot} » n'est pas dans la liste. Essayez encore !`; son('doux');
+  }
+  sauver(); rendreMeles();
+}
+$('#mm-indice').onclick = () => {
+  const m = mm.mots.find(w => !w.trouve); if (!m) return;
+  mm.debut = m.cases[0]; rendreMeles();
+  $('#mm-msg').innerHTML = `💡 Le mot <b>${echap(m.aff)}</b> commence par la lettre entourée. Touchez sa dernière lettre.`;
+};
+$('#mm-retour').onclick = () => afficherMeles();
+
 demarrer();
 })();
 </script>
