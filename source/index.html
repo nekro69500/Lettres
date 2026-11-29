@@ -37,6 +37,7 @@
     <button class="tuile-menu" data-aller="croises"><span class="ico">✏️</span><b>Mots croisés</b><small id="sous-croises">Une grille à chaque fois</small></button>
     <button class="tuile-menu" data-aller="distance"><span class="ico">💌</span><b>Avec une amie</b><small id="sous-dist">À distance, par message</small></button>
     <button class="tuile-menu" data-aller="local"><span class="ico">👭</span><b>À deux ici</b><small id="sous-local">On se passe le téléphone</small></button>
+    <button class="tuile-menu large quiz" data-aller="quiz"><span class="ico">🧀</span><span><b>Le Grand Quiz</b><small>Six thèmes à gagner, seule ou entre amies</small></span></button>
     <button class="tuile-menu" data-aller="mystere"><span class="ico">🔤</span><b>Mot mystère</b><small>Trouvez le mot en 6 essais</small></button>
     <button class="tuile-menu" data-aller="meles"><span class="ico">🔍</span><b>Mots mêlés</b><small>Retrouvez les mots cachés</small></button>
   </div>
@@ -138,6 +139,23 @@
   <div class="carte"><b>Mes mots du jour</b> <span class="doux" id="defi-score"></span><ul class="liste" id="defi-trouves"></ul></div>
   <div class="carte" id="defi-classement" style="display:none"><b>🏅 Le classement du jour</b> <span class="doux">entre amies, avec le meilleur mot de chacune</span><ul class="liste classement" id="defi-classe"></ul></div>
   <button class="btn large" id="defi-solutions">🐱 Je donne ma langue au chat</button>
+</section>
+
+<!-- Le Grand Quiz -->
+<section class="ecran" id="ecran-quiz">
+  <div id="qz-choix">
+    <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button><h2 style="margin:0;flex:1">Le Grand Quiz</h2></div>
+    <p class="doux">Répondez juste pour gagner les 6 parts du camembert : Histoire, Géographie, Arts, Nature et cuisine, Années 60-80 et Chanson française.</p>
+    <div id="qz-reprendre"></div>
+    <div class="cr-niveaux"><span>Questions :</span><div class="seg" id="qz-niveau"><button data-v="facile">Faciles</button><button data-v="difficile">Difficiles</button></div></div>
+    <button class="gros principal" id="qz-solo"><span class="ico">🧀</span><span>Jouer seule<small id="qz-sous-solo">Gagnez les 6 parts du camembert</small></span></button>
+    <button class="gros" id="qz-local"><span class="ico">👭</span><span>À plusieurs sur ce téléphone<small>De 2 à 4 joueuses, chacune son tour</small></span></button>
+    <button class="gros" id="qz-ligne"><span class="ico">💌</span><span>Avec des amies à distance<small>Chacune chez soi, de 2 à 4</small></span></button>
+  </div>
+  <div id="qz-jeu" style="display:none">
+    <div class="titre-ligne"><button class="retour" id="qz-retour">‹ Quiz</button><div class="qz-joueurs" id="qz-joueurs"></div></div>
+    <div id="qz-zone"></div>
+  </div>
 </section>
 
 <!-- Mot mystère -->
@@ -256,6 +274,7 @@
     <p class="doux">Il faut Internet. Si la connexion manque, votre coup part tout seul dès qu'elle revient.</p></div>
   <div class="carte aide"><h4>👭 Jouer à deux sur ce téléphone</h4><p>Chacune joue à son tour. Le jeu cache les lettres et vous dit quand passer le téléphone.</p></div>
   <div class="carte aide"><h4>☀️ Le défi du jour</h4><p>Chaque jour, 7 nouvelles lettres. Touchez-les dans l'ordre pour former un mot, puis Valider. Essayez de trouver celui qui rapporte le plus !</p><p>Avec Internet, le <b>classement du jour</b> montre le meilleur mot de chacune de vos amies.</p></div>
+  <div class="carte aide"><h4>🧀 Le Grand Quiz</h4><p>Six thèmes, six parts du camembert à gagner : Histoire, Géographie, Arts et lettres, Nature et cuisine, Années 60-80 et Chanson française.</p><p>Choisissez un thème, puis touchez la bonne réponse parmi les quatre. <b>Bonne réponse</b> : vous gagnez la part et vous rejouez. <b>Mauvaise réponse</b> : c'est au tour de la suivante. La première qui a les 6 parts gagne.</p><p>On peut jouer seule, à plusieurs sur le même téléphone, ou à distance avec ses amies : même code que pour le Scrabble, à taper dans « Avec une amie » › « Rejoindre une partie ».</p></div>
   <div class="carte aide"><h4>🔤 Le mot mystère</h4><p>Trouvez un mot caché en 6 essais. La première lettre est donnée. Tapez un mot avec le clavier, puis Valider.</p><p><b>Carré rouge</b> : bonne lettre bien placée. <b>Rond jaune</b> : la lettre est dans le mot, mais ailleurs. <b>Gris</b> : elle n'y est pas.</p><p>Le mot du jour est le même pour toutes vos amies. Ensuite, vous pouvez en jouer d'autres.</p></div>
   <div class="carte aide"><h4>🔍 Les mots mêlés</h4><p>Choisissez un thème. Pour entourer un mot : <b>touchez sa première lettre, puis sa dernière</b> (ou faites glisser le doigt). Le mot se colorie et se barre dans la liste.</p><p>En « Facile », les mots se lisent de gauche à droite ou de haut en bas. En « Plus dur », dans tous les sens.</p></div>
   <div class="carte aide"><h4>✏️ Les mots croisés</h4><p>Choisissez la grille du jour ou une nouvelle grille. <b>Touchez une case</b> : la définition du mot s'affiche au-dessus du clavier. Tapez les lettres avec le clavier du jeu. Touchez à nouveau la même case pour passer du mot horizontal au mot vertical.</p><p>Trois difficultés : <b>Facile</b> (définitions simples), <b>Moyen</b> (un mélange) et <b>Difficile</b> (définitions façon journal, à double sens). En moyen et difficile, le bouton 💬 à côté d'une définition donne une version plus simple.</p><p>Bloquée ? <b>Une lettre</b> ou <b>Le mot</b> vous donnent la réponse, <b>Vérifier</b> montre en rouge les lettres fausses. <b>Définitions</b> affiche toute la liste : touchez-en une pour aller à son mot.</p></div>

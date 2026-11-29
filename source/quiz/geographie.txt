@@ -1,0 +1,122 @@
+# Géographie — question|bonne réponse|faux|faux|faux|explication
+## facile
+Quelle est la capitale de l'Italie ?|Rome|Milan|Naples|Florence|Rome est surnommée la Ville éternelle.
+Quelle est la capitale de l'Espagne ?|Madrid|Barcelone|Séville|Valence|Madrid est au centre du pays.
+Quelle est la capitale du Portugal ?|Lisbonne|Porto|Coimbra|Faro|Lisbonne est bâtie sur l'estuaire du Tage.
+Quelle est la capitale de la Belgique ?|Bruxelles|Anvers|Liège|Bruges|Bruxelles accueille aussi les institutions européennes.
+Quelle est la capitale de la Suisse ?|Berne|Genève|Zurich|Lausanne|Berne est la « ville fédérale » de la Suisse.
+Quelle est la capitale du Canada ?|Ottawa|Montréal|Toronto|Québec|Ottawa est en Ontario, à la frontière du Québec.
+Quelle est la capitale de l'Australie ?|Canberra|Sydney|Melbourne|Perth|Canberra a été construite pour départager Sydney et Melbourne.
+Quel est le plus long fleuve de France ?|La Loire|La Seine|Le Rhône|La Garonne|La Loire mesure environ 1 000 kilomètres.
+Quel fleuve traverse Paris ?|La Seine|La Loire|La Marne|L'Oise|La Seine se jette dans la Manche au Havre.
+Quelles rivières se rejoignent à Lyon ?|Le Rhône et la Saône|La Loire et l'Allier|La Seine et la Marne|La Garonne et la Dordogne|Leur confluent est au sud de la Presqu'île.
+Quel est le plus haut sommet des Alpes ?|Le mont Blanc|Le Cervin|La Meije|Le mont Rose|Il culmine à environ 4 800 mètres.
+Quelle chaîne de montagnes sépare la France de l'Espagne ?|Les Pyrénées|Les Alpes|Le Jura|Les Vosges|Elle s'étend de l'Atlantique à la Méditerranée.
+Dans quelle ville se trouve la Promenade des Anglais ?|Nice|Cannes|Marseille|Biarritz|Elle longe la baie des Anges.
+Quelle ville est surnommée la « Ville rose » ?|Toulouse|Albi|Lyon|Montpellier|Grâce à la couleur de ses briques.
+Quelle ville est la capitale de l'Alsace ?|Strasbourg|Colmar|Mulhouse|Metz|Strasbourg accueille le Parlement européen.
+Dans quelle ville se trouve le Vieux-Port et Notre-Dame-de-la-Garde ?|Marseille|Toulon|Nice|Sète|La « Bonne Mère » veille sur la ville.
+Quel océan borde la côte ouest de la France ?|L'océan Atlantique|L'océan Indien|L'océan Pacifique|L'océan Arctique|La côte atlantique va de la Bretagne au Pays basque.
+Quelle mer borde la Côte d'Azur ?|La Méditerranée|La Manche|La mer du Nord|La mer Noire|La Méditerranée est presque fermée.
+Quelle île française est surnommée l'île de Beauté ?|La Corse|La Réunion|Belle-Île|L'île de Ré|La Corse compte deux départements.
+Quel est le plus grand océan du monde ?|Le Pacifique|L'Atlantique|L'océan Indien|L'Arctique|Il couvre environ un tiers de la surface du globe.
+Quel est le plus grand désert chaud du monde ?|Le Sahara|Le Gobi|Le Kalahari|L'Atacama|Il s'étend sur une dizaine de pays d'Afrique.
+Quel est le plus long fleuve d'Afrique ?|Le Nil|Le Congo|Le Niger|Le Zambèze|Le Nil se jette dans la Méditerranée en Égypte.
+Sur quel continent se trouve le Brésil ?|L'Amérique du Sud|L'Afrique|L'Amérique du Nord|L'Asie|C'est le plus grand pays d'Amérique du Sud.
+Quel pays a la forme d'une botte ?|L'Italie|La Grèce|Le Portugal|La Croatie|La « botte » italienne s'avance dans la Méditerranée.
+Dans quel pays se trouve Venise ?|L'Italie|La Grèce|L'Espagne|La Croatie|La ville est construite sur une lagune.
+Dans quel pays se trouve la ville d'Amsterdam ?|Les Pays-Bas|La Belgique|Le Danemark|L'Allemagne|Amsterdam est célèbre pour ses canaux.
+Quel pays est célèbre pour ses fjords ?|La Norvège|L'Espagne|La Grèce|L'Irlande|Les fjords sont des vallées glaciaires envahies par la mer.
+Dans quel pays se trouve le mont Fuji ?|Le Japon|La Chine|La Corée du Sud|Le Népal|C'est un volcan, symbole du Japon.
+Dans quel pays se trouve la Grande Muraille ?|La Chine|Le Japon|L'Inde|La Mongolie|Elle s'étend sur des milliers de kilomètres.
+Quel est le plus haut sommet du monde ?|L'Everest|Le K2|Le mont Blanc|Le Kilimandjaro|Il culmine à plus de 8 800 mètres, dans l'Himalaya.
+Dans quelle ville se trouve le Colisée ?|Rome|Athènes|Naples|Vérone|Cet amphithéâtre accueillait les combats de gladiateurs.
+Dans quelle ville se trouve l'Acropole ?|Athènes|Rome|Istanbul|Le Caire|Le Parthénon domine la colline de l'Acropole.
+Quelle ville est traversée par la Tamise ?|Londres|Dublin|Édimbourg|Manchester|Big Ben se dresse au bord de la Tamise.
+Dans quelle ville se trouve la Sagrada Família ?|Barcelone|Madrid|Séville|Valence|Cette basilique de Gaudí est toujours en construction.
+Quel pays a pour capitale Berlin ?|L'Allemagne|L'Autriche|La Pologne|La Suisse|Berlin est redevenue capitale après la réunification.
+Quelle est la capitale de l'Autriche ?|Vienne|Salzbourg|Innsbruck|Graz|Vienne est la ville de la valse et de Mozart.
+Quel est le plus petit pays du monde ?|Le Vatican|Monaco|Saint-Marin|Le Liechtenstein|Il est enclavé dans Rome.
+Quel pays est surnommé le « pays du Soleil-Levant » ?|Le Japon|La Chine|La Thaïlande|L'Inde|Son nom japonais signifie « origine du soleil ».
+Combien y a-t-il de continents (selon le découpage le plus courant en France) ?|5|4|6|7|On compte souvent l'Europe, l'Asie, l'Afrique, l'Amérique et l'Océanie.
+Quelle grande ville américaine est surnommée « Big Apple » ?|New York|Chicago|Los Angeles|Boston|La Grosse Pomme désigne New York.
+Dans quel pays se trouve le Taj Mahal ?|L'Inde|Le Pakistan|L'Iran|Le Népal|Ce mausolée de marbre blanc est à Agra.
+Dans quelle ville se trouve la Croix-Rousse ?|Lyon|Grenoble|Saint-Étienne|Annecy|On l'appelle la « colline qui travaille ».
+Quel lac est le plus grand de France métropolitaine (entièrement français) ?|Le lac du Bourget|Le lac d'Annecy|Le lac Léman|Le lac de Serre-Ponçon|Le Léman est plus grand, mais partagé avec la Suisse.
+Quelle ville est célèbre pour son festival de cinéma en mai ?|Cannes|Nice|Deauville|Avignon|La Palme d'or y est remise chaque année.
+Quelle ville accueille un célèbre festival de théâtre en juillet ?|Avignon|Arles|Aix-en-Provence|Orange|Il se tient notamment dans la cour du palais des Papes.
+Dans quelle région se trouve le Mont-Saint-Michel ?|La Normandie|La Bretagne|Les Pays de la Loire|Les Hauts-de-France|Il est à la frontière de la Bretagne, côté normand.
+Quelle région est célèbre pour ses champs de lavande ?|La Provence|La Bretagne|L'Alsace|La Normandie|Le plateau de Valensole est très connu.
+Dans quelle région trouve-t-on les châteaux de la Loire ?|Le Centre-Val de Loire|La Bourgogne|Le Limousin|L'Auvergne|Chambord, Chenonceau et Amboise en font partie.
+Quelle ville est surnommée la « capitale des Gaules » ?|Lyon|Autun|Paris|Vienne|C'était le cas à l'époque romaine.
+Quelle chaîne de volcans se trouve en Auvergne ?|La chaîne des Puys|Le Massif des Maures|Les Cévennes|Le Morvan|Le puy de Dôme en est le plus célèbre.
+Dans quelle ville se trouve la place Bellecour ?|Lyon|Bordeaux|Nancy|Dijon|C'est l'une des plus grandes places d'Europe.
+Quelle ville est la préfecture de la Haute-Savoie ?|Annecy|Chambéry|Thonon-les-Bains|Annemasse|Annecy est surnommée la « Venise des Alpes ».
+Quelle grande ville est la préfecture de la Loire ?|Saint-Étienne|Roanne|Montbrison|Lyon|Saint-Étienne est connue pour ses Verts.
+Quelle est la monnaie du Royaume-Uni ?|La livre sterling|L'euro|Le dollar|Le franc|Le Royaume-Uni n'a jamais adopté l'euro.
+Quelle est la capitale du Maroc ?|Rabat|Casablanca|Marrakech|Fès|Casablanca est la plus grande ville, mais Rabat est la capitale.
+Quel pays d'Europe est le plus peuplé ?|L'Allemagne (hors Russie)|La France|L'Italie|L'Espagne|En comptant la Russie, c'est elle la plus peuplée.
+Quelle est la capitale de la Grèce ?|Athènes|Thessalonique|Sparte|Héraklion|Athènes est l'une des plus vieilles villes du monde.
+Quelle île est la plus grande de la Méditerranée ?|La Sicile|La Corse|La Sardaigne|Chypre|La Sicile abrite l'Etna.
+Dans quel pays se trouve le volcan Etna ?|L'Italie|La Grèce|L'Islande|L'Espagne|C'est le plus haut volcan actif d'Europe.
+Quel fleuve traverse Bordeaux ?|La Garonne|La Dordogne|La Loire|L'Adour|Bordeaux est surnommée le « port de la Lune ».
+## difficile
+Quel est le point culminant du Massif central ?|Le puy de Sancy|Le puy de Dôme|Le Plomb du Cantal|Le mont Mézenc|Il culmine à 1 886 mètres.
+Quel fleuve prend sa source au mont Gerbier-de-Jonc ?|La Loire|L'Allier|Le Rhône|La Dordogne|Le mont Gerbier-de-Jonc est en Ardèche.
+Où le Rhône prend-il sa source ?|En Suisse, dans un glacier|Dans le Jura|Dans le lac d'Annecy|En Savoie|Il naît du glacier du Rhône, dans le Valais.
+Dans quel lac le Rhône passe-t-il avant d'entrer en France ?|Le lac Léman|Le lac de Neuchâtel|Le lac Majeur|Le lac de Constance|Il ressort du Léman à Genève.
+Quelle est la capitale de la Slovénie ?|Ljubljana|Zagreb|Bratislava|Sarajevo|Ljubljana est une petite capitale au charme baroque.
+Quelle est la capitale de la Hongrie ?|Budapest|Prague|Bucarest|Belgrade|Budapest réunit Buda et Pest, de part et d'autre du Danube.
+Quelle est la capitale de la Roumanie ?|Bucarest|Budapest|Sofia|Chisinau|Bucarest était surnommée le « petit Paris ».
+Quelle est la capitale de la Bulgarie ?|Sofia|Bucarest|Varna|Skopje|Sofia est au pied du mont Vitocha.
+Quelle est la capitale de la Finlande ?|Helsinki|Oslo|Stockholm|Tallinn|Helsinki fait face à Tallinn, de l'autre côté du golfe.
+Quelle est la capitale de la Norvège ?|Oslo|Bergen|Stockholm|Copenhague|Oslo est au fond d'un fjord.
+Quelle est la capitale de l'Islande ?|Reykjavik|Akureyri|Oslo|Nuuk|C'est la capitale la plus septentrionale d'un État souverain.
+Quelle est la capitale du Brésil ?|Brasilia|Rio de Janeiro|São Paulo|Salvador|Brasilia a été inaugurée en 1960.
+Quelle est la capitale de la Turquie ?|Ankara|Istanbul|Izmir|Antalya|Istanbul est la plus grande ville, mais Ankara est la capitale.
+Quelle est la capitale de la Nouvelle-Zélande ?|Wellington|Auckland|Christchurch|Queenstown|Wellington est au sud de l'île du Nord.
+Quel détroit sépare l'Europe de l'Afrique ?|Le détroit de Gibraltar|Le détroit du Bosphore|Le pas de Calais|Le détroit de Messine|Il ne mesure qu'environ 14 kilomètres au plus étroit.
+Quel détroit traverse Istanbul ?|Le Bosphore|Les Dardanelles|Gibraltar|Ormuz|Il relie la mer Noire à la mer de Marmara.
+Quel est le plus long fleuve d'Europe ?|La Volga|Le Danube|Le Rhin|Le Dniepr|La Volga coule entièrement en Russie.
+Combien de capitales le Danube traverse-t-il ?|4|2|3|5|Vienne, Bratislava, Budapest et Belgrade.
+Quel pays possède le plus grand nombre d'habitants au monde ?|L'Inde|La Chine|Les États-Unis|L'Indonésie|L'Inde a dépassé la Chine vers 2023.
+Quel est le plus grand pays du monde par la superficie ?|La Russie|Le Canada|La Chine|Les États-Unis|Elle s'étend sur onze fuseaux horaires.
+Quel est le lac le plus profond du monde ?|Le lac Baïkal|Le lac Tanganyika|Le lac Titicaca|La mer Caspienne|Il dépasse 1 600 mètres de profondeur, en Sibérie.
+Quel lac navigable est le plus haut du monde, entre Pérou et Bolivie ?|Le lac Titicaca|Le lac Baïkal|Le lac Victoria|Le lac Tahoe|Il est à environ 3 800 mètres d'altitude.
+Quelle est la plus haute montagne d'Afrique ?|Le Kilimandjaro|Le mont Kenya|L'Atlas|Le Ruwenzori|Il est en Tanzanie et dépasse 5 800 mètres.
+Quel désert est le plus aride du monde ?|L'Atacama|Le Sahara|Le Gobi|Le Namib|Il se trouve au Chili.
+Quelle ville était appelée Byzance puis Constantinople ?|Istanbul|Athènes|Ankara|Alexandrie|Elle prend le nom d'Istanbul officiellement en 1930.
+Quel département porte le numéro 69 ?|Le Rhône|L'Ain|La Loire|L'Isère|Le département du Rhône a pour préfecture Lyon.
+Quel département porte le numéro 38 ?|L'Isère|La Drôme|La Savoie|L'Ain|Sa préfecture est Grenoble.
+Quel département porte le numéro 01 ?|L'Ain|L'Aisne|L'Allier|Les Alpes-de-Haute-Provence|Sa préfecture est Bourg-en-Bresse.
+Quelle est la préfecture de l'Ain ?|Bourg-en-Bresse|Oyonnax|Belley|Ambérieu-en-Bugey|La ville est connue pour le monastère royal de Brou.
+Quelle est la préfecture de la Drôme ?|Valence|Montélimar|Romans-sur-Isère|Die|Valence est surnommée la « porte du Midi ».
+Quelle est la préfecture de la Savoie ?|Chambéry|Albertville|Annecy|Aix-les-Bains|Chambéry fut la capitale des ducs de Savoie.
+Dans quel département se trouve le pont du Gard ?|Le Gard|L'Hérault|Le Vaucluse|Les Bouches-du-Rhône|Cet aqueduc romain enjambe le Gardon.
+Quelle région française a pour capitale Rennes ?|La Bretagne|La Normandie|Les Pays de la Loire|Le Centre-Val de Loire|Rennes est la capitale administrative de la Bretagne.
+Quelle est la plus haute dune d'Europe ?|La dune du Pilat|La dune de Merlimont|La dune du Touquet|La dune de Corralejo|Elle se trouve près d'Arcachon et dépasse 100 mètres.
+Quel massif sépare l'Alsace de la Lorraine ?|Les Vosges|Le Jura|La Forêt-Noire|Le Morvan|Le Grand Ballon en est le point culminant.
+Quelle île de l'Atlantique est reliée au continent par un pont depuis La Rochelle ?|L'île de Ré|L'île d'Oléron|Belle-Île|Noirmoutier|Le pont de l'île de Ré a été ouvert en 1988.
+Quel est le plus long viaduc routier de France, ouvert en 2004 ?|Le viaduc de Millau|Le pont de Normandie|Le viaduc de Garabit|Le pont de Tancarville|Il franchit la vallée du Tarn ; une de ses piles dépasse 240 mètres.
+Quel pays européen a pour capitale La Valette ?|Malte|Chypre|Monaco|Saint-Marin|La Valette est une cité fortifiée du XVIe siècle.
+Quel pays a pour capitale Vaduz ?|Le Liechtenstein|Le Luxembourg|Andorre|Saint-Marin|Il est niché entre la Suisse et l'Autriche.
+Quelle est la capitale d'Andorre ?|Andorre-la-Vieille|Escaldes|Canillo|Encamp|C'est la capitale la plus haute d'Europe.
+Quel canal relie la mer Méditerranée à la mer Rouge ?|Le canal de Suez|Le canal de Panama|Le canal de Corinthe|Le canal du Midi|Il a été inauguré en 1869, sous la direction de Ferdinand de Lesseps.
+Quel canal relie la Garonne à la Méditerranée ?|Le canal du Midi|Le canal de Bourgogne|Le canal de Briare|Le canal du Rhône au Rhin|Pierre-Paul Riquet l'a construit au XVIIe siècle.
+Quel pays possède le plus de fuseaux horaires (avec ses territoires d'outre-mer) ?|La France|La Russie|Les États-Unis|Le Royaume-Uni|Grâce à ses territoires d'outre-mer, elle en compte douze.
+Quel département d'outre-mer se trouve en Amérique du Sud ?|La Guyane|La Martinique|La Guadeloupe|Mayotte|Kourou y abrite le centre spatial.
+Dans quel océan se trouve l'île de La Réunion ?|L'océan Indien|L'océan Atlantique|L'océan Pacifique|La mer des Caraïbes|Elle est voisine de l'île Maurice.
+Dans quel océan se trouve Tahiti ?|L'océan Pacifique|L'océan Indien|L'océan Atlantique|La mer de Corail|Tahiti fait partie de la Polynésie française.
+Quel volcan domine la Martinique ?|La montagne Pelée|La Soufrière|Le piton de la Fournaise|Le Karthala|Son éruption de 1902 a détruit Saint-Pierre.
+Quel volcan très actif se trouve à La Réunion ?|Le piton de la Fournaise|La montagne Pelée|Le piton des Neiges|La Soufrière|Il entre souvent en éruption.
+Quel pays a la plus longue frontière terrestre avec la France métropolitaine ?|L'Espagne|La Belgique|L'Allemagne|La Suisse|Elle suit les Pyrénées sur plus de 600 kilomètres.
+Quelle ville italienne est la plus proche de la frontière française du Mont-Blanc ?|Courmayeur|Turin|Aoste|Milan|Le tunnel du Mont-Blanc relie Chamonix à Courmayeur.
+Quelle grande ville suisse se trouve à la pointe du lac Léman ?|Genève|Lausanne|Montreux|Berne|Son jet d'eau est l'un de ses symboles.
+Quelle rivière traverse le centre de Grenoble ?|L'Isère|Le Rhône|La Durance|La Saône|Le Drac la rejoint juste en aval de la ville.
+Quel parc naturel régional se trouve à l'ouest de Lyon ?|Le parc du Pilat|Le parc du Vercors|Le parc de la Chartreuse|Le parc des Bauges|Le mont Pilat domine la vallée du Rhône.
+Quelle est la capitale de l'Argentine ?|Buenos Aires|Santiago|Montevideo|Lima|Elle est connue pour le tango.
+Quelle est la capitale du Pérou ?|Lima|Cuzco|Quito|La Paz|Cuzco était la capitale de l'Empire inca.
+Quelle est la capitale du Vietnam ?|Hanoï|Hô Chi Minh-Ville|Hué|Da Nang|Hô Chi Minh-Ville s'appelait autrefois Saïgon.
+Quelle est la capitale de la Thaïlande ?|Bangkok|Phuket|Chiang Mai|Pattaya|Bangkok est traversée par le fleuve Chao Phraya.
+Quelle est la capitale de l'Égypte ?|Le Caire|Alexandrie|Louxor|Assouan|Le Caire est la plus grande ville du monde arabe.
+Quelle est la capitale du Sénégal ?|Dakar|Saint-Louis|Bamako|Abidjan|Saint-Louis fut la capitale coloniale jusqu'en 1902.

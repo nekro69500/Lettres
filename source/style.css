@@ -294,3 +294,32 @@ body.avec-fond .gros.installer { background: color-mix(in srgb, var(--accent2) 9
 .mm-liste li { background: var(--fond2); border-radius: 20px; padding: 6px 12px; font-size: 1.1rem; box-shadow: var(--ombre); }
 .mm-liste li.barre { text-decoration: line-through; opacity: .75; }
 body.avec-fond .mys-clavier .touche:not(.bien):not(.mal):not(.absent), body.avec-fond .mm-liste li:not(.barre) { background: rgba(255,253,248,.92); }
+
+/* Le Grand Quiz */
+.qz-joueurs { flex: 1; display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.qz-j { display: flex; flex-direction: column; align-items: center; font-size: .8rem; padding: 4px 6px; border-radius: 12px; border: 3px solid transparent; background: var(--fond2); max-width: 80px; }
+.qz-j span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70px; }
+.qz-j.actif { border-color: var(--accent2); }
+.camembert { vertical-align: middle; }
+.qz-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.qz-theme { border: none; border-radius: 18px; padding: 14px 10px; background: var(--c); color: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: var(--ombre); min-height: 96px; }
+.qz-theme .ico { font-size: 2rem; }
+.qz-theme b { font-size: 1.1rem; text-align: center; }
+.qz-theme.acquis { opacity: .4; }
+.qz-carte { background: var(--fond2); border-radius: 18px; box-shadow: var(--ombre); overflow: hidden; padding-bottom: 12px; }
+.qz-tete { background: var(--c); color: #fff; font-weight: 700; padding: 10px 16px; font-size: 1.1rem; }
+.qz-q { font-size: 1.35rem; line-height: 1.4; padding: 14px 16px 4px; margin: 0; font-weight: 600; }
+.qz-reps { display: flex; flex-direction: column; gap: 10px; padding: 10px 14px; }
+.qz-rep { border: 3px solid rgba(0,0,0,.12); background: #fff; border-radius: 14px; padding: 14px; font-size: 1.25rem; text-align: left; font-weight: 600; color: inherit; }
+.qz-rep.juste { background: #2f7d5b; color: #fff; border-color: #2f7d5b; }
+.qz-rep.faux { background: #c8323a; color: #fff; border-color: #c8323a; }
+.qz-rep.eteint { opacity: .45; }
+.qz-expli { padding: 4px 16px 12px; font-size: 1.1rem; line-height: 1.45; }
+.qz-carte .btn.large { margin: 0 14px; width: calc(100% - 28px); }
+.qz-fin { text-align: center; }
+.qz-nom { display: block; width: 100%; margin: 6px 0; }
+.tuile-menu.large { grid-column: span 2; flex-direction: row; align-items: center; gap: 14px; min-height: 0; padding: 14px 16px; }
+.tuile-menu.large b, .tuile-menu.large small { display: block; }
+.tuile-menu.quiz { background: linear-gradient(90deg, #d9902b, #d6578f 55%, #8a5cc2); color: #fff; }
+.tuile-menu.quiz small { color: rgba(255,255,255,.9); }
+body.avec-fond .tuile-menu.quiz { background: linear-gradient(90deg, #d9902b, #d6578f 55%, #8a5cc2); }

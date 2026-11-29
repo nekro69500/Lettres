@@ -253,6 +253,7 @@ function aller(id) {
   if (id === 'croises') afficherCroises();
   if (id === 'mystere') afficherMystere();
   if (id === 'meles') afficherMeles();
+  if (id === 'quiz') afficherQuiz();
   if (id === 'aide') { const pr = $('#ecran-aide .retour'), fin = $('#ecran-aide .btn.plein'); const cible = (P && !P.fini && ecranPrecedent === 'partie') ? 'partie-reprise' : 'accueil'; pr.dataset.aller = cible; fin.dataset.aller = cible; }
   majFond();
 }
@@ -333,6 +334,9 @@ function afficherAccueil() {
   const aMoiListe = Object.values(S.distance).filter(g => { const q = partieDist(g); return q && !q.fini && q.tour === g.moi; });
   const aMoi = aMoiListe.length;
   $('#banniere').innerHTML = aMoiListe.slice(0, 3).map(g => `<button class="gros banniere" data-ban="${echap(g.id)}"><span class="ico">💌</span><span>C'est à vous de jouer avec ${echap(autresNoms(g))} !<small>Touchez ici pour jouer votre coup</small></span></button>`).join('');
+  const qzMoi = S.quiz ? Object.values(S.quiz.ligne).filter(g => { const e = etatQuiz(g); return !e.fini && e.tour === g.moi; }) : [];
+  $('#banniere').innerHTML += qzMoi.slice(0, 2).map(g => `<button class="gros banniere" data-banq="${echap(g.id)}"><span class="ico">🧀</span><span>À vous de jouer au quiz avec ${echap(g.noms.filter((x, i) => i !== g.moi).map(nomAff).join(', '))} !<small>Touchez ici pour répondre</small></span></button>`).join('');
+  $$('[data-banq]').forEach(b => b.onclick = () => { aller('quiz'); ouvrirQuiz(S.quiz.ligne[b.dataset.banq]); });
   $$('[data-ban]').forEach(b => b.onclick = () => ouvrirPartie({ mode: 'distance', id: b.dataset.ban }));
   $('#sous-dist').textContent = aMoi ? `C'est à vous de jouer !` : 'À distance, par message';
 }
@@ -1052,9 +1056,11 @@ async function rejoindre(saisie) {
   const code = normCode(saisie);
   if (!code) { $('#code-rej').focus(); return; }
   if (S.distance[code]) { fermer(); rackUI = []; ouvrirPartie({ mode: 'distance', id: code }); return; }
+  if (S.quiz && S.quiz.ligne && S.quiz.ligne[code]) { fermer(); aller('quiz'); ouvrirQuiz(S.quiz.ligne[code]); return; }
   let r;
   try { r = await fbLire(code); } catch (e) { fenetre('<h3>Pas de connexion</h3><p>Il faut Internet pour rejoindre une partie. Vérifiez le Wi-Fi ou les données mobiles.</p>', [{ t: 'D\'accord' }]); return; }
   if (!r) { fenetre(`<h3>Code introuvable</h3><p>Je ne trouve pas de partie <b>${echap(code)}</b>. Vérifiez le code avec votre amie.</p>`, [{ t: 'Réessayer', cls: 'plein', f: () => $('#dist-rejoindre').onclick() }, { t: 'Annuler' }]); return; }
+  if (r.jeu === 'quiz') return rejoindreQuiz(code, r);
   let moi = r.noms.indexOf(S.nom);
   if (moi < 0) {
     // prend la première place libre, puis vérifie qu'une autre amie ne l'a pas prise au même moment
@@ -1823,6 +1829,220 @@ $('#mm-indice').onclick = () => {
   $('#mm-msg').innerHTML = `💡 Le mot <b>${echap(m.aff)}</b> commence par la lettre entourée. Touchez sa dernière lettre.`;
 };
 $('#mm-retour').onclick = () => afficherMeles();
+
+/* ---------- Le Grand Quiz ---------- */
+const THEMES_QZ = [
+  { k: 'histoire', n: 'Histoire', i: '🏰', c: '#d9902b' },
+  { k: 'geographie', n: 'Géographie', i: '🌍', c: '#2f7fc1' },
+  { k: 'arts', n: 'Arts et lettres', i: '🎨', c: '#8a5cc2' },
+  { k: 'nature', n: 'Nature et cuisine', i: '🌿', c: '#3c9a5f' },
+  { k: 'annees', n: 'Années 60-80', i: '📺', c: '#d6578f' },
+  { k: 'chanson', n: 'Chanson française', i: '🎤', c: '#c8323a' },
+];
+const QZ = (() => {
+  const res = {};
+  for (const t of THEMES_QZ) {
+    res[t.k] = { facile: [], difficile: [] }; let niv = 'facile';
+    String((window.QUIZ_TEXTE || {})[t.k] || '').split('\n').forEach(l => {
+      if (!l || l.startsWith('# ')) return;
+      if (l.startsWith('## ')) { niv = l.slice(3).trim(); return; }
+      const p = l.split('|'); if (p.length === 6 && res[t.k][niv]) res[t.k][niv].push({ q: p[0], r: p.slice(1, 5), e: p[5] });
+    });
+  }
+  return res;
+})();
+let QG = null;   // partie de quiz ouverte : { mode, niveau, noms, coups:[{t,i,ok}], id?, moi? }
+let qzQuestion = null; // { t, i, ordre, rep }
+function etatQuiz(g) {
+  const n = g.noms.length, parts = g.noms.map(() => new Set());
+  let tour = 0, fini = false, gagnant = -1;
+  for (const c of g.coups) {
+    if (fini) break;
+    if (c.ok) { parts[tour].add(c.t); if (parts[tour].size === 6) { fini = true; gagnant = tour; } }
+    else if (n > 1) tour = (tour + 1) % n;
+  }
+  return { parts, tour, fini, gagnant };
+}
+const qzCodeCoups = l => l.map(c => c.t + '.' + c.i + '.' + (c.ok ? 1 : 0)).join(',');
+const qzDecode = s => (s || '').split(',').filter(Boolean).map(x => { const [t, i, ok] = x.split('.'); return { t: +t, i: +i, ok: ok === '1' }; });
+function camembert(parts, taille = 34) {
+  const r = taille / 2, seg = THEMES_QZ.map((t, k) => {
+    const a0 = (k / 6) * 2 * Math.PI - Math.PI / 2, a1 = ((k + 1) / 6) * 2 * Math.PI - Math.PI / 2;
+    const x0 = r + r * Math.cos(a0), y0 = r + r * Math.sin(a0), x1 = r + r * Math.cos(a1), y1 = r + r * Math.sin(a1);
+    return `<path d="M${r},${r} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${parts.has(k) ? t.c : 'rgba(0,0,0,.08)'}" stroke="#fff" stroke-width="1.5"/>`;
+  }).join('');
+  return `<svg class="camembert" width="${taille}" height="${taille}" viewBox="0 0 ${taille} ${taille}">${seg}</svg>`;
+}
+function afficherQuiz() {
+  if (!S.quiz) S.quiz = { niveau: 'facile', vus: {}, record: 0, gagnees: 0, ligne: {} };
+  $('#qz-choix').style.display = ''; $('#qz-jeu').style.display = 'none';
+  segMM('#qz-niveau', S.quiz.niveau);
+  const loc = S.quiz.partie;
+  let h = '';
+  if (loc && !etatQuiz(loc).fini) h += `<button class="gros principal" data-qzrep="loc"><span class="ico">▶</span><span>Reprendre la partie<small>${loc.mode === 'solo' ? 'Seule' : loc.noms.map(echap).join(', ')}</small></span></button>`;
+  for (const g of Object.values(S.quiz.ligne).sort((a, b) => (b.maj || 0) - (a.maj || 0))) {
+    const e = etatQuiz(g), autres = g.noms.filter((x, i) => i !== g.moi).map(nomAff).join(', ');
+    const etat = e.fini ? 'terminée' : (e.tour === g.moi ? '<span class="pastille">à vous !</span>' : (g.noms[e.tour] === '?' ? 'amie attendue' : 'en attente'));
+    h += `<button class="gros" data-qzrep="${echap(g.id)}"><span class="ico">💌</span><span style="flex:1"><span class="partie-dist"><span>avec ${echap(autres)}</span><span class="doux">${etat}</span></span><small>${g.noms.map((x, i) => camembert(e.parts[i], 22)).join(' ')} · code ${echap(g.id)}</small></span></button>`;
+  }
+  $('#qz-reprendre').innerHTML = h;
+  $$('[data-qzrep]').forEach(b => b.onclick = () => ouvrirQuiz(b.dataset.qzrep === 'loc' ? S.quiz.partie : S.quiz.ligne[b.dataset.qzrep]));
+  $('#qz-sous-solo').textContent = S.quiz.record ? `Votre record : les 6 parts en ${S.quiz.record} questions` : 'Gagnez les 6 parts du camembert';
+  if (EN_LIGNE) synchroQuiz().then(n => { if (n && ecranActuel === 'quiz' && $('#qz-choix').style.display !== 'none') afficherQuiz(); });
+}
+$('#qz-niveau').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.quiz.niveau = b.dataset.v; sauver(); segMM('#qz-niveau', b.dataset.v); });
+$('#qz-solo').onclick = () => { S.quiz.partie = { mode: 'solo', niveau: S.quiz.niveau, noms: [S.nom], coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie); };
+$('#qz-local').onclick = () => {
+  const w = fenetre(`<h3>Qui joue ?</h3><p class="doux">De 2 à 4 joueuses, chacune à son tour sur ce téléphone.</p>
+    <input type="text" class="qz-nom" maxlength="20" value="${echap(S.nom)}"><input type="text" class="qz-nom" maxlength="20" placeholder="Deuxième joueuse">
+    <input type="text" class="qz-nom" maxlength="20" placeholder="Troisième (facultatif)"><input type="text" class="qz-nom" maxlength="20" placeholder="Quatrième (facultatif)">`, [
+    { t: 'Commencer', cls: 'plein', garder: true, f: () => {
+      const noms = $$('.qz-nom').map(x => x.value.trim()).filter(Boolean);
+      if (noms.length < 2) { $$('.qz-nom')[1].focus(); return; }
+      fermer(); S.quiz.partie = { mode: 'local', niveau: S.quiz.niveau, noms, coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie);
+    } }, { t: 'Annuler' }]);
+  setTimeout(() => w.querySelectorAll('input')[1].focus(), 200);
+};
+function ouvrirQuiz(g) {
+  QG = g; qzQuestion = null;
+  $('#qz-choix').style.display = 'none'; $('#qz-jeu').style.display = '';
+  rendreQuiz(); window.scrollTo(0, 0);
+}
+function quiPeutJouer(e) { return QG.mode !== 'ligne' || e.tour === QG.moi; }
+function rendreQuiz() {
+  const g = QG, e = etatQuiz(g);
+  $('#qz-joueurs').innerHTML = g.noms.map((n, i) => `<div class="qz-j${!e.fini && e.tour === i && g.noms.length > 1 ? ' actif' : ''}">${camembert(e.parts[i], 40)}<span>${g.mode === 'ligne' && i === g.moi ? 'Vous' : echap(nomAff(n))}</span></div>`).join('');
+  const z = $('#qz-zone');
+  if (e.fini) {
+    const solo = g.mode === 'solo', nb = g.coups.length;
+    z.innerHTML = `<div class="carte qz-fin"><div style="font-size:3rem">🏆</div><h3>${solo ? `Bravo, les 6 parts en ${nb} questions !` : `${g.mode === 'ligne' && e.gagnant === g.moi ? 'Bravo, vous avez gagné !' : echap(nomAff(g.noms[e.gagnant])) + ' a gagné !'}`}</h3>
+      <p class="doux">${nb} questions posées dans cette partie.</p><button class="btn plein large" id="qz-rejouer">Rejouer</button></div>`;
+    $('#qz-rejouer').onclick = () => { if (g.mode === 'ligne') afficherQuiz(); else { S.quiz.partie = { mode: g.mode, niveau: S.quiz.niveau, noms: g.noms, coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie); } };
+    if (!g.finCompte) { g.finCompte = 1; if (g.mode === 'solo') { S.quiz.record = S.quiz.record ? Math.min(S.quiz.record, nb) : nb; } if (g.mode !== 'local' && (g.mode === 'solo' || e.gagnant === g.moi)) { S.quiz.gagnees++; confettis(80); son('scrabble'); } sauver(); }
+    return;
+  }
+  if (qzQuestion) return rendreQuestion();
+  const nom = nomAff(g.noms[e.tour]);
+  if (!quiPeutJouer(e)) {
+    const dernier = g.coups.slice(-4).map(c => `<li><span>${THEMES_QZ[c.t].i} ${THEMES_QZ[c.t].n}</span><span>${c.ok ? '✅ bonne réponse' : '❌ raté'}</span></li>`).join('');
+    z.innerHTML = `<div class="message">${g.noms[e.tour] === '?' ? `Une amie n'a pas encore rejoint la partie. Code : <b>${echap(g.id)}</b>` : `C'est au tour de <b>${echap(nom)}</b>. Sa réponse s'affichera ici toute seule.`}</div>${dernier ? `<div class="carte"><b>Derniers coups</b><ul class="liste">${dernier}</ul></div>` : ''}`;
+    return;
+  }
+  const libelle = g.mode === 'local' ? `<b>${echap(nom)}</b>, choisissez un thème` : 'Choisissez un thème';
+  z.innerHTML = `<div class="message">${libelle}<br><span class="doux">Bonne réponse : vous gagnez la part et rejouez.</span></div><div class="qz-themes">` +
+    THEMES_QZ.map((t, k) => { const a = e.parts[e.tour].has(k); return `<button class="qz-theme${a ? ' acquis' : ''}" data-qzt="${k}" style="--c:${t.c}" ${a ? 'disabled' : ''}><span class="ico">${t.i}</span><b>${t.n}</b>${a ? '<small>✓ gagnée</small>' : ''}</button>`; }).join('') + '</div>';
+  $$('[data-qzt]').forEach(b => b.onclick = () => poserQuestion(+b.dataset.qzt));
+}
+function poserQuestion(t) {
+  const th = THEMES_QZ[t], niv = QG.niveau, pool = QZ[th.k][niv];
+  const cle = th.k + '-' + niv, vus = S.quiz.vus[cle] = S.quiz.vus[cle] || [];
+  const dejaPartie = new Set(QG.coups.filter(c => c.t === t).map(c => c.i));
+  let libres = pool.map((q, i) => i).filter(i => !vus.includes(i) && !dejaPartie.has(i));
+  if (!libres.length) { S.quiz.vus[cle] = []; libres = pool.map((q, i) => i).filter(i => !dejaPartie.has(i)); }
+  const i = libres[Math.floor(Math.random() * libres.length)];
+  const r = M.rng(M.hashTexte(pool[i].q));
+  const ordre = melangerTab([0, 1, 2, 3], r);
+  qzQuestion = { t, i, ordre, rep: null };
+  son('toc'); rendreQuestion();
+}
+function rendreQuestion() {
+  const qq = qzQuestion, th = THEMES_QZ[qq.t], q = QZ[th.k][QG.niveau][qq.i];
+  const fait = qq.rep != null;
+  $('#qz-zone').innerHTML = `<div class="qz-carte" style="--c:${th.c}"><div class="qz-tete">${th.i} ${th.n}</div>
+    <p class="qz-q">${echap(q.q)} ${boutonVoix(q.q + ' Réponses possibles : ' + qq.ordre.map(k => q.r[k]).join(', ') + '.')}</p>
+    <div class="qz-reps">${qq.ordre.map((k, n) => `<button class="qz-rep${fait ? (k === 0 ? ' juste' : (n === qq.rep ? ' faux' : ' eteint')) : ''}" data-qzr="${n}" ${fait ? 'disabled' : ''}>${echap(q.r[k])}</button>`).join('')}</div>
+    ${fait ? `<div class="qz-expli"><b>${qq.ordre[qq.rep] === 0 ? '✅ Bonne réponse !' : '❌ Ce n\'était pas ça…'}</b> ${echap(q.e)} ${boutonVoix(q.e)}</div><button class="btn plein large" id="qz-suite">Continuer</button>` : ''}</div>`;
+  if (!fait) $$('[data-qzr]').forEach(b => b.onclick = () => repondre(+b.dataset.qzr));
+  else $('#qz-suite').onclick = () => { qzQuestion = null; rendreQuiz(); window.scrollTo(0, 0); };
+}
+function repondre(n) {
+  const qq = qzQuestion; if (qq.rep != null) return;
+  qq.rep = n; const ok = qq.ordre[n] === 0;
+  const cle = THEMES_QZ[qq.t].k + '-' + QG.niveau; (S.quiz.vus[cle] = S.quiz.vus[cle] || []).push(qq.i);
+  QG.coups.push({ t: qq.t, i: qq.i, ok });
+  son(ok ? 'ok' : 'doux'); noterJour(); sauver();
+  if (QG.mode === 'ligne') pousserQuiz(QG);
+  rendreQuestion();
+  if (ok && etatQuiz(QG).fini) setTimeout(() => { qzQuestion = null; rendreQuiz(); }, 2500);
+}
+$('#qz-retour').onclick = () => { qzQuestion = null; afficherQuiz(); };
+/* Quiz en ligne : même base que les parties à distance (parties/{code}, jeu: 'quiz') */
+function enregQuiz(g) {
+  const e = etatQuiz(g), d = g.coups.length ? g.coups.length - 1 : -1;
+  let dernier = -1; if (g.coups.length) { const avant = etatQuiz(Object.assign({}, g, { coups: g.coups.slice(0, -1) })); dernier = avant.tour; }
+  return { jeu: 'quiz', v: 1, niveau: g.niveau, noms: g.noms, coups: qzCodeCoups(g.coups), nb: g.coups.length, dernier, tour: e.fini ? -1 : e.tour, maj: Date.now() };
+}
+function suivreQuiz(g) {
+  if (!A || !A.suivrePartie || !EN_LIGNE) return;
+  try { A.suivrePartie(FIREBASE_URL, g.id, g.moi, g.noms.filter((x, i) => i !== g.moi && x !== '?').join(', ') || 'Votre amie', g.coups.length, S.reglages.notifs ? 1 : 0); } catch (e) {}
+}
+async function pousserQuiz(g) {
+  g.maj = Date.now(); g.aEnvoyer = true; sauver();
+  try {
+    const r = await fbLire(g.id);
+    if (r && r.noms) g.noms = g.noms.map((n, i) => n === '?' ? r.noms[i] : n);
+    await fbEcrire(g.id, enregQuiz(g), r ? 'PATCH' : 'PUT');
+    g.aEnvoyer = false; sauver(); suivreQuiz(g); return true;
+  } catch (e) { return false; }
+}
+async function synchroQuiz() {
+  if (!EN_LIGNE || !S.quiz) return 0;
+  let n = 0;
+  for (const g of Object.values(S.quiz.ligne)) {
+    if (g.aEnvoyer) { if (await pousserQuiz(g)) n++; continue; }
+    let r; try { r = await fbLire(g.id); } catch (e) { break; }
+    if (!r) continue;
+    const avant = g.noms.join('|');
+    if (r.noms) g.noms = r.noms.map((x, i) => (x === '?' && g.noms[i] !== '?') ? g.noms[i] : x);
+    if ((r.nb || 0) > g.coups.length) { g.coups = qzDecode(r.coups); g.maj = Date.now(); n++; }
+    else if (g.noms.join('|') !== avant) n++;
+    suivreQuiz(g);
+  }
+  if (n) sauver();
+  return n;
+}
+async function rafraichirQuiz() {
+  const n = await synchroQuiz(); if (!n) return;
+  if (ecranActuel === 'accueil') afficherAccueil();
+  else if (ecranActuel === 'quiz') { if (QG && QG.mode === 'ligne' && $('#qz-jeu').style.display !== 'none') { if (!qzQuestion) { rendreQuiz(); son('ok'); } } else afficherQuiz(); }
+}
+if (EN_LIGNE) { setInterval(() => { if (!document.hidden) rafraichirQuiz(); }, 20000); document.addEventListener('visibilitychange', () => { if (!document.hidden) rafraichirQuiz(); }); }
+$('#qz-ligne').onclick = () => {
+  if (!EN_LIGNE) { fenetre('<h3>Pas disponible</h3><p>Le jeu à distance n\'est pas activé.</p>', [{ t: 'D\'accord' }]); return; }
+  fenetre('<h3>Combien serez-vous ?</h3><p class="doux">En vous comptant.</p>', [
+    { t: '👭 À deux', cls: 'plein', f: () => creerQuizLigne(2) }, { t: '👩‍👩‍👧 À trois', f: () => creerQuizLigne(3) }, { t: '👩‍👩‍👧‍👧 À quatre', f: () => creerQuizLigne(4) }, { t: 'Annuler' }]);
+};
+async function creerQuizLigne(n) {
+  fenetre('<h3>Création de la partie…</h3><p class="doux">Un instant.</p>', [], { fermable: false });
+  try {
+    let code = '';
+    for (let i = 0; i < 6 && !code; i++) { const c = MOTS_CODE[Math.floor(Math.random() * MOTS_CODE.length)] + '-' + (10 + Math.floor(Math.random() * 90)); if ((await fbLire(c)) === null) code = c; }
+    if (!code) throw 0;
+    const g = { id: code, mode: 'ligne', niveau: S.quiz.niveau, noms: [S.nom].concat(Array(n - 1).fill('?')), coups: [], moi: 0, maj: Date.now() };
+    await fbEcrire(code, enregQuiz(g));
+    S.quiz.ligne[code] = g; sauver(); suivreQuiz(g);
+    if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
+    fermer();
+    const texte = `🧀 Viens jouer au Grand Quiz avec moi dans Lettres !\n\nDans le jeu, touche « Avec une amie », puis « Rejoindre une partie », et tape ce code :\n\n${code}`;
+    fenetre(`<div class="doux" style="text-align:center">Votre partie de quiz est prête !</div><div class="code-partie">${echap(code)}</div><p style="text-align:center">Donnez ce code à ${n > 2 ? 'vos amies' : 'votre amie'} : dans Lettres, « Avec une amie » › « Rejoindre une partie ».</p>`, [
+      { t: '📤 Envoyer le code par WhatsApp ou SMS', cls: 'vert', f: async () => { await partager(texte); ouvrirQuiz(g); } },
+      { t: 'Commencer à jouer', f: () => ouvrirQuiz(g) }]);
+  } catch (e) { fermer(); fenetre('<h3>Pas de connexion</h3><p>Il faut Internet pour créer une partie à distance.</p>', [{ t: 'D\'accord' }]); }
+}
+async function rejoindreQuiz(code, r) {
+  if (!S.quiz) S.quiz = { niveau: 'facile', vus: {}, record: 0, gagnees: 0, ligne: {} };
+  let moi = r.noms.indexOf(S.nom);
+  for (let essai = 0; essai < 3 && moi < 0; essai++) {
+    const k = r.noms.indexOf('?'); if (k < 0) break;
+    try { await fetch(`${FIREBASE_URL}/parties/${encodeURIComponent(code)}/noms/${k}.json`, { method: 'PUT', body: JSON.stringify(S.nom) }); r = await fbLire(code); } catch (e) { r.noms[k] = S.nom; }
+    if (r.noms[k] === S.nom) moi = k;
+  }
+  if (moi < 0) { fenetre(`<h3>Partie complète</h3><p>Cette partie a déjà ses ${r.noms.length} joueuses.</p>`, [{ t: 'D\'accord' }]); return; }
+  const g = { id: code, mode: 'ligne', niveau: r.niveau || 'facile', noms: r.noms.slice(), coups: qzDecode(r.coups), moi, maj: Date.now() };
+  S.quiz.ligne[code] = g; sauver(); suivreQuiz(g);
+  if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
+  fermer(); son('ok'); aller('quiz'); ouvrirQuiz(g);
+}
 
 demarrer();
 })();

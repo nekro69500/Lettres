@@ -1,0 +1,123 @@
+# Nature et cuisine — question|bonne réponse|faux|faux|faux|explication
+## facile
+Quel est l'ingrédient principal de la ratatouille ?|Des légumes du soleil|Du riz|Des pommes de terre|Du poisson|Aubergine, courgette, poivron et tomate en sont la base.
+De quelle ville la quenelle est-elle une spécialité ?|Lyon|Marseille|Strasbourg|Toulouse|On la sert souvent avec une sauce Nantua.
+Avec quelle viande fait-on un bœuf bourguignon ?|Du bœuf|Du porc|Du veau|De l'agneau|Il mijote longuement dans du vin rouge de Bourgogne.
+Quelle région est célèbre pour la choucroute ?|L'Alsace|La Bretagne|La Provence|Le Pays basque|Le chou fermenté est servi avec de la charcuterie.
+Quelle région est célèbre pour les crêpes et le cidre ?|La Bretagne|L'Alsace|La Savoie|Le Limousin|Les galettes salées se font au blé noir.
+Quel fromage entre dans la fondue savoyarde ?|Le comté ou le beaufort|Le camembert|Le roquefort|La mozzarella|On y met souvent un mélange de fromages de montagne.
+Avec quel fromage fait-on la tartiflette ?|Le reblochon|Le brie|Le cantal|Le munster|La tartiflette est une recette savoyarde.
+Quel fromage est affiné dans les caves de Roquefort ?|Le roquefort|Le bleu d'Auvergne|Le saint-nectaire|Le comté|Il est fait avec du lait de brebis.
+Quel fromage normand est vendu dans une boîte ronde en bois ?|Le camembert|Le reblochon|Le roquefort|Le comté|Le camembert de Normandie est une AOP.
+Quelle plante donne les petits fruits utilisés pour faire du vin ?|La vigne|Le houblon|Le pommier|Le prunier|Le raisin pousse en grappes sur la vigne.
+Quelle plante grimpante donne son amertume à la bière ?|Le houblon|La vigne|Le lierre|La glycine|La bière est surtout faite d'orge maltée, d'eau et de houblon.
+Quel fruit est utilisé pour faire le cidre ?|La pomme|La poire|Le raisin|La prune|Le poiré, lui, est fait avec des poires.
+Quel légume est la base d'une soupe à l'oignon ?|L'oignon|Le poireau|La carotte|Le navet|On la gratine souvent avec du fromage.
+Quelle pâtisserie a la forme d'une couronne et est garnie de praliné ?|Le paris-brest|L'éclair|Le mille-feuille|La religieuse|Elle a été créée pour la course cycliste Paris-Brest.
+Quel gâteau fête l'Épiphanie ?|La galette des rois|La bûche|Le kouglof|Le far breton|Celui qui trouve la fève devient roi.
+Quel dessert de Noël a la forme d'une bûche ?|La bûche de Noël|Le kouglof|Le baba au rhum|Le savarin|Il rappelle la bûche qu'on faisait brûler dans la cheminée.
+Quelle confiserie lyonnaise est rose ?|La praline|Le calisson|Le nougat|La bergamote|On la retrouve dans la tarte et la brioche aux pralines.
+De quelle ville le calisson est-il une spécialité ?|Aix-en-Provence|Montélimar|Nancy|Lyon|Il est fait de pâte d'amande et de melon confit.
+De quelle ville le nougat est-il une spécialité ?|Montélimar|Aix-en-Provence|Carpentras|Nice|Le nougat de Montélimar est fait de miel et d'amandes.
+Quelle épice est la plus chère du monde ?|Le safran|La vanille|La cannelle|Le poivre|Il faut des milliers de fleurs pour un petit tas de safran.
+Quelle plante aromatique est indispensable au pesto ?|Le basilic|Le persil|La menthe|Le thym|On y ajoute pignons, ail, parmesan et huile d'olive.
+Quel poisson utilise-t-on dans la brandade de Nîmes ?|La morue|Le thon|Le saumon|La sardine|On l'écrase avec de l'huile d'olive et parfois de la pomme de terre.
+Quel plat marseillais se prépare avec plusieurs poissons de roche ?|La bouillabaisse|La paella|La bourride|La soupe au pistou|On la sert avec une rouille et des croûtons.
+Quelle légumineuse entre dans le cassoulet ?|Les haricots blancs|Les lentilles|Les pois chiches|Les fèves|Castelnaudary, Carcassonne et Toulouse s'en disputent la paternité.
+D'où viennent les célèbres lentilles vertes ?|Du Puy-en-Velay|De Lyon|De Bretagne|D'Alsace|Elles bénéficient d'une AOP.
+Quel arbre donne les glands ?|Le chêne|Le hêtre|Le châtaignier|Le noisetier|Les écureuils et les geais en raffolent.
+Quel arbre donne les marrons d'Inde ?|Le marronnier|Le châtaignier|Le chêne|Le noyer|Attention, le marron d'Inde n'est pas comestible !
+Quel arbre garde ses aiguilles vertes en hiver ?|Le sapin|Le chêne|Le platane|Le bouleau|C'est pour cela qu'il est le symbole de Noël.
+Quel arbre est le symbole de la Provence et donne des olives ?|L'olivier|Le figuier|L'amandier|Le pin parasol|Certains oliviers vivent plusieurs siècles.
+Quel oiseau est le symbole de la France ?|Le coq|L'aigle|Le pigeon|Le rossignol|Le mot latin « gallus » veut dire à la fois coq et Gaulois.
+Quel oiseau migrateur fait son nid sur les toits d'Alsace ?|La cigogne|L'hirondelle|Le héron|La grue|Elle revient chaque printemps.
+Quel oiseau est réputé pour voler les objets brillants ?|La pie|Le corbeau|Le moineau|Le merle|C'est surtout une légende, mais elle est tenace.
+Quel insecte fabrique le miel ?|L'abeille|La guêpe|Le bourdon|Le frelon|Une colonie peut compter des dizaines de milliers d'abeilles.
+Comment appelle-t-on l'enveloppe où la chenille devient papillon ?|La chrysalide|La larve|La mue|La coquille|La métamorphose y dure de quelques jours à plusieurs mois.
+Quel animal pond des œufs bien qu'il soit un mammifère ?|L'ornithorynque|Le kangourou|Le koala|La chauve-souris|Il vit en Australie.
+Quel est le plus grand animal du monde ?|La baleine bleue|L'éléphant|La girafe|Le requin-baleine|Elle peut dépasser 25 mètres de long.
+Quel animal est le plus rapide sur terre ?|Le guépard|Le lion|L'antilope|Le cheval|Il peut dépasser 100 km/h sur une courte distance.
+Combien de pattes a une araignée ?|8|6|10|12|Les insectes, eux, en ont six.
+Combien de pattes a un insecte ?|6|8|4|10|C'est ce qui le distingue des araignées.
+Quelle fleur est offerte le 1er mai ?|Le muguet|La rose|La violette|Le lilas|On dit qu'il porte bonheur.
+Quelle fleur est le symbole de la royauté française ?|Le lys|La rose|L'iris|La tulipe|La fleur de lys ornait les armoiries des rois.
+Quelle fleur jaune tourne sa tête vers le soleil quand elle est jeune ?|Le tournesol|La jonquille|Le pissenlit|Le bouton-d'or|On en tire de l'huile et des graines.
+De quelle plante tire-t-on la vanille ?|D'une orchidée|D'un arbre|D'un cactus|D'une fougère|Ce sont les gousses d'une orchidée grimpante.
+Quel fruit est aussi appelé « pomme d'amour » ?|La tomate|La fraise|La cerise|La grenade|C'est d'ailleurs un fruit, au sens botanique.
+Quel fruit sec est contenu dans la coque d'une noix ?|Le cerneau|L'amande|La pistache|La noisette|Le Dauphiné produit la noix de Grenoble.
+Quel fruit est la principale spécialité de la Martinique et de la Guadeloupe à l'export ?|La banane|La pomme|L'abricot|Le kiwi|La banane antillaise est cultivée depuis longtemps.
+Quelle céréale est la base de la polenta ?|Le maïs|Le blé|Le riz|L'avoine|La polenta est très appréciée en Italie du Nord et en Savoie.
+Avec quelle farine fait-on les galettes bretonnes ?|Le sarrasin|Le blé|Le maïs|Le seigle|On l'appelle aussi blé noir.
+Quel champignon est surnommé le « diamant noir » ?|La truffe noire|Le cèpe|La morille|La girolle|La truffe du Périgord est la plus réputée.
+Quel champignon a un chapeau en forme d'éponge alvéolée ?|La morille|Le cèpe|La girolle|Le rosé des prés|Elle pousse au printemps.
+Quelle saison commence vers le 21 mars ?|Le printemps|L'été|L'automne|L'hiver|C'est l'équinoxe de printemps.
+Combien de temps faut-il pour cuire un œuf à la coque ?|Environ 3 minutes|10 minutes|30 secondes|20 minutes|Le jaune reste coulant pour les mouillettes.
+Combien de temps cuit environ un œuf dur ?|Environ 9 à 10 minutes|3 minutes|30 minutes|1 minute|On le plonge ensuite dans l'eau froide.
+Qu'est-ce qu'un « mâchon » lyonnais ?|Un repas du matin copieux|Un fromage|Une pâtisserie|Un vin|Les canuts prenaient ce repas après le travail de nuit.
+Comment appelle-t-on les restaurants typiques de Lyon ?|Les bouchons|Les brasseries|Les bistrots|Les guinguettes|On y sert tablier de sapeur, saucisson brioché ou cervelle de canut.
+Qu'est-ce que la cervelle de canut ?|Un fromage blanc aux herbes|Un plat d'abats|Une saucisse|Un gâteau|Fromage blanc, ciboulette, échalote, ail, vinaigre et huile.
+Quel vin rouge est produit au nord de Lyon ?|Le beaujolais|Le bordeaux|Le chianti|Le saint-émilion|Le beaujolais nouveau arrive le troisième jeudi de novembre.
+Quel jour arrive le beaujolais nouveau ?|Le troisième jeudi de novembre|Le 1er décembre|Le 14 juillet|Le premier lundi d'octobre|Il est fêté depuis les années 1950.
+Quel légume est surnommé « l'asperge du pauvre » ?|Le poireau|L'endive|Le céleri|Le cardon|Il se mange chaud en vinaigrette.
+Quel légume lyonnais se cuisine souvent en gratin à Noël ?|Le cardon|Le chou-fleur|Le navet|Le salsifis|Le cardon est cousin de l'artichaut.
+## difficile
+Quelle est la différence entre une poule et une poularde ?|La poularde est une jeune poule engraissée|La poularde est un coq|Ce sont deux races différentes|La poularde vit à l'état sauvage|La poularde de Bresse est réputée.
+Quelle volaille a une appellation d'origine avec des pattes bleues ?|La volaille de Bresse|Le poulet de Loué|La pintade de la Drôme|Le chapon de Bretagne|Plumes blanches, crête rouge, pattes bleues : les couleurs du drapeau.
+Quel grand chef lyonnais a reçu trois étoiles pendant plus de cinquante ans ?|Paul Bocuse|Alain Ducasse|Joël Robuchon|Michel Troisgros|Son restaurant est à Collonges-au-Mont-d'Or.
+Quel concours mondial de cuisine se tient à Lyon ?|Le Bocuse d'Or|Le Gault & Millau|Le Meilleur Ouvrier de France|La Coupe du monde de la pâtisserie|Il a été créé par Paul Bocuse en 1987.
+Comment surnommait-on les cuisinières lyonnaises célèbres comme la mère Brazier ?|Les mères lyonnaises|Les bonnes sœurs|Les dames de Fourvière|Les cordons-bleus|Eugénie Brazier a obtenu trois étoiles dès 1933.
+Qu'est-ce qu'un « tablier de sapeur » ?|Des tripes panées|Un plat de poisson|Un dessert|Un fromage|C'est de la panse de bœuf marinée puis panée.
+Quelle sauce lyonnaise accompagne les quenelles de brochet ?|La sauce Nantua|La sauce béarnaise|La sauce gribiche|La sauce Mornay|Elle est faite avec des écrevisses.
+Quelle sauce est à base de beurre, jaunes d'œufs, échalote et estragon ?|La béarnaise|La hollandaise|La béchamel|La gribiche|La hollandaise, elle, n'a ni échalote ni estragon.
+Quelle sauce est à base de lait, beurre et farine ?|La béchamel|La mayonnaise|La béarnaise|La sauce tomate|On l'utilise pour les gratins et les lasagnes.
+Quel est le nom du mélange beurre et farine qui épaissit une sauce ?|Le roux|La liaison|Le beurre manié|La panade|Un roux peut être blanc, blond ou brun.
+Que signifie « blanchir » des légumes ?|Les plonger quelques minutes dans l'eau bouillante|Les peindre|Les éplucher|Les faire griller|On les refroidit ensuite rapidement.
+Quel est l'ingrédient principal d'un gratin dauphinois ?|Les pommes de terre|Le chou-fleur|Les courgettes|Les macaronis|La recette traditionnelle ne contient pas de fromage.
+Avec quel fruit fait-on la tarte Tatin ?|Les pommes|Les poires|Les abricots|Les prunes|Elle doit son nom aux sœurs Tatin, en Sologne.
+Quel dessert à base de génoise et de crème au beurre est un classique de pâtisserie ?|Le moka|Le flan|Le clafoutis|La crème brûlée|Le moka est parfumé au café.
+Quel fruit met-on traditionnellement dans le clafoutis ?|Les cerises|Les poires|Les fraises|Les pommes|Le clafoutis est originaire du Limousin.
+Quel gâteau alsacien a la forme d'une couronne à cannelures ?|Le kouglof|Le baba|Le savarin|Le bretzel|On le fait cuire dans un moule en terre vernissée.
+Quel gâteau basque est fourré à la crème ou à la cerise noire ?|Le gâteau basque|Le far breton|Le kouign-amann|La galette des rois|La cerise noire d'Itxassou est la plus réputée.
+De quelle ville le kouign-amann est-il une spécialité ?|Douarnenez|Quimper|Brest|Saint-Malo|Son nom signifie « gâteau au beurre » en breton.
+Quel fromage est fait au lait de brebis dans le Pays basque ?|L'ossau-iraty|Le munster|Le saint-marcellin|Le langres|Il est souvent servi avec de la confiture de cerise noire.
+Quel petit fromage de vache est une spécialité du Dauphiné et de Lyon ?|Le saint-marcellin|Le rocamadour|Le crottin de Chavignol|Le picodon|On le sert souvent bien coulant.
+Quel fromage de chèvre vient de la Drôme et de l'Ardèche ?|Le picodon|Le crottin de Chavignol|Le selles-sur-cher|Le valençay|C'est un petit fromage rond et plat.
+Quel fromage à pâte persillée vient du Vercors ?|Le bleu du Vercors-Sassenage|La fourme d'Ambert|Le roquefort|Le bleu de Gex|Il bénéficie d'une AOP depuis 1998.
+Quel fromage d'Auvergne a une forme de haute colonne ?|La fourme d'Ambert|Le cantal|Le saint-nectaire|Le salers|C'est l'un des plus anciens fromages de France.
+Combien de litres de lait environ faut-il pour une meule de comté de 40 kg ?|Environ 450 litres|50 litres|1 000 litres|150 litres|Soit le lait d'une trentaine de vaches pour une journée.
+Quel vignoble produit le célèbre Château Margaux ?|Le Bordelais (Médoc)|La Bourgogne|La vallée du Rhône|La Champagne|Margaux est une appellation du Médoc.
+Quel cépage est le seul autorisé pour le beaujolais rouge ?|Le gamay|Le pinot noir|La syrah|Le merlot|Le gamay donne des vins fruités.
+Quel cépage rouge domine dans les côtes-du-rhône septentrionales ?|La syrah|Le gamay|Le cabernet sauvignon|Le grenache|On le trouve dans la côte-rôtie et l'hermitage.
+Quel cru de la vallée du Rhône se trouve près de Vienne, au sud de Lyon ?|La côte-rôtie|Le châteauneuf-du-pape|Le gigondas|Le tavel|Ses vignes en terrasses sont très pentues.
+Quel est l'arbre le plus haut du monde ?|Le séquoia à feuilles d'if|Le baobab|Le chêne pédonculé|Le cèdre du Liban|Certains dépassent 110 mètres en Californie.
+Quel arbre peut vivre plus de 4 000 ans dans les montagnes américaines ?|Le pin Bristlecone|Le chêne|Le hêtre|L'érable|Le plus vieux connu, « Mathusalem », a plus de 4 800 ans.
+Quel arbre produit le liège ?|Le chêne-liège|Le bouleau|Le pin maritime|Le platane|On récolte son écorce tous les neuf à douze ans environ.
+Quel arbre fournit la sève dont on fait le sirop au Canada ?|L'érable à sucre|Le bouleau|Le pin|Le tilleul|Il faut environ 40 litres de sève pour un litre de sirop.
+Quel est l'unique mammifère capable de voler ?|La chauve-souris|L'écureuil volant|Le colugo|Le phalanger|Les écureuils volants, eux, ne font que planer.
+Combien de cœurs possède une pieuvre ?|3|1|2|8|Deux cœurs pompent le sang vers les branchies.
+Quelle est la couleur du sang de la pieuvre ?|Bleu|Rouge|Vert|Incolore|Il contient du cuivre au lieu du fer.
+Combien de temps dure environ la gestation d'une éléphante ?|Environ 22 mois|9 mois|12 mois|4 mois|C'est la plus longue gestation des mammifères terrestres.
+Quel oiseau peut voler en marche arrière ?|Le colibri|Le martin-pêcheur|L'hirondelle|Le faucon|Ses ailes battent des dizaines de fois par seconde.
+Quel oiseau est le plus rapide en piqué ?|Le faucon pèlerin|L'aigle royal|Le martinet|L'hirondelle|Il dépasse les 300 km/h.
+Quel oiseau ne vole pas et vit en Nouvelle-Zélande ?|Le kiwi|L'émeu|Le nandou|Le casoar|Il a donné son surnom aux Néo-Zélandais.
+Quel est le plus grand félin du monde ?|Le tigre|Le lion|Le jaguar|Le léopard|Le tigre de Sibérie peut dépasser 300 kg.
+Quel mammifère marin vit dans les rivières d'Amazonie et est rose ?|Le dauphin de l'Amazone|Le lamantin|La loutre géante|Le béluga|On l'appelle aussi « boto ».
+Quel arbre fruitier donne des mirabelles ?|Un prunier|Un cerisier|Un abricotier|Un pêcher|La Lorraine en est le premier producteur mondial.
+Quelle est la variété de poire utilisée pour l'eau-de-vie la plus célèbre ?|La williams|La conférence|La comice|La passe-crassane|On met parfois une poire entière dans la bouteille.
+Quel légume est aussi appelé « topinambour » ou « artichaut de Jérusalem » ?|Le topinambour|Le panais|Le crosne|Le rutabaga|On en a beaucoup mangé pendant la guerre.
+Quelle plante sert à faire la chartreuse verte ?|Un mélange de 130 plantes|Le genièvre|L'anis|La gentiane|La recette est gardée secrète par les moines chartreux.
+Quelle liqueur est fabriquée par des moines dans le massif de la Chartreuse ?|La chartreuse|La bénédictine|Le cointreau|Le grand marnier|La bénédictine, elle, vient de Fécamp.
+De quelle plante de montagne tire-t-on l'apéritif Suze ?|La gentiane|L'edelweiss|Le génépi|La myrtille|Ce sont les racines de la gentiane jaune.
+Quel ingrédient donne sa couleur jaune au risotto milanais ?|Le safran|Le curcuma|Le paprika|L'œuf|Une pincée suffit.
+De quel pays le curry est-il un mélange d'épices typique ?|L'Inde|Le Mexique|La Chine|Le Maroc|Il contient souvent curcuma, coriandre et cumin.
+Quel mélange d'épices est utilisé dans le pain d'épices de Dijon ?|Anis, cannelle, gingembre…|Paprika et cumin|Curry et piment|Sel et poivre|Dijon et Reims sont réputées pour leur pain d'épices.
+Que veut dire « AOP » sur un fromage ?|Appellation d'origine protégée|Agriculture d'origine paysanne|Accord d'origine professionnelle|Aliment d'origine pure|Elle garantit un lien avec un terroir.
+Combien de sortes de fromages compte-t-on à peu près en France ?|Plus de 1 000|Environ 50|Exactement 365|Environ 100|De Gaulle parlait de 246, mais on en compte bien plus.
+Quel nom donne-t-on aux vignes de la Côte de Nuits et de Beaune ?|La Côte-d'Or|Le Beaujolais|Le Mâconnais|Le Chablisien|Ce sont les grands crus de Bourgogne.
+Combien de bouteilles contient un magnum ?|2|4|1,5|6|Un magnum fait 1,5 litre, soit deux bouteilles de 75 cl.
+Quelle plante carnivore attrape les insectes grâce à des mâchoires ?|La dionée (attrape-mouche)|Le népenthès|La drosera|L'utriculaire|Ses deux lobes se referment en une fraction de seconde.
+Quel est le seul continent où ne vit aucune abeille sauvage ?|L'Antarctique|L'Océanie|L'Afrique|L'Asie|Il y fait bien trop froid.
+Combien d'œufs une poule pond-elle environ par an ?|Environ 250 à 300|50|1 000|10|Cela dépend beaucoup de la race et de la lumière.
+Quel est le nom du petit du lièvre ?|Le levraut|Le lapereau|Le faon|Le marcassin|Le lapereau est le petit du lapin.
+Quel est le nom du petit du sanglier ?|Le marcassin|Le levraut|Le chevreau|Le faon|Il est reconnaissable à son pelage rayé.
+Quel est le nom du petit de la biche ?|Le faon|Le marcassin|Le chevreuil|Le daguet|Il naît avec des taches blanches.
