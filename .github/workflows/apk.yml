@@ -1,8 +1,11 @@
 # Fabrique automatiquement l'APK sur GitHub (gratuit), sans rien installer.
+# Le fichier Lettres.apk est publié sur la page « Releases » du dépôt.
 name: Fabriquer l'APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -14,7 +17,22 @@ jobs:
           java-version: '17'
       - name: Construire
         run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Vérifier le contenu de l'APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Lettres.apk
+          ls -la Lettres.apk
+          unzip -l Lettres.apk | grep -E "assets/|classes.dex|AndroidManifest|ic_launcher"
+          keytool -printcert -jarfile Lettres.apk | head -5
       - uses: actions/upload-artifact@v4
         with:
           name: Lettres-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Lettres.apk
+      - name: Publier sur la page Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete derniere-version --yes --cleanup-tag || true
+          gh release create derniere-version Lettres.apk \
+            --title "Lettres — dernière version" \
+            --notes "Touchez **Lettres.apk** ci-dessous pour télécharger le jeu, puis ouvrez le fichier pour l'installer." \
+            --latest
