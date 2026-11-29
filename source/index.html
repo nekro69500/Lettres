@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#b3262e">
+<title>Lettres</title>
+<style>/*CSS*/</style>
+</head>
+<body data-theme="noel">
+<div class="fond-image" id="fond-image"></div>
+<div class="neige" id="neige"></div>
+
+<!-- Premier lancement -->
+<section class="ecran" id="ecran-prenom">
+  <div class="logo"><span>L</span><span>E</span><span>T</span><span>T</span><span>R</span><span>E</span><span>S</span></div>
+  <h1>Bienvenue !</h1>
+  <p class="doux">Comment vous appelez-vous ? Votre prénom servira à vous accueillir et à jouer avec vos amies.</p>
+  <input type="text" id="champ-prenom" maxlength="20" placeholder="Votre prénom" autocomplete="off">
+  <button class="btn plein large" id="ok-prenom">C'est parti</button>
+</section>
+
+<!-- Accueil -->
+<section class="ecran" id="ecran-accueil">
+  <div class="logo"><span>L</span><span>E</span><span>T</span><span>T</span><span>R</span><span>E</span><span>S</span></div>
+  <h1 id="bonjour">Bonjour !</h1>
+  <div class="zen" id="zen"></div>
+  <div id="banniere"></div>
+  <div class="tuiles">
+    <button class="tuile-menu principal" data-aller="jouer-ia"><span class="ico">🎲</span><span><b id="lib-ia">Jouer contre l'ordinateur</b><small id="sous-ia">Une partie tranquille, à votre rythme</small></span></button>
+    <button class="tuile-menu" data-aller="defi"><span class="ico">☀️</span><b>Défi du jour</b><small id="sous-defi">Sept lettres, un mot</small></button>
+    <button class="tuile-menu" data-aller="croises"><span class="ico">✏️</span><b>Mots croisés</b><small id="sous-croises">Une grille à chaque fois</small></button>
+    <button class="tuile-menu" data-aller="distance"><span class="ico">💌</span><b>Avec une amie</b><small id="sous-dist">À distance, par message</small></button>
+    <button class="tuile-menu" data-aller="local"><span class="ico">👭</span><b>À deux ici</b><small id="sous-local">On se passe le téléphone</small></button>
+  </div>
+  <button class="mdj-ligne" id="carte-mdj"><span class="doux">Le mot du jour :</span> <b id="mdj-mot"></b> <span class="fl">›</span></button>
+  <div class="petits">
+    <button data-aller="carnet"><span>📖</span>Carnet</button>
+    <button data-aller="reglages"><span>⚙️</span>Réglages</button>
+    <button data-aller="aide"><span>❓</span>Aide</button>
+  </div>
+</section>
+
+<!-- Choix du niveau -->
+<section class="ecran" id="ecran-niveau">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
+  <h2>Quel adversaire aujourd'hui ?</h2>
+  <div class="choix-niveau">
+    <button class="gros" data-niveau="detendu"><span class="ico">🌿</span><span>Détendu<small>Il joue des petits mots, idéal pour se détendre</small></span></button>
+    <button class="gros" data-niveau="normal"><span class="ico">☕</span><span>Normal<small>Un adversaire agréable, ni trop fort ni trop faible</small></span></button>
+    <button class="gros" data-niveau="coriace"><span class="ico">🦉</span><span>Coriace<small>Il cherche toujours le meilleur coup</small></span></button>
+  </div>
+</section>
+
+<!-- Deux joueurs ici -->
+<section class="ecran" id="ecran-local">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
+  <h2>Jouer à deux sur ce téléphone</h2>
+  <p class="doux">Après chaque coup, on se passe le téléphone. Les lettres de chacune restent cachées.</p>
+  <div id="local-reprendre"></div>
+  <label>Première joueuse</label>
+  <input type="text" id="local-j1" maxlength="20" style="margin:6px 0 12px">
+  <label>Deuxième joueuse</label>
+  <input type="text" id="local-j2" maxlength="20" placeholder="Prénom de l'amie" style="margin:6px 0 12px">
+  <button class="btn plein large" id="local-go">Commencer la partie</button>
+</section>
+
+<!-- Parties à distance -->
+<section class="ecran" id="ecran-distance">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
+  <h2>Jouer avec une amie à distance</h2>
+  <div id="liste-dist"></div>
+  <button class="btn vert large" id="dist-recu">📩 J'ai reçu un coup</button>
+  <button class="btn large" id="dist-tuto">❓ Comment ça marche ? (en images)</button>
+  <button class="btn plein large" id="dist-nouvelle">➕ Nouvelle partie avec une amie</button>
+  <div class="carte" style="margin-top:16px">
+    <b>Comment ça marche ?</b>
+    <ol style="padding-left:1.2em;margin:.4em 0 0">
+      <li>Vous jouez votre coup, puis vous l'envoyez par WhatsApp ou SMS.</li>
+      <li>Votre amie garde le doigt appuyé sur le message, touche « Copier », puis ouvre Lettres : le coup s'affiche tout seul.</li>
+      <li>Elle joue à son tour et vous renvoie son coup. Et ainsi de suite !</li>
+    </ol>
+    <p class="doux" style="margin:.5em 0 0">Votre amie doit aussi avoir l'application Lettres.</p>
+  </div>
+</section>
+
+<!-- Partie -->
+<section class="ecran" id="ecran-partie">
+  <div class="barre">
+    <button class="retour" id="partie-retour">‹</button>
+    <div class="scores" id="scores"></div>
+    <div class="sac">sac<b id="sac">0</b></div>
+  </div>
+  <div class="cadre-plateau" id="cadre"><div class="plateau" id="plateau"></div></div>
+  <div class="message" id="message"></div>
+  <div class="chevalet" id="chevalet"></div>
+  <div class="actions" id="actions">
+    <button class="valider" id="b-valider"><span class="i">✓</span>Valider</button>
+    <button id="b-reprendre"><span class="i">↩</span>Reprendre</button>
+    <button id="b-melanger"><span class="i">🔀</span>Mélanger</button>
+    <button id="b-indice"><span class="i">💡</span>Indice</button>
+    <button id="b-loupe"><span class="i">🔍</span>Loupe</button>
+    <button id="b-plus" style="grid-column: span 2"><span class="i">⋯</span>Plus</button>
+  </div>
+</section>
+
+<!-- Défi du jour -->
+<section class="ecran" id="ecran-defi">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
+  <h2>Le défi du jour</h2>
+  <p class="doux" id="defi-info">Formez le mot qui rapporte le plus de points avec ces lettres.</p>
+  <div class="defi-mot" id="defi-mot"></div>
+  <div class="defi-lettres" id="defi-lettres"></div>
+  <div style="display:flex;gap:8px">
+    <button class="btn" style="flex:1" id="defi-effacer">⌫ Effacer</button>
+    <button class="btn" style="flex:1" id="defi-melanger">🔀 Mélanger</button>
+    <button class="btn vert" style="flex:1.3" id="defi-valider">✓ Valider</button>
+  </div>
+  <div class="message" id="defi-msg"></div>
+  <div class="carte"><b>Mes mots du jour</b> <span class="doux" id="defi-score"></span><ul class="liste" id="defi-trouves"></ul></div>
+  <button class="btn large" id="defi-solutions">🐱 Je donne ma langue au chat</button>
+</section>
+
+<!-- Mots croisés -->
+<section class="ecran" id="ecran-croises">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button><h2 style="margin:0;flex:1">Mots croisés</h2></div>
+  <div id="cr-choix">
+    <div id="cr-reprendre"></div>
+    <div class="cr-niveaux"><span>Difficulté :</span><div class="seg" id="cr-niveau"><button data-v="facile">Facile</button><button data-v="moyen">Moyen</button><button data-v="difficile">Difficile</button></div></div>
+    <p class="doux" id="cr-niveau-info" style="margin:4px 2px 12px"></p>
+    <button class="gros principal" id="cr-jour"><span class="ico">☀️</span><span>La grille du jour<small id="cr-jour-sous">La même pour vous et vos amies</small></span></button>
+    <p class="doux" style="margin:14px 2px 8px">Ou une nouvelle grille, au choix :</p>
+    <button class="gros" data-taille="petite"><span class="ico">🌱</span><span>Petite grille<small>7 mots, pour un moment de détente</small></span></button>
+    <button class="gros" data-taille="moyenne"><span class="ico">🌿</span><span>Grille moyenne<small>11 mots</small></span></button>
+    <button class="gros" data-taille="grande"><span class="ico">🌳</span><span>Grande grille<small>15 mots, pour prendre son temps</small></span></button>
+  </div>
+  <div id="cr-jeu" style="display:none">
+    <div class="cr-cadre"><div class="cr-grille" id="cr-grille"></div></div>
+    <div class="cr-def" id="cr-def"></div>
+    <div class="cr-clavier" id="cr-clavier"></div>
+    <div class="actions cr-actions">
+      <button id="cr-verifier"><span class="i">✔️</span>Vérifier</button>
+      <button id="cr-lettre"><span class="i">💡</span>Une lettre</button>
+      <button id="cr-mot"><span class="i">🔤</span>Le mot</button>
+      <button id="cr-liste"><span class="i">📋</span>Définitions</button>
+    </div>
+  </div>
+</section>
+
+<!-- Carnet -->
+<section class="ecran" id="ecran-carnet">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
+  <h2>Mon carnet</h2>
+  <div class="stats" id="stats"></div>
+  <div class="carte"><b>Mes dernières parties</b><ul class="liste" id="historique"></ul></div>
+  <div class="carte"><b>Mes plus beaux mots</b><ul class="liste" id="beaux-mots"></ul></div>
+  <h2>Mes thèmes</h2>
+  <div class="themes" id="themes"></div>
+</section>
+
+<!-- Réglages -->
+<section class="ecran" id="ecran-reglages">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
+  <h2>Réglages</h2>
+  <div class="reglage"><span>Mon prénom</span><button class="btn" id="r-prenom"></button></div>
+  <div class="reglage"><span>Taille du texte</span><div class="seg" id="r-taille"><button data-v="17">A</button><button data-v="19" style="font-size:1.1em">A</button><button data-v="21" style="font-size:1.25em">A</button><button data-v="23" style="font-size:1.4em">A</button></div></div>
+  <div class="reglage"><span>Sons</span><div class="seg" id="r-son"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+  <div class="reglage" id="ligne-musique" style="display:none"><span>Musique douce</span><div class="seg" id="r-musique"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+  <div class="reglage" id="ligne-volume" style="display:none"><span>Volume de la musique</span><input type="range" id="r-volume" min="5" max="100" step="5" style="width:45%;accent-color:var(--accent)"></div>
+  <div class="reglage"><span>Zoom en touchant le plateau</span><div class="seg" id="r-zoom"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+  <div class="reglage"><span>Mot inconnu du jeu</span><div class="seg" id="r-inconnu"><button data-v="demander">Me demander</button><button data-v="refuser">Refuser</button></div></div>
+  <div class="reglage"><span>Thème</span><button class="btn" data-aller="carnet">Choisir</button></div>
+  <div class="carte" style="margin-top:14px"><b>Mots que j'ai ajoutés</b><p class="doux" style="margin:.2em 0">Des mots que le jeu ne connaissait pas et que vous avez acceptés. Touchez-en un pour le retirer.</p><ul class="liste" id="mes-mots"></ul></div>
+  <div class="carte"><b>Règles en bref</b>
+    <p style="margin:.4em 0">Posez des lettres sur une même ligne ou colonne pour former un mot qui touche les mots déjà posés. Le premier mot passe par l'étoile.</p>
+    <p style="margin:.4em 0"><b style="color:var(--mt)">Mot ×3</b> et <b style="color:#c0605a">Mot ×2</b> multiplient tout le mot, <b style="color:var(--lt)">Lettre ×3</b> et <b style="color:#4a8ab8">Lettre ×2</b> seulement la lettre posée dessus. Placer vos 7 lettres d'un coup, c'est un « Scrabble » : 50 points de bonus !</p>
+    <p style="margin:.4em 0">Les jokers (lettre vide) remplacent n'importe quelle lettre mais valent 0 point.</p>
+  </div>
+  <p class="doux" style="text-align:center;font-size:.85rem" id="version"></p>
+</section>
+
+
+<!-- Mode d'emploi -->
+<section class="ecran" id="ecran-aide">
+  <div class="titre-ligne"><button class="retour" data-aller="accueil">‹ Retour</button></div>
+  <h2>Mode d'emploi</h2>
+  <p class="doux">Pas d'inquiétude : rien ne peut casser, et le jeu se sauvegarde tout seul. Vous pouvez le fermer quand vous voulez et reprendre plus tard.</p>
+  <div class="carte aide"><h4>✋ Poser une lettre</h4><p>Vos 7 lettres sont en bas de l'écran. <b>Touchez une lettre</b> : elle se soulève. Puis <b>touchez la case</b> du plateau où vous voulez la mettre.</p><p class="doux">Vous pouvez aussi faire glisser la lettre avec le doigt.</p></div>
+  <div class="carte aide"><h4>↩ Je me suis trompée</h4><p>Touchez la lettre que vous venez de poser : elle revient en bas. Le bouton <b>Reprendre</b> récupère toutes vos lettres d'un coup.</p></div>
+  <div class="carte aide"><h4>✓ Valider son mot</h4><p>Pendant que vous posez, le jeu affiche le mot et ses points. Quand c'est bon, touchez le gros bouton vert <b>Valider</b>.</p><p class="doux">Le premier mot de la partie doit passer par l'étoile ★ au centre.</p></div>
+  <div class="carte aide"><h4>🔍 C'est trop petit</h4><p>Touchez le plateau : il <b>s'agrandit</b> autour de l'endroit touché. Vous pouvez alors poser vos lettres facilement. Faites glisser le doigt pour vous déplacer, et touchez <b>Tout voir</b> pour revoir le plateau entier.</p><p class="doux">Pour agrandir tous les textes : Accueil › Réglages › Taille du texte.</p></div>
+  <div class="carte aide"><h4>💡 Je suis bloquée</h4><p>Touchez <b>Indice</b> : des cases clignotent pour vous montrer où chercher. Touchez encore pour voir le mot, et une troisième fois pour que le jeu le pose à votre place.</p></div>
+  <div class="carte aide"><h4>⬜ La lettre blanche (joker)</h4><p>Elle remplace la lettre de votre choix. Quand vous la posez, une liste s'ouvre : touchez la lettre voulue. Elle ne rapporte aucun point.</p></div>
+  <div class="carte aide"><h4>⋯ Le bouton Plus</h4><p>Pour <b>échanger</b> des lettres qui ne vous plaisent pas, <b>passer</b> votre tour, <b>annuler</b> votre dernier coup (contre l'ordinateur), revoir les coups joués ou arrêter la partie.</p></div>
+  <div class="carte aide"><h4>📚 Que veut dire ce mot ?</h4><p>Touchez un mot déjà posé sur le plateau. S'il y a Internet, le bouton « Voir la définition » ouvre le dictionnaire.</p></div>
+  <div class="carte aide"><h4>❓ Le jeu ne connaît pas mon mot</h4><p>Son dictionnaire n'est pas complet. Si vous êtes sûre de vous, touchez « Oui, ce mot existe » : il s'en souviendra.</p></div>
+  <div class="carte aide"><h4>💌 Jouer avec une amie à distance</h4>
+    <p><b>Pour commencer :</b> Accueil › « Jouer avec une amie à distance » › « Nouvelle partie », puis écrivez son prénom. Vous jouez en premier.</p>
+    <p><b>Envoyer votre coup :</b> après avoir validé, touchez « Envoyer le message », choisissez <b>WhatsApp</b> (ou Messages), puis votre amie, et envoyez.</p>
+    <p><b>Quand votre amie vous répond :</b></p>
+    <ol><li>Dans WhatsApp, <b>gardez le doigt appuyé</b> sur son message, puis touchez l'icône <b>Copier</b> ⧉ en haut.</li>
+    <li>Ouvrez Lettres : le jeu trouve le coup tout seul. Touchez <b>Voir son coup et jouer</b>. C'est à vous !</li></ol>
+    <p class="doux">Si la fenêtre ne s'affiche pas : « Jouer avec une amie à distance » › « J'ai reçu un coup » › Coller › Ouvrir la partie.</p>
+    <p class="doux">Votre amie doit avoir l'application Lettres sur son téléphone.</p></div>
+  <div class="carte aide"><h4>👭 Jouer à deux sur ce téléphone</h4><p>Chacune joue à son tour. Le jeu cache les lettres et vous dit quand passer le téléphone.</p></div>
+  <div class="carte aide"><h4>☀️ Le défi du jour</h4><p>Chaque jour, 7 nouvelles lettres. Touchez-les dans l'ordre pour former un mot, puis Valider. Essayez de trouver celui qui rapporte le plus !</p></div>
+  <div class="carte aide"><h4>✏️ Les mots croisés</h4><p>Choisissez la grille du jour ou une nouvelle grille. <b>Touchez une case</b> : la définition du mot s'affiche au-dessus du clavier. Tapez les lettres avec le clavier du jeu. Touchez à nouveau la même case pour passer du mot horizontal au mot vertical.</p><p>Trois difficultés : <b>Facile</b> (définitions simples), <b>Moyen</b> (un mélange) et <b>Difficile</b> (définitions façon journal, à double sens). En moyen et difficile, le bouton 💬 à côté d'une définition donne une version plus simple.</p><p>Bloquée ? <b>Une lettre</b> ou <b>Le mot</b> vous donnent la réponse, <b>Vérifier</b> montre en rouge les lettres fausses. <b>Définitions</b> affiche toute la liste : touchez-en une pour aller à son mot.</p></div>
+  <div class="carte aide"><h4>📖 Mon carnet</h4><p>Vos scores, vos dernières parties, vos plus beaux mots, et le choix des thèmes de couleurs.</p></div>
+  <button class="btn plein large" data-aller="accueil">J'ai compris</button>
+</section>
+
+<div class="voile" id="voile"><div class="fenetre" id="fenetre"></div></div>
+
+<script>/*DICO*/</script>
+<script>/*MOTEUR*/</script>
+<script>/*CROISES*/</script>
+<script>/*JEU*/</script>
+</body>
+</html>

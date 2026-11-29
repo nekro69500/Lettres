@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'fr.famille.lettres'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "fr.famille.lettres"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    // Même signature partout : les mises à jour s'installent sans perdre les parties
+    signingConfigs {
+        lettres {
+            storeFile file('lettres.keystore')
+            storePassword 'lettres2026'
+            keyAlias 'lettres'
+            keyPassword 'lettres2026'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.lettres
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.lettres
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

@@ -1,0 +1,681 @@
+# Banque de mots croisés : mot|définition (plusieurs définitions séparées par « || »)
+chien|Il aboie pour garder la maison
+chat|Il ronronne sur vos genoux
+souris|Petit rongeur qui craint le chat
+lapin|Il a de longues oreilles et aime les carottes
+cheval|On le monte au manège
+vache|Elle donne du lait dans le pré
+mouton|Il donne sa laine
+chèvre|Animal à barbichette, cousine du mouton
+cochon|Animal rose de la ferme
+poule|Elle pond des œufs
+canard|Il fait coin-coin sur la mare
+oie|Volaille au long cou qui cacarde
+coq|Il chante au lever du jour
+âne|Il brait et porte de lourdes charges
+renard|Rusé, il rôde autour du poulailler
+loup|Il hurle à la lune
+ours|Gros animal qui hiberne
+lion|Le roi des animaux
+tigre|Grand félin rayé
+éléphant|Il a une trompe et des défenses
+girafe|L'animal au plus long cou
+zèbre|Cheval rayé de noir et de blanc
+singe|Il grimpe aux arbres et adore les bananes
+dauphin|Mammifère marin très joueur
+baleine|Le plus grand animal des océans
+requin|Poisson aux dents redoutables
+tortue|Elle avance lentement avec sa carapace
+grenouille|Elle coasse au bord de l'étang
+escargot|Il porte sa coquille sur le dos
+abeille|Elle fabrique le miel
+papillon|Insecte aux ailes colorées
+fourmi|Petit insecte travailleur qui vit en colonie
+araignée|Elle tisse sa toile
+coccinelle|Petite bête rouge à points noirs
+hérisson|Petit animal couvert de piquants
+écureuil|Il fait des réserves de noisettes
+hibou|Oiseau de nuit aux grandes aigrettes
+chouette|Rapace nocturne sans aigrettes
+aigle|Grand rapace au regard perçant
+pigeon|Oiseau des places publiques
+moineau|Petit oiseau gris des villes
+merle|Oiseau noir au bec jaune
+corbeau|Grand oiseau noir qui croasse
+cygne|Oiseau blanc gracieux des lacs
+hirondelle|Oiseau qui annonce le printemps
+rossignol|Oiseau réputé pour son chant
+perroquet|Oiseau coloré qui peut répéter des mots
+pingouin|Oiseau noir et blanc des mers froides
+mouette|Oiseau blanc du bord de mer
+cigogne|Grand oiseau blanc qui niche sur les toits
+truite|Poisson de rivière
+saumon|Poisson à la chair rose qui remonte les rivières
+sardine|Petit poisson souvent vendu en boîte
+crabe|Il marche de côté
+homard|Gros crustacé à pinces
+moule|Coquillage noir servi avec des frites
+huître|Coquillage qu'on ouvre pour les fêtes
+crevette|Petit crustacé rose une fois cuit
+méduse|Animal marin gélatineux qui pique
+poulain|Le petit de la jument
+veau|Le petit de la vache
+agneau|Le petit de la brebis
+chaton|Il joue avec une pelote de laine
+chiot|Le petit du chien
+taupe|Elle creuse des galeries sous la pelouse
+castor|Il construit des barrages
+biche|La femelle du cerf
+cerf|Il porte des bois sur la tête
+sanglier|Cochon sauvage des forêts
+blaireau|Animal des bois, ou pinceau du barbier
+chameau|Il a deux bosses
+kangourou|Il porte son petit dans une poche
+panda|Ours noir et blanc qui mange du bambou
+koala|Il dort dans les eucalyptus
+crocodile|Grand reptile aux larmes célèbres
+serpent|Reptile sans pattes
+lézard|Il se chauffe au soleil sur les murs
+phoque|Mammifère marin qui vit sur la banquise
+mule|Fille de l'âne et de la jument
+dinde|Volaille servie à Noël
+paon|Oiseau qui fait la roue
+autruche|Grand oiseau qui ne vole pas
+morse|Animal à moustaches et longues défenses, ou code télégraphique
+pie|Oiseau bavard qui aime ce qui brille
+mouche|Insecte qui bourdonne en été
+guêpe|Insecte jaune et noir qui pique
+moustique|Il pique la nuit
+grillon|Il chante dans l'herbe en été
+cigale|Elle chante tout l'été, selon La Fontaine
+ver|Il vit dans la terre
+limace|Escargot sans coquille
+puce|Petit insecte sauteur
+arbre|Il a des racines, un tronc et des branches
+fleur|Elle s'épanouit au printemps
+rose|Fleur qui a des épines||Couleur de la barbe à papa
+tulipe|Fleur emblème de la Hollande
+marguerite|On l'effeuille : un peu, beaucoup…
+lavande|Plante violette de Provence au doux parfum
+muguet|Fleur porte-bonheur du premier mai
+violette|Petite fleur mauve, symbole de modestie
+lilas|Arbuste aux grappes de fleurs mauves
+coquelicot|Fleur rouge des champs
+tournesol|Grande fleur qui suit le soleil
+jonquille|Fleur jaune du printemps
+orchidée|Fleur exotique très élégante
+lys|Fleur blanche, emblème des rois de France
+sapin|Arbre de Noël||On le décore pour les fêtes
+chêne|Arbre qui donne des glands
+olivier|Arbre du Midi au feuillage argenté, symbole de paix
+pommier|Arbre fruitier du verger normand
+palmier|Arbre des pays chauds
+saule|Arbre pleureur au bord de l'eau
+bouleau|Arbre à l'écorce blanche
+érable|Arbre dont la feuille orne le drapeau canadien
+herbe|Elle pousse dans le pré
+feuille|Elle tombe en automne
+racine|Partie de la plante cachée sous terre
+graine|On la sème pour qu'elle germe
+jardin|On y cultive fleurs et légumes
+potager|Coin du jardin réservé aux légumes
+verger|Terrain planté d'arbres fruitiers
+pelouse|Gazon bien tondu
+haie|Rangée d'arbustes qui sert de clôture
+forêt|Grande étendue d'arbres
+bois|Petite forêt, ou matière des meubles
+montagne|Grande élévation de terrain
+colline|Petite montagne
+vallée|Creux entre deux montagnes
+rivière|Cours d'eau qui se jette dans un fleuve
+fleuve|Grand cours d'eau qui se jette dans la mer
+lac|Grande étendue d'eau douce entourée de terres
+étang|Petite étendue d'eau calme
+mer|Vaste étendue d'eau salée
+océan|L'Atlantique en est un
+plage|Bord de mer couvert de sable
+sable|On en fait des châteaux à la plage
+vague|Elle se brise sur le rivage
+île|Terre entourée d'eau
+désert|Étendue de sable sans eau
+volcan|Montagne qui crache de la lave
+grotte|Cavité creusée dans la roche
+cascade|Chute d'eau
+soleil|Il brille dans le ciel le jour
+lune|Elle éclaire la nuit
+étoile|Elle scintille la nuit||Elle brille au sommet du sapin
+nuage|Il flotte dans le ciel et apporte la pluie
+pluie|Elle mouille ceux qui n'ont pas de parapluie
+neige|Flocons blancs de l'hiver
+orage|Tonnerre et éclairs
+vent|Il fait tourner les moulins
+brouillard|Il empêche de voir loin
+givre|Fine couche de glace sur les vitres en hiver
+rosée|Gouttelettes du petit matin sur l'herbe
+éclair|Lumière vive de l'orage, ou pâtisserie au chocolat
+tonnerre|Le bruit de l'orage
+ciel|Il est bleu quand il fait beau
+terre|Notre planète, ou le sol du jardin
+pierre|Caillou
+rocher|Gros bloc de pierre
+caillou|Petite pierre
+boue|Terre mouillée qui salit les bottes
+glace|Eau gelée||Dessert froid de l'été
+printemps|Saison des fleurs
+été|Saison des vacances
+automne|Saison des feuilles mortes
+hiver|Saison froide
+maison|On y habite
+cuisine|Pièce où l'on prépare les repas
+chambre|Pièce où l'on dort
+salon|Pièce où l'on reçoit les invités
+grenier|Pièce sous le toit où l'on range de vieux objets
+cave|Pièce sous la maison, où l'on garde le vin
+escalier|Il relie les étages
+fenêtre|Elle laisse entrer la lumière
+porte|On la ferme à clé
+toit|Il couvre la maison
+mur|Il soutient le toit
+cheminée|On y fait du feu en hiver
+balcon|Petite plateforme devant une fenêtre
+jardinière|Bac à fleurs du balcon
+volet|Il protège la fenêtre
+clé|Elle ouvre la serrure
+lit|Meuble où l'on dort
+oreiller|On y pose la tête pour dormir
+couette|Couverture moelleuse du lit
+drap|Linge qui couvre le matelas
+armoire|Grand meuble où l'on range le linge
+table|Meuble où l'on mange
+chaise|Siège à dossier sans accoudoirs
+fauteuil|Siège confortable avec accoudoirs
+canapé|Long siège du salon
+tapis|Il recouvre le sol
+rideau|On le tire devant la fenêtre
+lampe|Elle éclaire la pièce
+bougie|Elle éclaire avec une flamme||On la souffle sur le gâteau
+miroir|On s'y regarde
+horloge|Elle donne l'heure
+pendule|Horloge qui fait tic-tac
+tableau|Peinture accrochée au mur
+vase|On y met des fleurs
+coussin|Petit oreiller du canapé
+étagère|Planche pour ranger les livres
+tiroir|Il s'ouvre en tirant
+bibliothèque|Meuble à livres
+baignoire|On y prend un bain
+douche|On s'y lave debout
+lavabo|On s'y lave les mains
+serviette|Elle sert à s'essuyer
+savon|Il mousse sous l'eau
+peigne|Il démêle les cheveux
+brosse|Elle sert à coiffer ou à nettoyer
+balai|La sorcière s'en sert pour voler
+seau|Récipient à anse pour porter de l'eau
+aspirateur|Il avale la poussière
+fer|On s'en sert pour repasser
+télévision|On la regarde le soir
+radio|On l'écoute pour la musique et les nouvelles
+téléphone|On l'utilise pour appeler
+réveil|Il sonne le matin
+parapluie|Il protège de la pluie
+boîte|On y range de petites choses
+panier|On y met les courses
+sac|Il se porte à l'épaule
+valise|On la remplit avant de partir en voyage
+cadeau|On le trouve sous le sapin||Présent offert à Noël
+jouet|Le père Noël en apporte aux enfants
+poupée|Jouet en forme de petite fille
+ballon|Il rebondit
+livre|On le lit
+journal|Il donne les nouvelles du jour
+lettre|On l'envoie par la poste
+enveloppe|On y glisse une lettre
+timbre|On le colle sur l'enveloppe
+stylo|Il sert à écrire
+crayon|On le taille
+papier|On écrit dessus
+cahier|Il a des pages lignées
+gomme|Elle efface le crayon
+ciseaux|Ils servent à couper le papier
+aiguille|Elle sert à coudre
+fil|On l'enfile dans l'aiguille
+bouton|On le coud sur la chemise
+laine|On en fait des pulls
+tricot|Ouvrage fait avec des aiguilles et de la laine||On le fait avec des aiguilles
+pain|On l'achète à la boulangerie
+baguette|Pain long et croustillant
+croissant|Viennoiserie du petit déjeuner
+brioche|Pain moelleux et sucré
+beurre|On le tartine sur le pain
+confiture|Fruits cuits avec du sucre
+miel|Les abeilles le fabriquent
+sucre|Il adoucit le café
+sel|Il assaisonne les plats
+poivre|Épice qui pique
+farine|Poudre de blé pour faire du pain
+lait|Boisson blanche donnée par la vache
+fromage|Le camembert en est un
+yaourt|Laitage qu'on mange à la cuillère
+œuf|La poule le pond
+omelette|Plat d'œufs battus cuits à la poêle
+crêpe|On la fait sauter à la Chandeleur
+gâteau|Dessert d'anniversaire
+tarte|Dessert à pâte garnie de fruits
+chocolat|Douceur à base de cacao
+bonbon|Friandise sucrée
+soupe|Potage chaud du soir
+salade|Plat de feuilles assaisonnées
+légume|Carotte, poireau ou navet
+carotte|Légume orange
+tomate|Fruit rouge qu'on mange en salade
+pomme|Fruit qui a des pépins
+poire|Fruit à pépins en forme de goutte
+cerise|Petit fruit rouge à noyau
+fraise|Fruit rouge du printemps
+framboise|Petit fruit rouge du jardin
+orange|Agrume riche en vitamine C
+citron|Agrume jaune et acide
+banane|Fruit jaune qu'on épluche
+raisin|On en fait du vin
+abricot|Fruit orangé à noyau
+pêche|Fruit à la peau veloutée, ou loisir au bord de l'eau
+prune|Petit fruit violet à noyau
+melon|Gros fruit d'été à la chair orange
+ananas|Fruit tropical à la couronne de feuilles
+noix|Fruit à coque du noyer
+noisette|Fruit à coque que l'écureuil adore
+châtaigne|On la grille en hiver
+champignon|On le cueille en forêt à l'automne
+poireau|Légume vert et blanc de la soupe
+navet|Légume racine, ou mauvais film
+oignon|Il fait pleurer quand on l'épluche
+ail|Il parfume les plats du Sud
+haricot|Légume vert ou blanc
+chou|Légume rond, ou petit mot tendre
+courgette|Légume vert de la ratatouille
+aubergine|Légume violet
+concombre|Légume vert qu'on mange en salade
+radis|Petit légume rose qu'on croque avec du beurre
+riz|Céréale cuite à l'eau
+pâtes|Spaghetti ou coquillettes
+viande|Bœuf, porc ou poulet
+poulet|Volaille du dimanche
+jambon|Charcuterie tirée du cochon
+saucisson|Charcuterie sèche à trancher
+poisson|Il vit dans l'eau
+café|Boisson noire du matin
+thé|Boisson chaude d'Angleterre
+tisane|Infusion de plantes
+vin|Boisson tirée du raisin
+eau|Boisson la plus simple
+jus|Boisson pressée à partir de fruits
+cidre|Boisson normande tirée de la pomme
+assiette|On y sert le repas
+verre|On y boit
+tasse|On y boit le café
+bol|On y boit le chocolat du matin
+cuillère|Couvert pour la soupe
+fourchette|Couvert à dents
+couteau|Il coupe
+casserole|Ustensile pour faire chauffer
+poêle|Ustensile pour faire sauter, ou appareil de chauffage
+four|On y fait cuire les gâteaux
+nappe|Elle couvre la table
+repas|Déjeuner ou dîner
+dîner|Repas du soir
+déjeuner|Repas de midi
+dessert|Fin sucrée du repas
+recette|Elle explique comment cuisiner un plat
+tête|Partie du corps qui porte les cheveux
+cheveu|Il pousse sur la tête
+visage|Il a deux yeux, un nez et une bouche
+œil|Il sert à voir
+nez|Il sert à sentir
+bouche|Elle sert à manger et à parler
+dent|Le dentiste la soigne
+langue|Elle goûte, ou on la parle
+oreille|Elle sert à entendre
+cou|Il relie la tête au corps
+épaule|Articulation en haut du bras
+bras|Membre qui se termine par la main
+main|Elle a cinq doigts
+doigt|La main en a cinq
+ongle|On le lime ou on le vernit
+jambe|Membre qui sert à marcher
+genou|Articulation au milieu de la jambe
+pied|Il a cinq orteils
+dos|On le courbe quand on se penche
+ventre|Il gargouille quand on a faim
+cœur|Il bat dans la poitrine
+sourire|Il illumine le visage||Expression de joie sur les lèvres||Montrer sa joie du bout des lèvres
+larme|Goutte qui coule quand on pleure
+santé|Bien précieux qu'on souhaite au Nouvel An
+médecin|Il soigne les malades
+rhume|Il fait éternuer
+sommeil|On en a besoin la nuit
+rêve|On le fait en dormant
+robe|Vêtement féminin d'une seule pièce
+jupe|Vêtement féminin qui part de la taille
+pantalon|Vêtement à deux jambes
+chemise|Vêtement à boutons et à col
+pull|Vêtement chaud en laine
+manteau|Vêtement chaud d'hiver
+veste|Vêtement court à manches qu'on met par-dessus
+écharpe|Elle protège le cou du froid
+bonnet|Il protège la tête du froid
+chapeau|Il se porte sur la tête
+gant|Il couvre la main
+chaussette|Elle se met avant la chaussure
+chaussure|Elle se met au pied
+botte|Chaussure haute pour la pluie
+pantoufle|Chausson d'intérieur
+tablier|On le met pour cuisiner
+pyjama|Tenue pour dormir
+foulard|Carré de soie noué au cou
+collier|Bijou porté au cou
+bague|Bijou porté au doigt
+bracelet|Bijou porté au poignet
+montre|Elle se porte au poignet et donne l'heure
+lunettes|Elles aident à mieux voir
+ceinture|Elle tient le pantalon
+poche|On y met les mains ou le mouchoir
+mouchoir|Carré de tissu pour le nez qui coule
+boulanger|Il fait le pain
+boucher|Il vend la viande
+facteur|Il apporte le courrier
+pompier|Il éteint les incendies
+jardinier|Il entretient les plates-bandes
+cuisinier|Il prépare les plats
+infirmière|Elle soigne à l'hôpital
+maître|Instituteur d'école primaire
+élève|Il va à l'école
+peintre|Il manie le pinceau
+musicien|Il joue d'un instrument
+chanteur|Il donne de la voix sur scène
+acteur|Il joue au théâtre ou au cinéma
+pilote|Il conduit un avion
+marin|Il navigue en mer
+pêcheur|Il attrape des poissons
+fermier|Il cultive la terre et élève des animaux
+berger|Il garde les moutons
+coiffeur|Il coupe les cheveux
+dentiste|Il soigne les caries
+pharmacien|Il vend des médicaments
+libraire|Il vend des livres
+roi|Il porte une couronne
+reine|Épouse du roi
+prince|Fils du roi
+princesse|Fille du roi
+fée|Elle a une baguette magique
+sorcière|Elle vole sur un balai
+lutin|Petit personnage malicieux, aide du père Noël
+ange|Il a des ailes et une auréole
+famille|Parents et enfants
+mère|Maman
+père|Papa
+fille|Enfant de sexe féminin
+fils|Enfant de sexe masculin
+sœur|Fille des mêmes parents
+frère|Garçon des mêmes parents
+oncle|Frère du père ou de la mère
+tante|Sœur du père ou de la mère
+cousin|Fils de l'oncle ou de la tante
+neveu|Fils du frère ou de la sœur
+nièce|Fille du frère ou de la sœur
+bébé|Tout petit enfant
+enfant|Il n'est pas encore adulte
+ami|Personne qu'on aime bien
+voisin|Il habite à côté
+musique|Art des sons
+chanson|Elle a des couplets et un refrain
+piano|Instrument à touches noires et blanches
+violon|Instrument à cordes joué avec un archet
+guitare|Instrument à six cordes
+flûte|Instrument à vent percé de trous
+tambour|On le frappe en rythme
+trompette|Instrument à vent en cuivre
+harpe|Instrument à cordes pincées des anges
+danse|On la pratique au bal
+valse|Danse à trois temps
+bal|Soirée où l'on danse
+cinéma|Salle où l'on regarde des films
+théâtre|On y voit des pièces
+film|On le regarde au cinéma
+roman|Long récit inventé
+poème|Texte en vers
+conte|Il commence par « Il était une fois »
+histoire|On la raconte aux enfants le soir
+jeu|Activité pour s'amuser
+carte|On la joue à la belote, ou on la lit en voyage
+puzzle|Jeu de pièces à assembler
+dominos|Jeu de pièces à points qu'on aligne
+échecs|Jeu avec un roi, une reine et des pions
+loto|Jeu de hasard avec des numéros
+pétanque|Jeu de boules du Midi
+couture|Art de coudre
+promenade|Petite marche pour le plaisir
+voyage|Déplacement vers un pays lointain
+vacances|Période de repos
+photo|Image prise avec un appareil
+peinture|Art du pinceau
+dessin|Image faite au crayon
+jardinage|Activité du jardinier
+lecture|Action de lire
+sieste|Petit somme après le déjeuner
+fête|Moment de joie partagée
+anniversaire|On le fête chaque année
+voiture|Elle a quatre roues et un volant
+vélo|Il a deux roues et des pédales
+train|Il roule sur des rails
+avion|Il vole dans le ciel
+bateau|Il flotte sur l'eau
+bus|Transport en commun à arrêts
+métro|Train souterrain des grandes villes
+taxi|Voiture avec chauffeur qu'on paie à la course
+camion|Gros véhicule de transport
+moto|Deux-roues à moteur
+route|On y roule en voiture
+rue|Voie bordée de maisons
+pont|Il passe au-dessus de la rivière
+gare|On y prend le train
+port|Les bateaux y accostent
+phare|Il guide les bateaux la nuit
+ville|Grande agglomération
+village|Petite commune de campagne
+église|On y entend les cloches
+château|Demeure des rois
+marché|On y achète les produits frais
+boulangerie|Boutique où l'on achète la baguette
+magasin|On y fait des achats
+école|Les enfants y apprennent à lire
+hôpital|On y soigne les malades
+mairie|On s'y marie
+parc|Jardin public
+banc|Siège public pour deux ou trois personnes
+fontaine|Elle coule sur la place du village
+place|Endroit dégagé au centre du village
+musée|On y admire des œuvres d'art
+jour|Il dure vingt-quatre heures
+nuit|Moment où l'on dort
+matin|Début de la journée
+soir|Fin de la journée
+midi|Douze heures
+heure|Soixante minutes
+minute|Soixante secondes
+semaine|Sept jours
+mois|Il dure environ trente jours
+année|Douze mois
+lundi|Premier jour de la semaine
+mardi|Deuxième jour de la semaine
+mercredi|Jour des enfants
+jeudi|Quatrième jour de la semaine
+vendredi|Dernier jour de travail de la semaine
+samedi|Premier jour du week-end
+dimanche|Jour de repos
+janvier|Premier mois de l'année
+février|Mois le plus court
+mars|Mois du printemps, ou planète rouge
+avril|Mois du poisson farceur
+mai|Mois du muguet
+juin|Mois de l'été qui commence
+juillet|Mois de la fête nationale
+août|Mois des grandes vacances
+septembre|Mois de la rentrée
+octobre|Dixième mois
+novembre|Onzième mois
+décembre|Mois de Noël
+noël|Fête du 25 décembre
+réveillon|Repas de fête de la nuit de Noël
+guirlande|Décoration qu'on enroule autour du sapin
+traîneau|Le père Noël s'en sert pour voyager
+renne|Il tire le traîneau du père Noël
+bûche|Gâteau roulé de Noël
+houx|Plante aux baies rouges et aux feuilles piquantes
+gui|On s'embrasse dessous au Nouvel An
+rouge|Couleur de la tomate
+bleu|Couleur du ciel
+vert|Couleur de l'herbe
+jaune|Couleur du citron
+blanc|Couleur de la neige
+noir|Couleur du charbon
+gris|Couleur de la souris
+violet|Couleur de l'aubergine
+marron|Couleur de la châtaigne
+argent|Métal précieux, ou monnaie
+cercle|Il est rond
+carré|Il a quatre côtés égaux
+triangle|Il a trois côtés
+ligne|Trait droit
+amour|Sentiment tendre
+joie|Grand plaisir
+bonheur|État de celui qui est heureux
+paix|Contraire de la guerre
+calme|Absence d'agitation||Tranquille
+colère|On y est quand on s'énerve
+peur|On la ressent devant le danger
+espoir|On le garde même quand tout va mal
+courage|Il aide à affronter le danger
+patience|Vertu de celui qui sait attendre
+douceur|Qualité de ce qui est doux
+tendresse|Affection délicate
+gentillesse|Qualité de celui qui est aimable
+sagesse|Qualité de celui qui sait bien juger
+fierté|Sentiment d'être content de soi
+surprise|Ce qu'on ne prévoyait pas
+souvenir|Il reste dans la mémoire
+silence|Absence de bruit
+rire|Il éclate quand c'est drôle||Éclater de joie
+merci|Mot de politesse pour remercier
+bonjour|Salutation du matin
+manger|Prendre son repas
+boire|Avaler un liquide
+dormir|Se reposer les yeux fermés
+marcher|Avancer à pied
+courir|Aller très vite à pied
+sauter|S'élever du sol d'un bond
+danser|Bouger en rythme sur la musique
+chanter|Faire de la musique avec sa voix
+lire|Parcourir un livre des yeux
+écrire|Tracer des lettres
+parler|S'exprimer avec des mots
+écouter|Prêter l'oreille
+regarder|Porter les yeux sur quelque chose
+pleurer|Verser des larmes
+aimer|Éprouver de l'amour
+jouer|S'amuser
+nager|Avancer dans l'eau
+voler|Se déplacer dans les airs, ou dérober
+cuisiner|Préparer les repas
+coudre|Assembler avec du fil et une aiguille
+tricoter|Faire un pull avec des aiguilles
+peindre|Manier le pinceau
+dessiner|Tracer au crayon
+planter|Mettre en terre
+arroser|Donner de l'eau aux plantes
+cueillir|Ramasser des fleurs ou des fruits
+ouvrir|Contraire de fermer
+fermer|Contraire d'ouvrir
+donner|Offrir
+prendre|Saisir
+chercher|Essayer de trouver
+trouver|Découvrir ce qu'on cherchait
+penser|Avoir une idée en tête
+rêver|Faire des songes
+attendre|Patienter
+partir|S'en aller
+arriver|Atteindre sa destination
+rester|Ne pas partir
+entrer|Passer à l'intérieur
+sortir|Aller dehors
+monter|Grimper
+descendre|Aller vers le bas
+tomber|Perdre l'équilibre
+laver|Nettoyer avec de l'eau
+ranger|Mettre en ordre
+compter|Dire les nombres dans l'ordre
+gagner|Remporter la partie
+perdre|Ne plus retrouver
+oublier|Ne plus se souvenir
+saluer|Dire bonjour
+aider|Prêter main-forte
+offrir|Faire un cadeau
+inviter|Convier chez soi
+téléphoner|Appeler quelqu'un
+voyager|Partir loin de chez soi
+visiter|Aller voir un lieu
+choisir|Se décider entre plusieurs possibilités
+finir|Terminer
+commencer|Débuter
+apprendre|Acquérir un savoir
+oser|Avoir l'audace
+grand|Contraire de petit
+petit|Contraire de grand
+beau|Agréable à regarder
+joli|Plaisant à voir
+gentil|Aimable et doux
+heureux|Plein de joie
+triste|Contraire de gai
+gai|Joyeux
+doux|Agréable au toucher
+chaud|Contraire de froid
+froid|Contraire de chaud
+rapide|Qui va vite
+lent|Qui prend son temps
+lourd|Difficile à soulever
+léger|Facile à soulever
+fort|Qui a beaucoup de force
+neuf|Qui n'a jamais servi, ou chiffre après huit
+vieux|Qui a beaucoup d'années
+jeune|Qui a peu d'années
+riche|Qui a beaucoup d'argent
+propre|Contraire de sale
+sale|Contraire de propre
+plein|Contraire de vide
+vide|Contraire de plein
+long|Contraire de court
+court|Contraire de long
+large|Contraire d'étroit
+sage|Qui se tient bien
+drôle|Qui fait rire
+fier|Content de soi
+timide|Qui n'ose pas parler aux inconnus
+curieux|Qui veut tout savoir
+gourmand|Qui aime les bonnes choses
+malin|Rusé
+facile|Contraire de difficile
+rond|En forme de cercle
+mûr|Se dit d'un fruit bon à cueillir
+sucré|Qui a le goût du miel
+salé|Qui a le goût du sel
+deux|Un plus un
+trois|Deux plus un
+quatre|Nombre de saisons
+cinq|Nombre de doigts d'une main
+six|Nombre de faces d'un dé
+sept|Nombre de jours d'une semaine
+huit|Deux fois quatre
+dix|Nombre de doigts des deux mains
+douze|Nombre de mois dans l'année
+cent|Dix fois dix
+mille|Dix fois cent

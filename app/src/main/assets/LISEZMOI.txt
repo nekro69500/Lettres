@@ -1,0 +1,4 @@
+Fichiers facultatifs a deposer ici (meme dossier que index.html) :
+- fond-noel.jpg, fond-bois.jpg, fond-jardin.jpg, fond-mer.jpg, fond-provence.jpg, fond-nuit.jpg : images d'accueil (1080x1920)
+- musique1.mp3 a musique8.mp3 : musiques douces jouees au hasard (activees dans Reglages)
+- mots.txt : grande liste de mots (Francais-Gutenberg via C. Pallier), un mot par ligne, pour verifier les mots joues
