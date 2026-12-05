@@ -1854,17 +1854,43 @@ const QZ = (() => {
 let QG = null;   // partie de quiz ouverte : { mode, niveau, noms, coups:[{t,i,ok}], id?, moi? }
 let qzQuestion = null; // { t, i, ordre, rep }
 function etatQuiz(g) {
-  const n = g.noms.length, parts = g.noms.map(() => new Set());
+  const n = g.noms.length, parts = g.noms.map(() => new Set()), pos = g.noms.map(() => 0), cpt = g.noms.map(() => [0, 0, 0, 0, 0, 0]);
   let tour = 0, fini = false, gagnant = -1;
+  const suivant = () => { if (n > 1) tour = (tour + 1) % n; };
   for (const c of g.coups) {
     if (fini) break;
-    if (c.ok) { parts[tour].add(c.t); if (parts[tour].size === 6) { fini = true; gagnant = tour; } }
-    else if (n > 1) tour = (tour + 1) % n;
+    if (!g.plateau) {
+      if (c.ok) { parts[tour].add(c.t); if (parts[tour].size === 6) { fini = true; gagnant = tour; } }
+      else suivant();
+      continue;
+    }
+    // version plateau
+    if (c.f) { if (c.ok) { fini = true; gagnant = tour; } else suivant(); continue; }
+    pos[tour] = c.p;
+    if (c.r) continue;                     // case « Rejouez »
+    if (c.ok) { const k = CASES_QZ[c.p]; if (k.cam && k.t === c.t) parts[tour].add(c.t); else if (++cpt[tour][c.t] >= 3) parts[tour].add(c.t); }
+    else suivant();
   }
-  return { parts, tour, fini, gagnant };
+  return { parts, tour, fini, gagnant, pos, cpt };
 }
-const qzCodeCoups = l => l.map(c => c.t + '.' + c.i + '.' + (c.ok ? 1 : 0)).join(',');
-const qzDecode = s => (s || '').split(',').filter(Boolean).map(x => { const [t, i, ok] = x.split('.'); return { t: +t, i: +i, ok: ok === '1' }; });
+/* Plateau : 24 cases autour d'un carré de 7 × 7. Une case « camembert » toutes les 4, puis une couleur, « Rejouez », une couleur. */
+const NB_CASES = 24;
+const CASES_QZ = Array.from({ length: NB_CASES }, (x, p) => {
+  const s = Math.floor(p / 4), o = p % 4;
+  if (o === 0) return { t: s, cam: true };
+  if (o === 2) return { rejouer: true };
+  return { t: (s + (o === 1 ? 2 : 4)) % 6 };
+});
+function coordCase(p) { // ligne, colonne dans la grille 7 × 7
+  if (p < 7) return [0, p];
+  if (p < 13) return [p - 6, 6];
+  if (p < 19) return [6, 18 - p];
+  return [24 - p, 0];
+}
+window.__qz = () => qzQuestion;
+let qzDe = null; // { d, cibles:[p1,p2] } : dé lancé, en attente du choix de la case
+const qzCodeCoups = (l, g) => g && g.plateau ? JSON.stringify(l) : l.map(c => c.t + '.' + c.i + '.' + (c.ok ? 1 : 0)).join(',');
+const qzDecode = (s, plateau) => plateau ? (() => { try { return JSON.parse(s || '[]'); } catch (e) { return []; } })() : (s || '').split(',').filter(Boolean).map(x => { const [t, i, ok] = x.split('.'); return { t: +t, i: +i, ok: ok === '1' }; });
 function camembert(parts, taille = 34) {
   const r = taille / 2, seg = THEMES_QZ.map((t, k) => {
     const a0 = (k / 6) * 2 * Math.PI - Math.PI / 2, a1 = ((k + 1) / 6) * 2 * Math.PI - Math.PI / 2;
@@ -1876,7 +1902,7 @@ function camembert(parts, taille = 34) {
 function afficherQuiz() {
   if (!S.quiz) S.quiz = { niveau: 'facile', vus: {}, record: 0, gagnees: 0, ligne: {} };
   $('#qz-choix').style.display = ''; $('#qz-jeu').style.display = 'none';
-  segMM('#qz-niveau', S.quiz.niveau);
+  segMM('#qz-niveau', S.quiz.niveau); segMM('#qz-version', S.quiz.plateau ? '1' : '0');
   const loc = S.quiz.partie;
   let h = '';
   if (loc && !etatQuiz(loc).fini) h += `<button class="gros principal" data-qzrep="loc"><span class="ico">▶</span><span>Reprendre la partie<small>${loc.mode === 'solo' ? 'Seule' : loc.noms.map(echap).join(', ')}</small></span></button>`;
@@ -1890,8 +1916,9 @@ function afficherQuiz() {
   $('#qz-sous-solo').textContent = S.quiz.record ? `Votre record : les 6 parts en ${S.quiz.record} questions` : 'Gagnez les 6 parts du camembert';
   if (EN_LIGNE) synchroQuiz().then(n => { if (n && ecranActuel === 'quiz' && $('#qz-choix').style.display !== 'none') afficherQuiz(); });
 }
+$('#qz-version').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.quiz.plateau = b.dataset.v === '1'; sauver(); segMM('#qz-version', b.dataset.v); });
 $('#qz-niveau').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.quiz.niveau = b.dataset.v; sauver(); segMM('#qz-niveau', b.dataset.v); });
-$('#qz-solo').onclick = () => { S.quiz.partie = { mode: 'solo', niveau: S.quiz.niveau, noms: [S.nom], coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie); };
+$('#qz-solo').onclick = () => { S.quiz.partie = { mode: 'solo', niveau: S.quiz.niveau, plateau: !!S.quiz.plateau, noms: [S.nom], coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie); };
 $('#qz-local').onclick = () => {
   const w = fenetre(`<h3>Qui joue ?</h3><p class="doux">De 2 à 4 joueuses, chacune à son tour sur ce téléphone.</p>
     <input type="text" class="qz-nom" maxlength="20" value="${echap(S.nom)}"><input type="text" class="qz-nom" maxlength="20" placeholder="Deuxième joueuse">
@@ -1899,7 +1926,7 @@ $('#qz-local').onclick = () => {
     { t: 'Commencer', cls: 'plein', garder: true, f: () => {
       const noms = $$('.qz-nom').map(x => x.value.trim()).filter(Boolean);
       if (noms.length < 2) { $$('.qz-nom')[1].focus(); return; }
-      fermer(); S.quiz.partie = { mode: 'local', niveau: S.quiz.niveau, noms, coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie);
+      fermer(); S.quiz.partie = { mode: 'local', niveau: S.quiz.niveau, plateau: !!S.quiz.plateau, noms, coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie);
     } }, { t: 'Annuler' }]);
   setTimeout(() => w.querySelectorAll('input')[1].focus(), 200);
 };
@@ -1914,14 +1941,15 @@ function rendreQuiz() {
   $('#qz-joueurs').innerHTML = g.noms.map((n, i) => `<div class="qz-j${!e.fini && e.tour === i && g.noms.length > 1 ? ' actif' : ''}">${camembert(e.parts[i], 40)}<span>${g.mode === 'ligne' && i === g.moi ? 'Vous' : echap(nomAff(n))}</span></div>`).join('');
   const z = $('#qz-zone');
   if (e.fini) {
-    const solo = g.mode === 'solo', nb = g.coups.length;
-    z.innerHTML = `<div class="carte qz-fin"><div style="font-size:3rem">🏆</div><h3>${solo ? `Bravo, les 6 parts en ${nb} questions !` : `${g.mode === 'ligne' && e.gagnant === g.moi ? 'Bravo, vous avez gagné !' : echap(nomAff(g.noms[e.gagnant])) + ' a gagné !'}`}</h3>
+    const solo = g.mode === 'solo', nb = g.coups.filter(c => !c.r).length;
+    z.innerHTML = `<div class="carte qz-fin"><div style="font-size:3rem">🏆</div><h3>${solo ? (g.plateau ? `Bravo, partie gagnée en ${nb} questions !` : `Bravo, les 6 parts en ${nb} questions !`) : `${g.mode === 'ligne' && e.gagnant === g.moi ? 'Bravo, vous avez gagné !' : echap(nomAff(g.noms[e.gagnant])) + ' a gagné !'}`}</h3>
       <p class="doux">${nb} questions posées dans cette partie.</p><button class="btn plein large" id="qz-rejouer">Rejouer</button></div>`;
-    $('#qz-rejouer').onclick = () => { if (g.mode === 'ligne') afficherQuiz(); else { S.quiz.partie = { mode: g.mode, niveau: S.quiz.niveau, noms: g.noms, coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie); } };
-    if (!g.finCompte) { g.finCompte = 1; if (g.mode === 'solo') { S.quiz.record = S.quiz.record ? Math.min(S.quiz.record, nb) : nb; } if (g.mode !== 'local' && (g.mode === 'solo' || e.gagnant === g.moi)) { S.quiz.gagnees++; confettis(80); son('scrabble'); } sauver(); }
+    $('#qz-rejouer').onclick = () => { if (g.mode === 'ligne') afficherQuiz(); else { S.quiz.partie = { mode: g.mode, niveau: S.quiz.niveau, plateau: !!g.plateau, noms: g.noms, coups: [] }; sauver(); ouvrirQuiz(S.quiz.partie); } };
+    if (!g.finCompte) { g.finCompte = 1; if (g.mode === 'solo' && !g.plateau) { S.quiz.record = S.quiz.record ? Math.min(S.quiz.record, nb) : nb; } if (g.mode !== 'local' && (g.mode === 'solo' || e.gagnant === g.moi)) { S.quiz.gagnees++; confettis(80); son('scrabble'); } sauver(); }
     return;
   }
   if (qzQuestion) return rendreQuestion();
+  if (g.plateau) return rendrePlateau(e);
   const nom = nomAff(g.noms[e.tour]);
   if (!quiPeutJouer(e)) {
     const dernier = g.coups.slice(-4).map(c => `<li><span>${THEMES_QZ[c.t].i} ${THEMES_QZ[c.t].n}</span><span>${c.ok ? '✅ bonne réponse' : '❌ raté'}</span></li>`).join('');
@@ -1933,7 +1961,7 @@ function rendreQuiz() {
     THEMES_QZ.map((t, k) => { const a = e.parts[e.tour].has(k); return `<button class="qz-theme${a ? ' acquis' : ''}" data-qzt="${k}" style="--c:${t.c}" ${a ? 'disabled' : ''}><span class="ico">${t.i}</span><b>${t.n}</b>${a ? '<small>✓ gagnée</small>' : ''}</button>`; }).join('') + '</div>';
   $$('[data-qzt]').forEach(b => b.onclick = () => poserQuestion(+b.dataset.qzt));
 }
-function poserQuestion(t) {
+function poserQuestion(t, extra) {
   const th = THEMES_QZ[t], niv = QG.niveau, pool = QZ[th.k][niv];
   const cle = th.k + '-' + niv, vus = S.quiz.vus[cle] = S.quiz.vus[cle] || [];
   const dejaPartie = new Set(QG.coups.filter(c => c.t === t).map(c => c.i));
@@ -1942,35 +1970,81 @@ function poserQuestion(t) {
   const i = libres[Math.floor(Math.random() * libres.length)];
   const r = M.rng(M.hashTexte(pool[i].q));
   const ordre = melangerTab([0, 1, 2, 3], r);
-  qzQuestion = { t, i, ordre, rep: null };
+  qzQuestion = { t, i, ordre, rep: null, extra: extra || null };
   son('toc'); rendreQuestion();
 }
 function rendreQuestion() {
   const qq = qzQuestion, th = THEMES_QZ[qq.t], q = QZ[th.k][QG.niveau][qq.i];
   const fait = qq.rep != null;
-  $('#qz-zone').innerHTML = `<div class="qz-carte" style="--c:${th.c}"><div class="qz-tete">${th.i} ${th.n}</div>
+  $('#qz-zone').innerHTML = `<div class="qz-carte" style="--c:${th.c}"><div class="qz-tete">${th.i} ${th.n}${qq.extra && qq.extra.f ? ' — 🏆 question finale' : (qq.extra && CASES_QZ[qq.extra.p] && CASES_QZ[qq.extra.p].cam && !etatQuiz(QG).parts[etatQuiz(QG).tour].has(qq.t) && qq.rep == null ? ' — 🧀 case camembert' : '')}</div>
     <p class="qz-q">${echap(q.q)} ${boutonVoix(q.q + ' Réponses possibles : ' + qq.ordre.map(k => q.r[k]).join(', ') + '.')}</p>
     <div class="qz-reps">${qq.ordre.map((k, n) => `<button class="qz-rep${fait ? (k === 0 ? ' juste' : (n === qq.rep ? ' faux' : ' eteint')) : ''}" data-qzr="${n}" ${fait ? 'disabled' : ''}>${echap(q.r[k])}</button>`).join('')}</div>
-    ${fait ? `<div class="qz-expli"><b>${qq.ordre[qq.rep] === 0 ? '✅ Bonne réponse !' : '❌ Ce n\'était pas ça…'}</b> ${echap(q.e)} ${boutonVoix(q.e)}</div><button class="btn plein large" id="qz-suite">Continuer</button>` : ''}</div>`;
+    ${fait ? `<div class="qz-expli"><b>${qq.ordre[qq.rep] === 0 ? '✅ Bonne réponse !' : '❌ Ce n\'était pas ça…'}</b> ${echap(q.e)} ${boutonVoix(q.e)}${progresPart(qq)}</div><button class="btn plein large" id="qz-suite">Continuer</button>` : ''}</div>`;
   if (!fait) $$('[data-qzr]').forEach(b => b.onclick = () => repondre(+b.dataset.qzr));
   else $('#qz-suite').onclick = () => { qzQuestion = null; rendreQuiz(); window.scrollTo(0, 0); };
+}
+function progresPart(qq) {
+  if (!QG.plateau || !qq.extra || qq.extra.f || qq.ordre[qq.rep] !== 0) return '';
+  const g = Object.assign({}, QG, { coups: QG.coups.slice(0, -1) }), avant = etatQuiz(g), apres = etatQuiz(QG), j = avant.tour, th = THEMES_QZ[qq.t];
+  if (!avant.parts[j].has(qq.t) && apres.parts[j].has(qq.t)) return `<div class="qz-part">🧀 Part « ${th.n} » gagnée !</div>`;
+  if (avant.parts[j].has(qq.t)) return '';
+  const reste = 3 - apres.cpt[j][qq.t];
+  return `<div class="doux" style="margin-top:6px">Encore ${reste} bonne${reste > 1 ? 's' : ''} réponse${reste > 1 ? 's' : ''} en ${th.n} pour la part (ou sa case 🧀).</div>`;
 }
 function repondre(n) {
   const qq = qzQuestion; if (qq.rep != null) return;
   qq.rep = n; const ok = qq.ordre[n] === 0;
   const cle = THEMES_QZ[qq.t].k + '-' + QG.niveau; (S.quiz.vus[cle] = S.quiz.vus[cle] || []).push(qq.i);
-  QG.coups.push({ t: qq.t, i: qq.i, ok });
+  QG.coups.push(Object.assign({}, qq.extra || {}, { t: qq.t, i: qq.i, ok }));
   son(ok ? 'ok' : 'doux'); noterJour(); sauver();
   if (QG.mode === 'ligne') pousserQuiz(QG);
   rendreQuestion();
   if (ok && etatQuiz(QG).fini) setTimeout(() => { qzQuestion = null; rendreQuiz(); }, 2500);
 }
-$('#qz-retour').onclick = () => { qzQuestion = null; afficherQuiz(); };
+$('#qz-retour').onclick = () => { qzQuestion = null; qzDe = null; afficherQuiz(); };
+function rendrePlateau(e) {
+  const g = QG, z = $('#qz-zone'), moiPeut = quiPeutJouer(e), nom = nomAff(g.noms[e.tour]);
+  const pions = {};
+  e.pos.forEach((p, i) => (pions[p] = pions[p] || []).push(i));
+  const COUL_PIONS = ['#1f5d8c', '#e2731b', '#2f2f2f', '#c2185b'];
+  let cases = '';
+  for (let p = 0; p < NB_CASES; p++) {
+    const c = CASES_QZ[p], [r, col] = coordCase(p), th = c.t != null ? THEMES_QZ[c.t] : null;
+    const cible = qzDe && moiPeut && qzDe.cibles.includes(p);
+    const contenu = c.rejouer ? '🎲' : (c.cam ? '🧀' : th.i);
+    const ps = (pions[p] || []).map(i => `<span class="pion" style="background:${COUL_PIONS[i]}">${echap(nomAff(g.noms[i]))[0] || '?'}</span>`).join('');
+    cases += `<div class="qc${c.cam ? ' cam' : ''}${c.rejouer ? ' rej' : ''}${cible ? ' cible' : ''}" data-qc="${p}" style="grid-row:${r + 1};grid-column:${col + 1};${th ? '--c:' + th.c : ''}"><span class="qc-i">${contenu}</span>${ps ? `<span class="pions">${ps}</span>` : ''}</div>`;
+  }
+  let centre = `<div class="qz-centre"><div class="qz-legende">` + g.noms.map((n, i) => `<div class="${e.tour === i ? 'actif' : ''}"><span class="pion" style="background:${COUL_PIONS[i]}">${echap(nomAff(n))[0] || '?'}</span>${camembert(e.parts[i], 44)}</div>`).join('') + '</div>';
+  const six = e.parts[e.tour].size === 6;
+  if (!moiPeut) centre += `<p>${g.noms[e.tour] === '?' ? `Une amie n'a pas encore rejoint.<br>Code : <b>${echap(g.id)}</b>` : `Au tour de <b>${echap(nom)}</b>.<br><span class="doux">Son coup s'affichera tout seul.</span>`}</p>`;
+  else if (six) centre += `<p><b>${g.mode === 'local' ? echap(nom) + ', vous avez' : 'Vous avez'} les 6 parts !</b><br>Répondez juste à la question finale pour gagner.</p><button class="btn plein" id="qz-finale">🏆 Question finale</button>`;
+  else if (!qzDe) centre += `<p>${g.mode === 'local' ? `À <b>${echap(nom)}</b> de jouer` : 'À vous de jouer'}</p><button class="btn plein de-btn" id="qz-lancer">🎲 Lancer le dé</button>`;
+  else centre += `<div class="de-face">${'⚀⚁⚂⚃⚄⚅'[qzDe.d - 1]}</div><p>Vous avancez de <b>${qzDe.d}</b>.<br>Touchez une des cases qui clignotent.</p>`;
+  centre += '</div>';
+  z.innerHTML = `<div class="qz-plateau">${cases}${centre}</div><p class="doux qz-aide-pl">Pour gagner une part : bonne réponse sur sa case 🧀, ou 3 bonnes réponses dans sa couleur. 🎲 = rejouez.</p>`;
+  if ($('#qz-lancer')) $('#qz-lancer').onclick = lancerDe;
+  if ($('#qz-finale')) $('#qz-finale').onclick = () => { const t = Math.floor(Math.random() * 6); poserQuestion(t, { f: 1 }); };
+  $$('.qc.cible').forEach(el => el.onclick = () => choisirCase(+el.dataset.qc));
+}
+function lancerDe() {
+  const e = etatQuiz(QG), d = 1 + Math.floor(Math.random() * 6), p = e.pos[e.tour];
+  son('toc');
+  // petite animation du dé
+  let n = 0; const b = $('#qz-lancer'); b.disabled = true;
+  const anim = setInterval(() => { b.textContent = '⚀⚁⚂⚃⚄⚅'[Math.floor(Math.random() * 6)]; if (++n > 7) { clearInterval(anim); qzDe = { d, cibles: [...new Set([(p + d) % NB_CASES, (p - d + NB_CASES) % NB_CASES])] }; rendreQuiz(); } }, 90);
+}
+function choisirCase(p) {
+  const d = qzDe.d; qzDe = null;
+  const c = CASES_QZ[p];
+  if (c.rejouer) { QG.coups.push({ d, p, r: 1 }); son('ok'); sauver(); if (QG.mode === 'ligne') pousserQuiz(QG); rendreQuiz(); return; }
+  poserQuestion(c.t, { d, p });
+}
 /* Quiz en ligne : même base que les parties à distance (parties/{code}, jeu: 'quiz') */
 function enregQuiz(g) {
   const e = etatQuiz(g), d = g.coups.length ? g.coups.length - 1 : -1;
   let dernier = -1; if (g.coups.length) { const avant = etatQuiz(Object.assign({}, g, { coups: g.coups.slice(0, -1) })); dernier = avant.tour; }
-  return { jeu: 'quiz', v: 1, niveau: g.niveau, noms: g.noms, coups: qzCodeCoups(g.coups), nb: g.coups.length, dernier, tour: e.fini ? -1 : e.tour, maj: Date.now() };
+  return { jeu: 'quiz', v: 1, niveau: g.niveau, noms: g.noms, coups: qzCodeCoups(g.coups, g), plateau: g.plateau ? 1 : 0, nb: g.coups.length, dernier, tour: e.fini ? -1 : e.tour, maj: Date.now() };
 }
 function suivreQuiz(g) {
   if (!A || !A.suivrePartie || !EN_LIGNE) return;
@@ -1994,7 +2068,7 @@ async function synchroQuiz() {
     if (!r) continue;
     const avant = g.noms.join('|');
     if (r.noms) g.noms = r.noms.map((x, i) => (x === '?' && g.noms[i] !== '?') ? g.noms[i] : x);
-    if ((r.nb || 0) > g.coups.length) { g.coups = qzDecode(r.coups); g.maj = Date.now(); n++; }
+    if ((r.nb || 0) > g.coups.length) { g.coups = qzDecode(r.coups, r.plateau); g.maj = Date.now(); n++; }
     else if (g.noms.join('|') !== avant) n++;
     suivreQuiz(g);
   }
@@ -2018,7 +2092,7 @@ async function creerQuizLigne(n) {
     let code = '';
     for (let i = 0; i < 6 && !code; i++) { const c = MOTS_CODE[Math.floor(Math.random() * MOTS_CODE.length)] + '-' + (10 + Math.floor(Math.random() * 90)); if ((await fbLire(c)) === null) code = c; }
     if (!code) throw 0;
-    const g = { id: code, mode: 'ligne', niveau: S.quiz.niveau, noms: [S.nom].concat(Array(n - 1).fill('?')), coups: [], moi: 0, maj: Date.now() };
+    const g = { id: code, mode: 'ligne', niveau: S.quiz.niveau, plateau: !!S.quiz.plateau, noms: [S.nom].concat(Array(n - 1).fill('?')), coups: [], moi: 0, maj: Date.now() };
     await fbEcrire(code, enregQuiz(g));
     S.quiz.ligne[code] = g; sauver(); suivreQuiz(g);
     if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
@@ -2038,7 +2112,7 @@ async function rejoindreQuiz(code, r) {
     if (r.noms[k] === S.nom) moi = k;
   }
   if (moi < 0) { fenetre(`<h3>Partie complète</h3><p>Cette partie a déjà ses ${r.noms.length} joueuses.</p>`, [{ t: 'D\'accord' }]); return; }
-  const g = { id: code, mode: 'ligne', niveau: r.niveau || 'facile', noms: r.noms.slice(), coups: qzDecode(r.coups), moi, maj: Date.now() };
+  const g = { id: code, mode: 'ligne', niveau: r.niveau || 'facile', noms: r.noms.slice(), coups: qzDecode(r.coups, r.plateau), plateau: !!r.plateau, moi, maj: Date.now() };
   S.quiz.ligne[code] = g; sauver(); suivreQuiz(g);
   if (A && A.demanderNotifications && S.reglages.notifs) try { A.demanderNotifications(); } catch (e) {}
   fermer(); son('ok'); aller('quiz'); ouvrirQuiz(g);
